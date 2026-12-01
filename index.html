@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso de publicación de páginas web con IA · Mesa Creativa</title>
+<meta name="description" content="Curso de publicación de páginas web con IA de Mesa Creativa: define la idea y el prompt de tu web (estructura, colores 40-40-20, textos y fotos) y publícala con Git, GitHub, Claude Code, Lighthouse, WampServer, FileZilla, InfinityFree y WordPress.">
+<meta name="author" content="Mesa Creativa">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mesacreativaccs-ops.github.io/curso-publicacion-web/">
+<link rel="alternate" hreflang="es" href="https://mesacreativaccs-ops.github.io/curso-publicacion-web/">
+<meta property="og:title" content="Curso de publicación de páginas web con IA | Mesa Creativa">
+<meta property="og:site_name" content="Mesa Creativa">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://mesacreativaccs-ops.github.io/curso-publicacion-web/">
+<meta property="og:image" content="https://mesacreativaccs-ops.github.io/curso-publicacion-web/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Curso de publicación de páginas web con IA, de Mesa Creativa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Curso de publicación de páginas web con IA | Mesa Creativa">
+<meta name="twitter:description" content="De la idea a la web publicada: prompt, diseño, comandos reales y publicación paso a paso.">
+<meta name="twitter:image" content="https://mesacreativaccs-ops.github.io/curso-publicacion-web/assets/img/og-image.jpg">
+<meta property="og:description" content="De la idea a la web publicada: prompt, diseño, comandos reales y publicación paso a paso.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f4bff">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="alternate icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Curso de publicación de páginas web con IA",
+  "description": "Define la idea y el prompt de tu web (estructura, colores 40-40-20, textos y fotografías) y publícala con Git, GitHub, Claude Code, Lighthouse, WampServer, FileZilla, InfinityFree y WordPress.",
+  "inLanguage": "es",
+  "educationalLevel": "Principiante a avanzado",
+  "provider": { "@type": "Organization", "name": "Mesa Creativa" }
+}
+</script>
+</head>
+<body>
+<header class="top site">
+  <div class="wrap brand">
+    <a class="logo" href="#inicio"><img src="assets/img/logo-mesa-creativa.svg" alt="" width="40" height="40">Mesa Creativa</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#inicio">Inicio</a>
+      <a href="#ruta">Módulos</a>
+      <a href="#modulo-10" data-final>Proyecto final</a>
+      <a href="#glosario">Glosario</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="shells" role="group" aria-label="Terminal">
+        <button type="button" data-shell="ps" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#012456" stroke="#fff"/><path d="M4 4.5l4 3.5-4 3.5M8.5 11.5h4" stroke="#fff" stroke-width="1.6" fill="none"/></svg>PowerShell</button>
+        <button type="button" data-shell="cmd" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#111" stroke="#fff"/><path d="M3.5 5l3 3-3 3M7.5 11h5" stroke="#fff" stroke-width="1.6" fill="none"/></svg>CMD</button>
+        <button type="button" data-shell="sh" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#e95420" stroke="#fff"/><path d="M3.5 5l3 3-3 3M7.5 11h5" stroke="#fff" stroke-width="1.6" fill="none"/></svg>Linux</button>
+      </div>
+  </div>
+</header>
+
+<main>
+<div class="view" data-view="inicio">
+  <section class="band top hero-b">
+    <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120V86c90-14 150-40 230-58 60-14 95 18 160 6 70-14 110-46 190-40 80 6 120 44 200 50 70 6 120-30 200-34 90-4 150 36 240 46 90 10 150-10 220 2v62z" fill="#1a40e0"/>
+    <path d="M0 120v-18c120-10 210-30 330-26 110 4 190 24 300 20 120-4 200-28 330-26 130 2 220 24 340 22 60-1 100-6 140-10v38z" fill="#1636c8"/>
+  </svg>
+    <div class="wrap hero">
+      <div>
+        <p class="kicker">Mesa Creativa · 15 módulos guiados · de la idea a la web publicada</p>
+        <h1>Curso de publicación de páginas web con IA</h1>
+        <p class="lead">Aprende a definir la web que quieres, a pedírsela a la inteligencia artificial y a publicarla paso a paso. Empiezas con la idea, la estructura, los colores y las fotos, y terminas con tu página en internet, hecha a mano o con WordPress.</p>
+        <p class="herotools"><span>Herramientas que usarás:</span> Terminal · GitHub · Claude Code · Lighthouse · WampServer · FileZilla · InfinityFree · WordPress</p>
+        <div class="herocta"><a class="btn gold" id="cta-start" href="#modulo-1">Empezar por la idea de tu web</a><span class="progtxt" id="home-prog"></span></div>
+      </div>
+      <div class="minis" aria-hidden="true">
+        <div class="mini-t ps"><div class="mt-bar">Windows PowerShell</div><pre class="mt-b"></pre></div>
+        <div class="mini-t cmd"><div class="mt-bar">Símbolo del sistema</div><pre class="mt-b"></pre></div>
+        <div class="mini-t sh"><div class="mt-bar">ana@pc: ~</div><pre class="mt-b"></pre></div>
+      </div>
+    </div>
+  </section>
+  <section class="band" id="ruta" aria-labelledby="t-ruta">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 id="t-ruta">Ruta de aprendizaje</h2>
+        <p>Sigue el orden: cada módulo usa lo que aprendiste en el anterior. Al aprobar su cuestionario, el módulo se marca en dorado.</p>
+      </div>
+      <div class="meter big" aria-hidden="true"><i id="route-meter"></i></div>
+      <ol class="route" id="route"></ol>
+    </div>
+  </section>
+</div>
+
+<div class="view" data-view="modulo" id="mod-view" hidden></div>
+
+<div class="view" data-view="glosario" id="glos-view" hidden></div>
+
+<div class="view" data-view="final" hidden>
+  <section class="band top hero-b m8head">
+    <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120V86c90-14 150-40 230-58 60-14 95 18 160 6 70-14 110-46 190-40 80 6 120 44 200 50 70 6 120-30 200-34 90-4 150 36 240 46 90 10 150-10 220 2v62z" fill="#1a40e0"/>
+    <path d="M0 120v-18c120-10 210-30 330-26 110 4 190 24 300 20 120-4 200-28 330-26 130 2 220 24 340 22 60-1 100-6 140-10v38z" fill="#1636c8"/>
+  </svg>
+    <div class="wrap">
+      <div class="mtop"><span class="chip-b" id="fin-chip">Módulo 10 de 10</span><span class="chip-b">Proyecto</span><span class="chip-b">90 min</span></div>
+      <h1>Proyecto final: de una carpeta vacía a una web publicada</h1>
+      <p class="lead">Nueve flujos con comandos reales que juntan todo lo aprendido: herramientas, estructura, árbol de carpetas, Claude Code, GitHub, seguridad con RLS, publicación, Lighthouse y corrección de un vínculo roto.</p>
+      <div class="jump"><button type="button" data-jump="terminal">Terminal</button><button type="button" data-jump="vinculos">Vínculos rotos</button><button type="button" data-jump="chuleta">Chuleta</button><button type="button" data-jump="quiz">Quiz final</button></div>
+      <div class="stepsbar">
+        <div class="steps" id="steps" role="tablist" aria-label="Pasos del flujo"></div>
+        <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+      </div>
+    </div>
+  </section>
+<section class="band" id="terminal" aria-labelledby="t-term">
+    <div class="wrap">
+      <div class="card steptop"><h3 id="s-title"></h3><p class="desc" id="s-desc"></p></div>
+      <div class="dual">
+        <div class="win ps" id="win">
+          <div class="bar">
+            <div class="tab"><span class="t-ico"></span><span class="t-title" id="t-term">Windows PowerShell</span></div>
+            <div class="ctl" aria-hidden="true"><span>&#8211;</span><span>&#9633;</span><span>&#10005;</span></div>
+          </div>
+          <div class="tbody" id="term" aria-live="polite"></div>
+          <div class="tools">
+            <button class="pri" id="play" type="button">Pausar</button>
+            <button id="again" type="button">Repetir paso</button>
+            <button id="next" type="button">Siguiente paso</button>
+            <button id="speed" type="button">Velocidad 1x</button>
+            <button id="ffull" class="sp" type="button" data-full title="Pantalla completa (Esc para salir)">⛶ Pantalla completa</button>
+            <button id="copy" type="button">Copiar comandos</button>
+          </div>
+        </div>
+        <div class="xp win" id="xp8" aria-label="Explorador de archivos sincronizado con la terminal"></div>
+        <div class="card cmdpanel fin-n"><h3>Qué está pasando</h3><div class="live-n" id="flive" aria-live="polite"></div></div>
+      </div>
+      <div class="teach">
+        <div class="card"><h3>Qué aprendes</h3><p id="learn"></p></div>
+        <div class="card"><h3>Entre terminales</h3><p id="diff"></p></div>
+        <div class="card ex"><h3>Ejercicio</h3><p id="ex"></p></div>
+      </div>
+      <div class="results">
+        <div class="card">
+          <h3>Estado del proyecto</h3>
+          <ul class="chk" id="chk"></ul>
+        </div>
+        <div class="card live" id="live">
+          <h3>Web en línea</h3>
+          <p class="desc" id="live-wait">Se publica en el paso 7.</p>
+          <div class="mini" id="mini" hidden><div class="u">https://ana-dev.github.io/mi-web/</div><div class="b">Mi Web<br><span>Empezar</span></div></div>
+        </div>
+        <div class="card" id="lh">
+          <h3>Informe Lighthouse</h3>
+          <p class="desc" id="lh-wait">Se mide en el paso 8.</p>
+          <div class="gauges" id="gauges"></div>
+        </div>
+      </div>
+    </div>
+    <p class="wrap note">Usuario, rutas, identificadores y salidas de terminal son de ejemplo; los comandos son reales.</p>
+  </section>
+  
+  <section class="band alt" id="vinculos" aria-labelledby="t-duo">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 id="t-duo">Doble pantalla: reparar vínculos rotos</h2>
+        <p>El mismo fragmento escrito dos veces a la vez. A la izquierda, el error que funciona en tu PC pero falla en el servidor; a la derecha, la versión correcta con sus atributos.</p>
+      </div>
+      <div class="cases" id="cases" role="tablist" aria-label="Casos de vínculos rotos"></div>
+      <div class="duo">
+        <div class="pane l">
+          <div class="ph"><span>Con error</span><span class="f" id="f-l"></span></div>
+          <pre class="ed" id="ed-l" aria-label="Código con error"></pre>
+          <div class="view"><div class="url"><i></i><span id="u-l"></span></div><div class="scr wait" id="v-l"></div></div>
+          <div class="con" id="c-l"></div>
+        </div>
+        <div class="pane r">
+          <div class="ph"><span>Corregido</span><span class="f" id="f-r"></span></div>
+          <pre class="ed" id="ed-r" aria-label="Código corregido"></pre>
+          <div class="view"><div class="url"><i></i><span id="u-r"></span></div><div class="scr wait" id="v-r"></div></div>
+          <div class="con" id="c-r"></div>
+        </div>
+      </div>
+      <div class="why">
+        <div class="card"><h3>Por qué falla y cómo se arregla</h3><p id="why"></p></div>
+        <div class="card fixcmd">
+          <h3>Acciones</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button id="replay" type="button">Repetir</button><button id="copyfix" type="button">Copiar código corregido</button></div>
+          <div id="fixcmd"></div>
+        </div>
+      </div>
+      <h3 style="margin-top:32px">Cómo encontrar vínculos rotos antes que tus visitantes</h3>
+      <div class="find">
+        <div class="card"><h3>Consola del navegador</h3><p class="desc">F12, pestaña Consola: cada recurso que falla aparece en rojo con su 404.</p><code>F12 &gt; Consola &gt; filtrar: 404</code></div>
+        <div class="card"><h3>Revisar todo el sitio</h3><p class="desc">linkinator recorre cada página publicada y lista los enlaces rotos.</p><code>npx linkinator https://ana-dev.github.io/mi-web/ --recurse</code></div>
+        <div class="card"><h3>Nombres exactos</h3><p class="desc">Muestra los nombres tal como los subirá Git, con sus mayúsculas.</p><code>git ls-files assets/img</code></div>
+        <div class="card"><h3>Buscar la línea</h3><p class="desc">Localiza en qué archivo y línea está la ruta equivocada.</p><code>git grep -n "Logo.png"</code></div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="band" id="chuleta" aria-labelledby="t-cheat">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 id="t-cheat">Chuleta: el mismo comando en tres terminales</h2>
+        <p>La columna de la terminal que elegiste arriba aparece resaltada.</p>
+      </div>
+      <div class="tablew">
+        <table class="stack" id="cheat" data-shell="ps">
+          <thead><tr><th>Acción</th><th class="c-ps">PowerShell</th><th class="c-cmd">CMD</th><th class="c-sh">Linux</th></tr></thead>
+          <tbody id="cheat-b"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  
+  <section class="band alt" id="quiz" aria-labelledby="t-quiz">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 id="t-quiz">Comprueba lo aprendido</h2>
+        <p>Ocho preguntas sobre terminal, rutas, GitHub y seguridad. Cada respuesta se explica al momento.</p>
+      </div>
+      <div class="score"><b id="score">0 de 8</b><div class="meter" aria-hidden="true"><i id="meter"></i></div><button id="qreset" type="button">Reiniciar quiz</button></div>
+      <div class="quiz" id="qz"></div>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="band foot" id="contacto">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#inicio"><img src="assets/img/logo-mesa-creativa.svg" alt="" width="40" height="40">Mesa Creativa</a>
+      <h2 style="margin-top:18px">¿Quieres publicar tu web con nosotros?</h2>
+      <p>Diseñamos, protegemos y publicamos páginas web con IA, en España y en Venezuela.</p>
+    </div>
+    <ul class="contact">
+      <li><a href="https://mesacreativaccs.com"><span>Web</span><strong>mesacreativaccs.com</strong></a></li>
+      <li><a href="mailto:hola@mesacreativaccs.com"><span>Email</span><strong>hola@mesacreativaccs.com</strong></a></li>
+      <li><a href="https://wa.me/34668580249"><span>WhatsApp</span><strong>+34 668 58 02 49</strong></a></li>
+      <li><a href="https://www.instagram.com/mesacreativaccs/"><span>Instagram</span><strong>@mesacreativaccs</strong></a></li>
+    </ul>
+  </div>
+
+  <div class="wrap thanks">
+    <h3>Agradecimientos especiales</h3>
+    <figure class="thx-letter">
+      <blockquote>
+        <p class="thx-hi">Gracias, profesor Ricardo Santiago Tome.</p>
+        <p>Este curso nace de tu manera de enseñar. <strong>Eficaz</strong>, porque cada clase deja algo que se puede aplicar al día siguiente. <strong>Efectiva</strong>, porque conviertes lo complejo en pasos claros que cualquiera puede seguir. <strong>Comprensiva y amable</strong>, porque escuchas, tienes paciencia y te aseguras de que nadie se quede atrás.</p>
+        <p>Gracias, sobre todo, por tu <strong>apertura</strong>: por abrir el aula a las nuevas tecnologías sin miedo y por <strong>incluir la inteligencia artificial</strong> en el desarrollo de apps y páginas web como una herramienta más, siempre con criterio y al servicio de las personas. Nos has enseñado a publicar webs, pero también a aprender con curiosidad y a no tenerle miedo a lo nuevo.</p>
+        <p class="thx-end">Con admiración y de corazón: gracias.</p>
+      </blockquote>
+      <figcaption>— Mesa Creativa y el alumnado del curso de publicación de páginas web</figcaption>
+    </figure>
+    <div class="thx">
+      <div><span>Profesor</span><strong>Ricardo Santiago Tome</strong></div>
+      <a href="https://www.focyl.com/"><span>Instituto de formación</span><strong>FOCYL</strong><em>focyl.com</em></a>
+      <a href="https://training-consulting.es/"><span>Instituto de formación</span><strong>TRAINING CONSULTING</strong><em>training-consulting.es</em></a>
+    </div>
+  </div>
+  <p class="wrap copy">© 2026 Mesa Creativa. Curso de publicación de páginas web con IA.</p>
+</footer>
+
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/modules.js" defer></script>
+<script src="assets/js/explorer.js" defer></script>
+<script src="assets/js/sencillo.js" defer></script>
+<script src="assets/js/glossary.js" defer></script>
+<script src="assets/js/glosario-ui.js" defer></script>
+<script src="assets/js/sims.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

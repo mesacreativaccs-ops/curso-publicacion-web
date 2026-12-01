@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mesacreativaccs-ops.github.io/curso-publicacion-web/sitemap.xml
