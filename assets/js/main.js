@@ -6,6 +6,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
    aunque Windows tenga desactivados los «Efectos de animación» (prefers-reduced-motion). */
 const reduce = false;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* Las tipografias cargan sin bloquear el pintado: media=print y se activan al cargar (sin onload en linea, que la CSP prohibe) */
+(() => { const gf = document.getElementById('gfonts'); if (!gf) return; const on = () => { gf.media = 'all'; }; if (gf.sheet) on(); else gf.addEventListener('load', on, { once: true }); })();
+/* Los formularios de los simuladores son de mentira: ninguno envia nada (sustituye a onsubmit en linea, que la CSP prohibe) */
+document.addEventListener('submit', e => e.preventDefault());
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
 /* ---------- Resaltado de sintaxis ---------- */
@@ -412,8 +416,10 @@ renderQuiz();
 const MODS = D.modules;
 let active = 'home';
 /* Al insertar el módulo del prompt como número 1, el progreso guardado de versiones anteriores se desplaza una posición. */
-try { const r = store('rev'); if (r !== '3') { let d = JSON.parse(store('done') || '[]'); if (r !== '2') d = d.map(n => n + 1); const MAP = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 11, 6: 5, 7: 6, 8: 7, 9: 8, 10: 14, 11: 10, 12: 12, 13: 13, 14: 9 }; d = d.map(n => MAP[n] || n); if (d.length) store('done', JSON.stringify(d)); store('rev', '3'); } } catch (e) { }
-const doneSet = () => { try { return new Set(JSON.parse(store('done') || '[]')); } catch (e) { return new Set(); } };
+/* localStorage es editable por cualquiera: se aceptan solo enteros de modulo validos (se usan luego en selectores) */
+const cleanDone = a => Array.isArray(a) ? a.filter(n => Number.isInteger(n) && n >= 1 && n <= 99) : [];
+try { const r = store('rev'); if (r !== '4') { let d = cleanDone(JSON.parse(store('done') || '[]')); if (r !== '2' && r !== '3') d = d.map(n => n + 1); if (r !== '3') { const M3 = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 11, 6: 5, 7: 6, 8: 7, 9: 8, 10: 14, 11: 10, 12: 12, 13: 13, 14: 9 }; d = d.map(n => M3[n] || n); } const M4 = { 1: 1, 2: 3, 3: 4, 4: 5, 5: 7, 6: 8, 7: 9, 8: 10, 9: 11, 10: 12, 11: 13, 12: 14, 13: 15, 14: 17, 15: 18 }; d = [...new Set(d.map(n => M4[n] || n))]; if (d.length) store('done', JSON.stringify(d)); store('rev', '4'); } } catch (e) { }
+const doneSet = () => { try { return new Set(cleanDone(JSON.parse(store('done') || '[]'))); } catch (e) { return new Set(); } };
 function markDone(n) { const d = doneSet(); if (d.has(n)) return; d.add(n); store('done', JSON.stringify([...d])); renderRoute(); document.querySelectorAll('.dots a[data-n="' + n + '"]').forEach(a => a.classList.add('done')); }
 const ridge = '<svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V86c90-14 150-40 230-58 60-14 95 18 160 6 70-14 110-46 190-40 80 6 120 44 200 50 70 6 120-30 200-34 90-4 150 36 240 46 90 10 150-10 220 2v62z" fill="#1a40e0"/><path d="M0 120v-18c120-10 210-30 330-26 110 4 190 24 300 20 120-4 200-28 330-26 130 2 220 24 340 22 60-1 100-6 140-10v38z" fill="#1636c8"/></svg>';
 
@@ -928,6 +934,135 @@ ANIM.hostchooser = {
   }
 };
 
+/* ---- Canva y otras herramientas: esqueleto de una página, sección a sección ---- */
+ANIM.pagebuilder = {
+  html: (b, bi) => alBox(b, alRoot('pagebuilder', bi, '<div class="pb-tabs" role="group" aria-label="Elige un ejemplo">' + b.examples.map((x, i) => '<button type="button" data-pbx="' + i + '">' + esc(x.name) + '</button>').join('') + '</div><div class="pb-grid"><div class="pb-wire" aria-label="Esqueleto de la página"></div><div class="pb-info" aria-live="polite"></div></div>')),
+  bind(root, b) {
+    let ex = 0, sc = 0;
+    const wire = root.querySelector('.pb-wire'), info = root.querySelector('.pb-info');
+    const draw = () => {
+      const x = b.examples[ex], s = x.sections[sc];
+      root.querySelectorAll('[data-pbx]').forEach((t, i) => { t.classList.toggle('on', i === ex); t.setAttribute('aria-pressed', String(i === ex)); });
+      wire.innerHTML = x.sections.map((q, i) => '<button type="button" class="pb-s' + (i === sc ? ' on' : '') + (i === 0 ? ' hero' : '') + '" data-pbs="' + i + '" aria-pressed="' + (i === sc) + '"><b>' + (i + 1) + '. ' + esc(q[0]) + '</b></button>').join('');
+      info.innerHTML = '<p class="pb-goal"><b>Objetivo de la página:</b> ' + esc(x.goal) + '</p><div class="pb-det pop"><h4>' + esc(s[0]) + '</h4><p><b>Qué lleva:</b> ' + esc(s[1]) + '</p><p><b>Ejemplo:</b> ' + esc(s[2]) + '</p></div>' +
+        '<div class="pb-pal" aria-label="Paleta sugerida">' + x.palette.map(c => '<span style="background:' + c[0] + ';color:' + c[1] + '">' + c[0] + '</span>').join('') + '</div>' +
+        '<p class="pb-cnt">Secciones: <b>' + x.sections.length + '</b> de 10 posibles en el plan gratuito de Canva.</p><p class="pb-tip">' + esc(x.tip) + '</p>';
+    };
+    root.addEventListener('click', e => {
+      const t = e.target.closest('[data-pbx]'), s = e.target.closest('[data-pbs]');
+      if (t) { ex = +t.dataset.pbx; sc = 0; draw(); } else if (s) { sc = +s.dataset.pbs; draw(); }
+    });
+    draw();
+  }
+};
+
+/* ---- Seguridad: el mismo comentario, sin proteger y con escape (nada se ejecuta de verdad) ---- */
+ANIM.xsslab = {
+  html: (b, bi) => alBox(b, alRoot('xsslab', bi, '<div class="xl-pre" role="group" aria-label="Ejemplos de comentario">' + b.samples.map((s, i) => '<button type="button" data-xp="' + i + '">' + esc(s[0]) + '</button>').join('') + '</div><label class="xl-l">Comentario del visitante<input class="xl-in" type="text" spellcheck="false" autocomplete="off" maxlength="120"></label>' +
+    '<div class="xl-mode" role="group" aria-label="Modo"><button type="button" data-xm="bad" class="on">Sin proteger</button><button type="button" data-xm="ok">Con escape</button></div>' +
+    '<div class="xl-two"><div><span class="lbl">Código de tu web</span><div class="al-cmd"><code class="xl-code"></code></div></div><div><span class="lbl">Lo que ve la gente</span><div class="xl-out" aria-live="polite"></div></div></div><p class="al-say xl-say"></p>')),
+  bind(root, b) {
+    let mode = 'bad';
+    const inp = root.querySelector('.xl-in'), out = root.querySelector('.xl-out'), say = root.querySelector('.xl-say'), code = root.querySelector('.xl-code');
+    const danger = /<\s*(script|img|iframe|svg|a|body|input|link|style)\b|\bon\w+\s*=|javascript:/i;
+    const draw = () => {
+      const v = inp.value; out.textContent = '';
+      code.textContent = mode === 'bad' ? 'caja.innerHTML = comentario' : 'caja.textContent = comentario';
+      root.querySelectorAll('[data-xm]').forEach(x => x.classList.toggle('on', x.dataset.xm === mode));
+      if (!v) { say.className = 'al-say xl-say'; say.textContent = 'Escribe un comentario o elige un ejemplo.'; return; }
+      if (mode === 'ok') { out.textContent = v; say.className = 'al-say xl-say'; say.textContent = 'Con escape, el navegador trata todo como texto: lo que escribas se muestra tal cual y nunca se ejecuta. Es la defensa básica.'; return; }
+      if (danger.test(v)) {
+        const w = document.createElement('div'); w.className = 'xl-hit'; w.textContent = '⚠ Aquí el navegador ejecutaría el código del atacante (en esta simulación no se ejecuta nada).'; out.appendChild(w);
+        say.className = 'al-say xl-say bad'; say.textContent = 'Sin proteger, el texto se interpreta como HTML. Con un código así, un atacante podría robar sesiones, redirigir a otra web o cambiar lo que ve el visitante. Esto se llama XSS.'; return;
+      }
+      v.split(/(<\/?(?:b|i)>)/i).reduce((cur, p) => { const m = /^<(\/?)(b|i)>$/i.exec(p); if (m) { if (m[1]) return cur === out ? out : cur.parentNode; const el = document.createElement(m[2].toLowerCase()); cur.appendChild(el); return el; } cur.appendChild(document.createTextNode(p)); return cur; }, out);
+      say.className = 'al-say xl-say'; say.textContent = 'Este texto es inofensivo, pero sin escape cualquier etiqueta se interpretaría. Prueba ahora el ejemplo del atacante.';
+    };
+    root.addEventListener('click', e => {
+      const p = e.target.closest('[data-xp]'), m = e.target.closest('[data-xm]');
+      if (p) { inp.value = b.samples[+p.dataset.xp][1]; draw(); } else if (m) { mode = m.dataset.xm; draw(); }
+    });
+    inp.addEventListener('input', draw); draw();
+  }
+};
+
+/* ---- Seguridad: cabeceras HTTP con nota y archivo _headers generado ---- */
+ANIM.headerslab = {
+  html: (b, bi) => alBox(b, alRoot('headerslab', bi, '<div class="hl-host" role="group" aria-label="Dónde publicas"><button type="button" data-hh="cf" class="on">Cloudflare (archivo _headers)</button><button type="button" data-hh="gh">GitHub Pages</button></div><div class="hl-grid"><ul class="hl-list">' +
+    b.hdrs.map((h, i) => '<li><label><input type="checkbox" data-hk="' + i + '"><span><b>' + esc(h.name) + '</b><small>' + esc(h.why) + '</small></span></label></li>').join('') + '</ul><div class="hl-res"><div class="hl-grade" aria-live="polite"><b class="hl-g">F</b><span class="hl-pt"></span></div><div class="codebox"><div class="codebar"><span class="hl-file">_headers</span></div><pre class="hl-pre"></pre></div></div></div><p class="al-say hl-say"></p>')),
+  bind(root, b) {
+    let host = 'cf';
+    const g = root.querySelector('.hl-g'), pt = root.querySelector('.hl-pt'), pre = root.querySelector('.hl-pre'), say = root.querySelector('.hl-say'), file = root.querySelector('.hl-file');
+    const draw = () => {
+      const on = [...root.querySelectorAll('[data-hk]')].map(c => c.checked);
+      root.querySelectorAll('[data-hh]').forEach(x => x.classList.toggle('on', x.dataset.hh === host));
+      const gh = host === 'gh';
+      root.querySelectorAll('[data-hk]').forEach((c, i) => { c.disabled = gh && !b.hdrs[i].meta; });
+      const pts = b.hdrs.reduce((a, h, i) => a + (on[i] && (!gh || h.meta) ? h.pts : 0), 0);
+      const L = pts >= 90 ? 'A' : pts >= 70 ? 'B' : pts >= 50 ? 'C' : pts >= 30 ? 'D' : 'F';
+      g.textContent = L; g.className = 'hl-g g' + L; pt.textContent = pts + ' de 100 puntos';
+      if (gh) {
+        file.textContent = 'index.html (dentro de <head>)';
+        pre.textContent = b.hdrs.some((h, i) => on[i] && h.meta) ? b.hdrs.filter((h, i) => on[i] && h.meta).map(h => h.meta).join('\n') : '<!-- Activa alguna casilla para ver la etiqueta meta -->';
+        say.textContent = 'GitHub Pages no te deja elegir cabeceras HTTP. Sí aplica HTTPS (activa «Enforce HTTPS») y puedes poner la política CSP con una etiqueta meta, que cubre parte de la protección. Para el resto, pon Cloudflare delante.';
+      } else {
+        file.textContent = '_headers';
+        pre.textContent = on.some(Boolean) ? '/*\n' + b.hdrs.filter((h, i) => on[i]).map(h => '  ' + h.line).join('\n') : '# Marca casillas para generar tu archivo _headers';
+        say.textContent = 'Con Cloudflare, el archivo _headers en la raíz de tu proyecto añade estas cabeceras a todas las páginas. Después, compruébalo en securityheaders.com.';
+      }
+    };
+    root.addEventListener('change', e => { if (e.target.matches('[data-hk]')) draw(); });
+    root.addEventListener('click', e => { const h = e.target.closest('[data-hh]'); if (h) { host = h.dataset.hh; draw(); } });
+    draw();
+  }
+};
+
+/* ---- Seguridad: alertas de GitHub (Dependabot, secretos, CodeQL) ---- */
+ANIM.alertlab = {
+  html: (b, bi) => alBox(b, alRoot('alertlab', bi, '<div class="alr-grid"><fieldset class="alr-sw"><legend>Seguridad del repositorio (Settings → Advanced Security)</legend>' + b.switches.map((s, i) => '<label><input type="checkbox" data-as="' + i + '"><span><b>' + esc(s[0]) + '</b><small>' + esc(s[1]) + '</small></span></label>').join('') + '<button type="button" data-aa="all">Activar todas</button><button type="button" data-aa="none">Desactivar todas</button></fieldset>' +
+    '<div class="alr-sc"><span class="lbl">Ahora ocurre esto…</span><div class="alr-btns">' + b.events.map((s, i) => '<button type="button" data-ae="' + i + '">' + esc(s[0]) + '</button>').join('') + '</div><div class="alr-out" aria-live="polite"><p class="al-say">Activa o apaga protecciones y lanza un suceso para ver cómo reacciona GitHub.</p></div><p class="alr-n"></p></div></div>')),
+  bind(root, b) {
+    const sw = () => [...root.querySelectorAll('[data-as]')].map(c => c.checked), out = root.querySelector('.alr-out'), n = root.querySelector('.alr-n');
+    const cnt = () => { const k = sw().filter(Boolean).length; n.textContent = 'Protecciones activas: ' + k + ' de ' + b.switches.length; };
+    root.addEventListener('change', e => { if (e.target.matches('[data-as]')) cnt(); });
+    root.addEventListener('click', e => {
+      const a = e.target.closest('[data-aa]'), v = e.target.closest('[data-ae]');
+      if (a) { root.querySelectorAll('[data-as]').forEach(c => { c.checked = a.dataset.aa === 'all'; }); cnt(); return; }
+      if (!v) return;
+      const ev = b.events[+v.dataset.ae], r = ev[1](sw());
+      out.innerHTML = '<div class="alr-card pop ' + r[0] + '"><b>' + esc(r[1]) + '</b><p>' + esc(r[2]) + '</p></div>';
+    });
+    cnt();
+  }
+};
+
+/* ---- Seguridad: ¿esta clave puede ir en la web o no? ---- */
+ANIM.keylab = {
+  html: (b, bi) => alBox(b, alRoot('keylab', bi, '<ul class="kl-list">' + b.keys.map((k, i) => '<li data-kk="' + i + '"><div class="kl-k"><b>' + esc(k[0]) + '</b><code>' + esc(k[1]) + '</code></div><div class="kl-b"><button type="button" data-kc="web">🌐 Puede ir en la web</button><button type="button" data-kc="sec">🔒 Solo servidor</button></div><p class="kl-f" aria-live="polite"></p></li>').join('') + '</ul><p class="al-say kl-sc"></p><div class="al-ctl"><button type="button" data-kr="1">Reiniciar</button></div>')),
+  bind(root, b) {
+    const done = new Map(), sc = root.querySelector('.kl-sc');
+    const upd = () => { const ok = [...done.values()].filter(Boolean).length; sc.className = 'al-say kl-sc'; sc.textContent = done.size ? 'Aciertos: ' + ok + ' de ' + done.size + ' respondidas (' + b.keys.length + ' en total).' : 'Decide dónde puede vivir cada dato.'; };
+    root.addEventListener('click', e => {
+      const r = e.target.closest('[data-kr]'); if (r) { done.clear(); root.querySelectorAll('.kl-list li').forEach(li => { li.className = ''; li.querySelector('.kl-f').textContent = ''; li.querySelectorAll('button').forEach(x => { x.disabled = false; }); }); upd(); return; }
+      const c = e.target.closest('[data-kc]'); if (!c) return;
+      const li = c.closest('li'), k = b.keys[+li.dataset.kk], ok = c.dataset.kc === k[2];
+      done.set(+li.dataset.kk, ok); li.className = ok ? 'ok' : 'ko';
+      li.querySelector('.kl-f').textContent = (ok ? '✔ Correcto. ' : '✘ No. ') + k[3];
+      li.querySelectorAll('button').forEach(x => { x.disabled = true; }); upd();
+    });
+    upd();
+  }
+};
+
+/* ---- Cloudflare: el viaje de una visita, protección a protección ---- */
+ANIM.cflab = {
+  html: (b, bi) => alBox(b, alRoot('cflab', bi, '<ol class="cf-row" aria-label="Recorrido de la visita">' + b.nodes.map((n, i) => '<li data-cn="' + i + '"><span>' + n[0] + '</span><b>' + esc(n[1]) + '</b></li>').join('') + '</ol><p class="al-say cf-say" aria-live="polite"></p>' + alCtl)),
+  bind(root, b) {
+    const say = root.querySelector('.cf-say'), nodes = [...root.querySelectorAll('[data-cn]')];
+    alStep(root, b.nodes.length, st => { nodes.forEach((n, i) => { n.classList.toggle('on', i === st); n.classList.toggle('past', i < st); }); say.textContent = b.nodes[st][2]; }, 3600);
+  }
+};
+
 /* ---- Permisos: calculadora chmod con casillas ---- */
 ANIM.chmodlab = {
   html: (b, bi) => {
@@ -1360,11 +1495,14 @@ function bindPhotoLab(root) {
 /* ---- CSS en directo: se escribe a la izquierda y la página cambia a la derecha ---- */
 function bindCssLive(root, b) {
   const code = root.querySelector('.cl-code'), fr = root.querySelector('iframe'), say = root.querySelector('.cl-say'), stepL = root.querySelector('.cl-step'), btns = [...root.querySelectorAll('[data-cs]')], playB = root.querySelector('[data-cc=play]');
-  fr.srcdoc = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0}</style><style id="s"></style></head><body>' + b.html + '</body></html>';
+  fr.srcdoc = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style id="s"></style></head><body>' + b.html + '</body></html>';
   let my = 0, playing = !reduce, cur = -1;
   const doc = () => fr.contentDocument, styleEl = () => doc() && doc().getElementById('s');
   const frame = root.querySelector('.cl-frame');
-  const apply = css => { const s = styleEl(); if (!s) return; s.textContent = css; if (css && frame) { frame.classList.remove('flash'); void frame.offsetWidth; frame.classList.add('flash'); } };
+  /* Con CSP estricta no se puede escribir texto dentro de un <style> en caliente: se inserta cada regla por CSSOM (insertRule), que la CSP permite */
+  const rulesOf = css => { const out = []; let depth = 0, cur = ''; css.replace(/\/\*[\s\S]*?\*\//g, '').split('').forEach(ch => { cur += ch; if (ch === '{') depth++; else if (ch === '}' && --depth === 0) { out.push(cur.trim()); cur = ''; } }); return out; };
+  const setCss = (s, css) => { const sh = s.sheet; if (!sh) { s.textContent = css; return; } while (sh.cssRules.length) sh.deleteRule(0); rulesOf('body{margin:0}\n' + css).forEach(r => { try { sh.insertRule(r, sh.cssRules.length); } catch (e) { } }); };
+  const apply = css => { const s = styleEl(); if (!s) return; setCss(s, css); if (css && frame) { frame.classList.remove('flash'); void frame.offsetWidth; frame.classList.add('flash'); } };
   const hl = t => esc(t).replace(/(\/\*.*?\*\/)/g, '<i class="c">$1</i>').replace(/([.#][\w-]+|:[\w-]+|\[[^\]]+\])(?=[^{}]*\{)/g, '<i class="s">$1</i>').replace(/([\w-]+)(\s*:)(?![^{]*\{)/g, '<i class="p">$1</i>$2').replace(/(--[\w-]+)/g, '<i class="v">$1</i>');
   const mark = i => { btns.forEach((x, j) => { x.classList.toggle('on', j === i); x.classList.toggle('done', j < i); }); stepL.textContent = 'Paso ' + (i + 1) + ' de ' + b.steps.length; say.innerHTML = '<b>' + esc(b.steps[i][0]) + '</b><p>' + esc(b.steps[i][1]) + '</p>'; glossify(say); };
   const until = i => b.steps.slice(0, i).map(x => x[2]).join('\n\n');
@@ -1732,7 +1870,7 @@ function show(view) {
   document.querySelectorAll('.nav a').forEach(a => a.removeAttribute('aria-current'));
 }
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1)) || 'inicio';
+  let h = 'inicio'; try { h = decodeURIComponent(location.hash.slice(1)) || 'inicio'; } catch (e) { /* hash mal formado: se vuelve al inicio */ }
   run++; miniRun++; resume();
   const m = MODS.find(x => x.id === h);
   if (h === 'inicio') { show('inicio'); active = 'home'; renderRoute(); minis(); window.scrollTo(0, 0); return; }

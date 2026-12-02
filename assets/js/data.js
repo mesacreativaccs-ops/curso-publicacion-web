@@ -275,7 +275,7 @@ $ gh pr merge 1 --squash --delete-branch
 {
   t: 'Seguridad y RLS',
   d: 'Comprueba que .env nunca se sube, activa las alertas de Dependabot y guarda las políticas RLS como migración dentro del repositorio.',
-  learn: 'RLS hace que cada usuario solo vea y edite sus filas. Sin políticas, nadie accede: es seguro por defecto. Lo practicaste en el módulo 9.',
+  learn: 'RLS hace que cada usuario solo vea y edite sus filas. Sin políticas, nadie accede: es seguro por defecto. Lo practicaste en el módulo 16 (Seguridad web).',
   diff: 'Para ver un archivo: Get-Content en PowerShell, type en CMD y cat en Linux. Para encadenar: ; en PowerShell 5.1 y && en CMD y Linux.',
   ex: 'Escribe una política para que cada usuario solo pueda borrar sus propias filas (for delete).',
   ps: '@' + WP + String.raw`

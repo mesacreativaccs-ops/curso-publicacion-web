@@ -2,9 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curso de publicación de páginas web con IA · Mesa Creativa</title>
-<meta name="description" content="Curso de publicación de páginas web con IA de Mesa Creativa: define la idea y el prompt de tu web (estructura, colores 40-40-20, textos y fotos) y publícala con Git, GitHub, Claude Code, Lighthouse, WampServer, FileZilla, InfinityFree y WordPress.">
+<meta name="description" content="Curso de publicación de páginas web con IA de Mesa Creativa: define la idea y el prompt de tu web (estructura, colores 40-40-20, textos y fotos) y publícala con Git, GitHub, Claude Code, Canva, Visual Studio Code, Lighthouse, seguridad web, WampServer, FileZilla, InfinityFree y WordPress.">
 <meta name="author" content="Mesa Creativa">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://mesacreativaccs-ops.github.io/curso-publicacion-web/">
@@ -31,7 +33,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" id="gfonts">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
 <link rel="stylesheet" href="assets/css/styles.css">
 <script type="application/ld+json">
@@ -39,7 +41,7 @@
   "@context": "https://schema.org",
   "@type": "Course",
   "name": "Curso de publicación de páginas web con IA",
-  "description": "Define la idea y el prompt de tu web (estructura, colores 40-40-20, textos y fotografías) y publícala con Git, GitHub, Claude Code, Lighthouse, WampServer, FileZilla, InfinityFree y WordPress.",
+  "description": "Define la idea y el prompt de tu web (estructura, colores 40-40-20, textos y fotografías) y publícala con Git, GitHub, Claude Code, Canva, Visual Studio Code, Lighthouse, seguridad web, WampServer, FileZilla, InfinityFree y WordPress.",
   "inLanguage": "es",
   "educationalLevel": "Principiante a avanzado",
   "provider": { "@type": "Organization", "name": "Mesa Creativa" }
@@ -74,7 +76,7 @@
   </svg>
     <div class="wrap hero">
       <div>
-        <p class="kicker">Mesa Creativa · 15 módulos guiados · de la idea a la web publicada</p>
+        <p class="kicker">Mesa Creativa · 18 módulos guiados · de la idea a la web publicada</p>
         <h1>Curso de publicación de páginas web con IA</h1>
         <p class="lead">Aprende a definir la web que quieres, a pedírsela a la inteligencia artificial y a publicarla paso a paso. Empiezas con la idea, la estructura, los colores y las fotos, y terminas con tu página en internet, hecha a mano o con WordPress.</p>
         <p class="herotools"><span>Herramientas que usarás:</span> Terminal · GitHub · Claude Code · Lighthouse · WampServer · FileZilla · InfinityFree · WordPress</p>
@@ -110,7 +112,7 @@
     <path d="M0 120v-18c120-10 210-30 330-26 110 4 190 24 300 20 120-4 200-28 330-26 130 2 220 24 340 22 60-1 100-6 140-10v38z" fill="#1636c8"/>
   </svg>
     <div class="wrap">
-      <div class="mtop"><span class="chip-b" id="fin-chip">Módulo 10 de 10</span><span class="chip-b">Proyecto</span><span class="chip-b">90 min</span></div>
+      <div class="mtop"><span class="chip-b" id="fin-chip">Módulo 18 de 18</span><span class="chip-b">Proyecto</span><span class="chip-b">90 min</span></div>
       <h1>Proyecto final: de una carpeta vacía a una web publicada</h1>
       <p class="lead">Nueve flujos con comandos reales que juntan todo lo aprendido: herramientas, estructura, árbol de carpetas, Claude Code, GitHub, seguridad con RLS, publicación, Lighthouse y corrección de un vínculo roto.</p>
       <div class="jump"><button type="button" data-jump="terminal">Terminal</button><button type="button" data-jump="vinculos">Vínculos rotos</button><button type="button" data-jump="chuleta">Chuleta</button><button type="button" data-jump="quiz">Quiz final</button></div>
@@ -260,10 +262,32 @@
       </blockquote>
       <figcaption>— Mesa Creativa y el alumnado del curso de publicación de páginas web</figcaption>
     </figure>
+    <div class="thx-pair">
+      <figure class="thx-letter thx-dev">
+        <blockquote>
+          <p class="thx-hi">Gracias, desarrolladoras y desarrolladores del mundo.</p>
+          <p>Sin vuestro trabajo, nada de esto sería posible. La inteligencia artificial aprendió de lo que vosotros escribisteis, documentasteis y compartisteis durante años: el <strong>código abierto</strong>, las respuestas en los foros, las guías y los errores que contasteis para que otras personas no los repitieran.</p>
+          <p>Gracias, sobre todo, por vuestra <strong>experiencia</strong>. Es la que detecta lo que la IA pasa por alto y corrige las <strong>malas prácticas</strong> que a veces comete: una clave en el sitio equivocado, una consulta sin proteger, una librería dudosa. Y es la que entiende por qué algo funciona, no solo que funciona.</p>
+          <p>Las herramientas cambian, pero vuestro criterio sigue siendo un <strong>eslabón imprescindible de la cadena</strong>. La IA acelera; las personas responden de lo que se publica.</p>
+          <p class="thx-end">Con respeto y gratitud: gracias.</p>
+        </blockquote>
+        <figcaption>— Mesa Creativa y el alumnado del curso</figcaption>
+      </figure>
+      <figure class="thx-letter thx-min">
+        <blockquote>
+          <p class="thx-hi">Gracias al Ministerio de Educación, Formación Profesional y Deportes.</p>
+          <p>Por la <strong>oportunidad de formarnos</strong> y por hacerlo desde la <strong>inclusión</strong>: una formación profesional que abre la puerta a personas de cualquier edad y circunstancia para aprender un oficio con futuro.</p>
+          <p>Cursos como este existen porque alguien apuesta por que formarse es una forma de avanzar. Gracias por esa apuesta y por darnos la posibilidad de aprovecharla.</p>
+          <p class="thx-end">Con gratitud: gracias.</p>
+        </blockquote>
+        <figcaption>— Mesa Creativa y el alumnado del curso</figcaption>
+      </figure>
+    </div>
     <div class="thx">
       <div><span>Profesor</span><strong>Ricardo Santiago Tome</strong><span style="margin-top:12px">Alumno</span><strong>Robert Arocha</strong></div>
       <a href="https://www.focyl.com/"><span>Instituto de formación</span><strong>FOCYL</strong><em>focyl.com</em></a>
       <a href="https://training-consulting.es/"><span>Instituto de formación</span><strong>TRAINING CONSULTING</strong><em>training-consulting.es</em></a>
+      <a href="https://www.educacionfpydeportes.gob.es/"><span>Administración educativa</span><strong>Ministerio de Educación, Formación Profesional y Deportes</strong><em>educacionfpydeportes.gob.es</em></a>
     </div>
   </div>
   <p class="wrap copy">© 2026 Mesa Creativa. Curso de publicación de páginas web con IA.</p>

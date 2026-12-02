@@ -1,28 +1,33 @@
 # Curso de publicación web con IA · Mesa Creativa
 
-Material del **Curso de publicación de páginas web con IA** de Mesa Creativa. Es una página animada con **15 módulos progresivos**: empieza por la idea y el prompt de la web (estructura, colores con la regla 40-40-20, textos mínimos y fotografías) y sigue con comandos reales en **PowerShell, CMD y Linux**, Git, Claude Code, Lighthouse, WampServer, FileZilla, InfinityFree y WordPress.
+Material del **Curso de publicación de páginas web con IA** de Mesa Creativa. Es una página animada con **18 módulos progresivos**: empieza por la idea y el prompt de la web (estructura, colores con la regla 40-40-20, textos mínimos y fotografías) y sigue con comandos reales en **PowerShell, CMD y Linux**, Canva, Visual Studio Code, Git, Claude Code, WampServer, FileZilla, InfinityFree, WordPress, Cloudflare, seguridad web y Lighthouse.
 
 | Módulo | Tema | Nivel |
 |---|---|---|
 | 1 | El prompt de tu web: idea, estructura, color, fotos y SEO | Básico |
-| 2 | Comandos básicos de terminal | Básico |
-| 3 | Comandos intermedios | Intermedio |
-| 4 | Prácticas de CMD y Bash: preparar una entrega | Intermedio |
-| 5 | Git y GitHub a fondo | Intermedio |
-| 6 | El archivo .gitignore | Intermedio |
-| 7 | Releases con .gitignore | Avanzado |
-| 8 | Claude Code a fondo | Avanzado |
-| 9 | Conectores, skills y seguridad con Claude Code | Avanzado |
-| 10 | WampServer: tu servidor web local | Intermedio |
-| 11 | Permisos en Linux: usuarios, grupos y accesos (JSLinux) | Avanzado |
-| 12 | FileZilla: publicar por FTP, FTPS y SFTP | Intermedio |
-| 13 | InfinityFree y WordPress: publicar gratis con un subdominio | Intermedio |
-| 14 | Lighthouse a fondo | Avanzado |
-| 15 | Proyecto final: de carpeta vacía a web publicada | Proyecto |
+| 2 | Canva: construir una página web desde cero con plantillas | Básico |
+| 3 | Comandos básicos de terminal | Básico |
+| 4 | Comandos intermedios | Intermedio |
+| 5 | Prácticas de CMD y Bash: preparar una entrega | Intermedio |
+| 6 | Visual Studio Code: tu editor de código | Básico |
+| 7 | Git y GitHub a fondo | Intermedio |
+| 8 | El archivo .gitignore | Intermedio |
+| 9 | Releases con .gitignore | Avanzado |
+| 10 | Claude Code a fondo | Avanzado |
+| 11 | Conectores, skills y seguridad con Claude Code | Avanzado |
+| 12 | WampServer: tu servidor web local | Intermedio |
+| 13 | Permisos en Linux: usuarios, grupos y accesos (JSLinux) | Avanzado |
+| 14 | FileZilla: publicar por FTP, FTPS y SFTP | Intermedio |
+| 15 | InfinityFree, WordPress y Cloudflare: publicar gratis | Intermedio |
+| 16 | Seguridad web: protege tu página, tus claves y tus datos | Avanzado |
+| 17 | Lighthouse a fondo | Avanzado |
+| 18 | Proyecto final: de carpeta vacía a web publicada | Proyecto |
 
-**Ruta por bloques:** Idea y diseño (1) · Terminal (2-4) · Control de versiones (5-7) · Claude Code (8-9) · Servidor y publicación (10-13) · Calidad y rendimiento (14) · Proyecto final (15). Etiquetas: SEO, RLS y WordPress.
+**Ruta por bloques:** Idea y diseño (1-2) · Terminal y editor (3-6) · Control de versiones (7-9) · Claude Code (10-11) · Servidor y publicación (12-15) · Seguridad (16) · Calidad y rendimiento (17) · Proyecto final (18). Etiquetas: SEO, Canva, VS Code, Supabase, WordPress, HTTPS, RLS y Turnstile.
 
-**Laboratorios animados** (botones Anterior/Reproducir/Siguiente/Reiniciar) en los módulos 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 y 14, y **simuladores de terminal** (PowerShell, CMD y Bash, con sistema de archivos propio y validación de cada ejercicio) en los módulos 2, 3 y 4. Los comandos se escriben sin tildes ni eñes. El progreso guardado de versiones anteriores se migra solo a la nueva numeración.
+**Novedades de esta versión:** módulo de **Canva** (simulador del editor de sitios web y tres ejemplos de páginas sección a sección), módulo de **Visual Studio Code** (simulador con Emmet, Live Server, paleta de comandos, terminal integrada y Git), módulo de **Seguridad web** (XSS, cabeceras, claves de Supabase, RLS, alertas gratuitas de GitHub con Dependabot, escaneo de secretos y CodeQL, Cloudflare y Turnstile) y un nuevo apartado de Cloudflare Workers/Pages para publicar. El pie de página incluye un agradecimiento a las personas desarrolladoras y al Ministerio de Educación, Formación Profesional y Deportes.
+
+**Laboratorios animados** (botones Anterior/Reproducir/Siguiente/Reiniciar) en la mayoría de los módulos, **simuladores de programas** (Canva, Visual Studio Code, WampServer, FileZilla e InfinityFree) en doble pantalla con demostración automática, y **simuladores de terminal** (PowerShell, CMD y Bash, con sistema de archivos propio y validación de cada ejercicio) en los módulos 3, 4 y 5. Los comandos se escriben sin tildes ni eñes. El progreso guardado de versiones anteriores se migra solo a la nueva numeración.
 
 Cada módulo tiene un laboratorio animado en doble pantalla (la terminal a la izquierda y el Explorador de archivos a la derecha, que crea, mueve y borra carpetas al mismo tiempo que se escriben los comandos), explicaciones para sacarle provecho a cada herramienta y un cuestionario. El proyecto final recorre nueve pasos:
 
@@ -42,17 +47,26 @@ También incluye una **doble pantalla** con 8 casos de vínculos rotos (código 
 
 ```
 flujos-terminal/
-├── .github/workflows/deploy.yml   Publicación automática en GitHub Pages
+├── .github/
+│   ├── workflows/deploy.yml       Publicación en GitHub Pages (solo si pasa la comprobación)
+│   ├── workflows/seguridad.yml    Comprobación de seguridad en cada subida
+│   ├── workflows/codeql.yml       Análisis de código gratuito de GitHub (CodeQL)
+│   ├── scripts/seguridad.sh       Las reglas de seguridad (también se ejecuta en local)
+│   └── dependabot.yml             Avisos de acciones desactualizadas
+├── .well-known/security.txt       Cómo avisar de un fallo de seguridad
 ├── .vscode/                       Ajustes y extensiones recomendadas de VS Code
 ├── assets/
 │   ├── css/styles.css             Estilos
 │   ├── img/                       Logo y favicon (SVG, PNG y ICO) de Mesa Creativa
 │   └── js/
 │       ├── explorer.js            Explorador de archivos que reacciona a los comandos
-│       ├── modules.js             Contenido de los módulos 1 a 14
+│       ├── modules.js             Contenido de los módulos 1 a 17
 │       ├── data.js                Proyecto final: pasos, casos, chuleta y quiz
 │       └── main.js                Animaciones, navegación e interacción
 ├── 404.html                       Página de error propia
+├── _headers                       Cabeceras de seguridad para Cloudflare
+├── _config.yml                    Ajustes de GitHub Pages (publica .well-known)
+├── SECURITY.md                    Política de seguridad
 ├── favicon.ico                    Icono para navegadores que lo piden en la raíz
 ├── robots.txt                     Qué puede visitar Google
 ├── sitemap.xml                    Mapa de páginas para Google
@@ -60,7 +74,7 @@ flujos-terminal/
 └── README.md
 ```
 
-Para cambiar textos, comandos o preguntas, edita `assets/js/modules.js` (módulos 1 a 14; el orden del archivo decide su número) o `assets/js/data.js` (proyecto final).
+Para cambiar textos, comandos o preguntas, edita `assets/js/modules.js` (módulos 1 a 17; el orden del archivo decide su número) o `assets/js/data.js` (proyecto final).
 
 ## Abrirla en Visual Studio Code
 
@@ -88,12 +102,23 @@ La web quedará en `https://mesacreativaccs-ops.github.io/NOMBRE-DEL-REPO/`. Tod
 
 `index.html` incluye title, meta description, Open Graph, Twitter Card, canonical y datos estructurados (JSON-LD de tipo Course). Junto a él están `robots.txt` y `sitemap.xml`.
 
-**Antes de publicar:** sustituye `mesacreativaccs-ops.github.io/curso-publicacion-web/` por la dirección real de la web en `index.html` (canonical, og:url, og:image y twitter:image), `robots.txt` y `sitemap.xml`. La imagen para compartir es `assets/img/og-image.jpg` (1200 x 630).
+**URL publicada:** https://mesacreativaccs-ops.github.io/curso-publicacion-web/ (ya configurada en canonical, og, robots.txt y sitemap.xml).
 
 ## Agradecimientos especiales
 
 - Profesor: Ricardo Santiago Tome
 - Institutos de formación: [FOCYL](https://www.focyl.com/) y [TRAINING CONSULTING](https://training-consulting.es/)
+- Ministerio de Educación, Formación Profesional y Deportes: [educacionfpydeportes.gob.es](https://www.educacionfpydeportes.gob.es/), por la oportunidad de formación y la inclusión
+- Las desarrolladoras y los desarrolladores de todo el mundo: su experiencia corrige las malas prácticas que a veces comete la IA y sigue siendo un eslabón imprescindible de la cadena
+
+
+## Seguridad de esta web
+
+- **CSP** en una etiqueta meta (`index.html` y `404.html`): solo scripts propios, sin `eval` ni código en línea, sin objetos ni formularios, y sin conexiones a servidores. El HTML único para el USB lleva la CSP con la huella SHA-256 de cada script.
+- **Cabeceras para Cloudflare** en `_headers` (HSTS, `frame-ancestors`, Permissions-Policy, COOP/CORP). GitHub Pages no las lee.
+- **Comprobación automática** en `.github/scripts/seguridad.sh` (se ejecuta con `bash .github/scripts/seguridad.sh`) y en el workflow `seguridad.yml`; el despliegue no se publica si falla.
+- **CodeQL** (`codeql.yml`) y **Dependabot** (`dependabot.yml`) para avisos gratuitos. `SECURITY.md` y `.well-known/security.txt` explican cómo avisar de un fallo.
+- **Ajustes de GitHub** que se hacen en la web: Secret scanning + Push protection, Dependabot alerts, Private vulnerability reporting, Enforce HTTPS en Pages, verificación en dos pasos y protección de la rama `main`.
 
 ## Contacto
 

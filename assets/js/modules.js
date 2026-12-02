@@ -242,9 +242,115 @@ Antes de empezar, hazme las preguntas que necesites.` }
     ['¿Por qué empezar con un brief y no con el código?', ['Porque es obligatorio', 'Porque la IA trabaja mejor cuando sabe contexto, público y objetivo', 'Para gastar más tiempo', 'Porque Git lo pide'], 1, 'La calidad de lo que se genera depende de la claridad de lo que se pide.']
   ]
 },
+/* ---------------------------------------------------------------- Canva */
+{
+  id: 'canva', level: 'Básico', time: '60 min', title: 'Canva: construir una página web desde cero con plantillas', tags: ['Canva'], group: 'Idea y diseño',
+  goal: 'Crear y publicar un sitio web en Canva desde una plantilla: elegir la estructura, cambiar textos y colores, añadir secciones, publicar con una dirección gratuita y sacar imágenes y colores para usarlos después en una web hecha con código.',
+  intro: 'Canva no es solo para carteles: también construye páginas web completas sin escribir código. Es una herramienta ideal para empezar desde cero, probar una idea y enseñársela a un cliente en una tarde. Aquí practicas el camino completo con una maqueta: elegir plantilla, personalizar, publicar y reutilizar lo diseñado.',
+  sim: 'canva',
+  simNote: 'Simulación educativa del editor de sitios web de Canva. Los nombres de los menús y los límites de los planes pueden cambiar: compruébalos siempre en canva.com.',
+  lessons: [
+    { t: 'Crear un sitio web desde una plantilla', intro: 'Empezamos en la pantalla de inicio de Canva.', end: 'Tienes abierta una plantilla de portafolio: cada bloque es una sección de la página.', steps: [
+      { d: 'Pulsa «Crear un diseño»', x: 'Es el botón desde el que nace cualquier diseño en Canva.', f: 'cv-create', demo: [['click', '[data-cv=create]']] },
+      { d: 'Elige «Sitio web»', x: 'Así Canva te ofrece plantillas pensadas para páginas de internet: largas, con secciones una debajo de otra.', f: 'cv-web', demo: [['click', '[data-cv=type-web]']] },
+      { d: 'Abre la plantilla «Portafolio creativo»', x: 'Parte siempre de una plantilla: ya trae estructura, tipografías y espacios. Tú cambias el contenido.', f: 'cv-tpl', demo: [['click', '[data-cv=tpl-portfolio]']] }
+    ] },
+    { t: 'Personalizar texto, color y secciones', intro: 'La plantilla ya está abierta en el editor.', end: 'La página tiene tu título, una paleta coherente y una sección más.', steps: [
+      { d: 'Haz clic en el título y escribe el tuyo', x: 'Un título claro dice quién eres en tres segundos. Cambia el texto de la portada por tu nombre o el de tu negocio.', f: 'cv-text', demo: [['type', '[data-cv=el-title]', 'Portafolio de Ana Ruiz']] },
+      { d: 'Elige otra paleta de color', x: 'Una paleta cambia todos los colores a la vez, así la web mantiene la coherencia (la regla 40-40-20 del primer módulo).', f: 'cv-color', demo: [['click', '[data-cv=pal-1]']] },
+      { d: 'Añade una sección de galería', x: 'Cada sección nueva debe aportar algo. Recuerda el límite de 10 secciones por página del plan gratuito.', f: 'cv-section', demo: [['click', '[data-cv=add-gallery]']] }
+    ] },
+    { t: 'Publicar y compartir el enlace', intro: 'La página está lista para salir a internet.', end: 'Tu sitio tiene dirección pública y un código QR para compartirlo.', steps: [
+      { d: 'Pulsa «Publicar sitio web»', x: 'Es el paso que convierte el diseño en una página visible para cualquiera.', f: 'cv-pub', demo: [['click', '[data-cv=publish]']] },
+      { d: 'Escribe una dirección gratuita', x: 'En el plan gratuito la dirección termina en .my.canva.site. Usa minúsculas, números y guiones.', f: 'cv-domain', demo: [['type', '[data-cv=sub]', 'ana-portafolio']] },
+      { d: 'Pulsa «Publicar»', x: 'Canva publica y te da el enlace y un QR. Con el plan gratuito aparece «Designed with Canva» en el pie.', f: 'cv-live', demo: [['click', '[data-cv=go]']] }
+    ] },
+    { t: 'Sacar imágenes y colores para tu web de código', intro: 'Lo que diseñas en Canva también sirve para una web hecha con Claude Code.', end: 'Tienes una imagen descargada y la paleta en HEX lista para pegar en tu prompt.', steps: [
+      { d: 'Abre «Descargar»', x: 'Desde aquí exportas el diseño como imagen o archivo.', f: 'cv-dl', demo: [['click', '[data-cv=dl]']] },
+      { d: 'Elige PNG', x: 'PNG para fotos y capturas, SVG para logos, JPG si pesa demasiado. Después conviértelas a WebP para que la web cargue rápido.', f: 'cv-png', demo: [['click', '[data-cv=fmt-png]']] },
+      { d: 'Copia los colores en HEX', x: 'Pega esos códigos en tu prompt de Claude Code o en las variables CSS de tu web: así el código respeta tu diseño.', f: 'cv-copy', demo: [['click', '[data-cv=copy-pal]']] }
+    ] }
+  ],
+  blocks: [
+    { type: 'pagebuilder', title: 'Tres páginas, sección a sección', note: 'Elige un ejemplo y pulsa cada sección para ver qué lleva. Así sabes qué construir antes de abrir Canva.',
+      examples: [
+        { name: 'Portafolio personal', goal: 'Que un cliente vea tu trabajo y te escriba.', palette: [['#6d28d9', '#ffffff'], ['#f5f0ff', '#1b1030'], ['#1b1030', '#ffffff']], tip: 'Pon tus 3 mejores trabajos, no los 20. Menos es más.', sections: [
+          ['Portada', 'Tu nombre, a qué te dedicas en una frase y un botón.', 'Ana Ruiz · Diseño gráfico y marca personal · [Ver proyectos]'],
+          ['Sobre mí', 'Foto, dos o tres frases y tu forma de trabajar.', 'Diseñadora en Valladolid. Cuento historias con color y tipografía.'],
+          ['Proyectos', 'Tres trabajos con imagen, título y una línea de resultado.', 'Marca para una panadería · Cartel de fiestas · Web de una clínica'],
+          ['Servicios', 'Qué haces y para quién, en tres bloques.', 'Logotipos · Redes sociales · Páginas web'],
+          ['Contacto', 'Un solo camino claro: correo o WhatsApp.', 'hola@ejemplo.com · Escríbeme por WhatsApp']
+        ] },
+        { name: 'Restaurante de barrio', goal: 'Que lean la carta y reserven mesa.', palette: [['#c2410c', '#ffffff'], ['#fff7ed', '#431407'], ['#431407', '#ffffff']], tip: 'La carta en texto, no en una foto: se lee mejor en el móvil y Google la entiende.', sections: [
+          ['Portada', 'Nombre, tipo de cocina, ciudad y botón de reservar.', 'La Mesa de Ana · Cocina casera · [Reservar mesa]'],
+          ['Carta', 'Entrantes, platos y postres con precio.', 'Croquetas caseras 9 € · Arroz del día 14 € · Tarta de queso 5 €'],
+          ['Galería', 'Cuatro fotos reales del local y los platos.', 'Sala, barra, plato estrella y postre'],
+          ['Horario y mapa', 'Días, horas y dirección.', 'Mar-Dom 13:00-16:00 y 20:00-23:30 · Calle Mayor 4'],
+          ['Reservas', 'Teléfono y WhatsApp visibles.', 'Llama o escribe: te confirmamos en minutos']
+        ] },
+        { name: 'Tienda de flores', goal: 'Que elijan un ramo y hagan el pedido.', palette: [['#0f766e', '#ffffff'], ['#ecfdf5', '#042f2e'], ['#042f2e', '#ffffff']], tip: 'Cada producto con foto, nombre, precio y un botón claro de pedir.', sections: [
+          ['Portada', 'Mensaje claro y un botón de compra.', 'Flores del Pilar · Ramos hechos a mano · [Ver ramos]'],
+          ['Catálogo', 'Rosas, tulipanes y plantas con precio.', 'Ramo de rosas 25 € · Tulipanes 18 € · Orquídea 30 €'],
+          ['Cómo pedir', 'Tres pasos sencillos.', '1 Elige · 2 Escríbenos por WhatsApp · 3 Recíbelo hoy'],
+          ['Opiniones', 'Dos o tres comentarios reales de clientes.', '«Llegaron preciosas y a tiempo» - Marta'],
+          ['Contacto', 'Dirección, horario y teléfono.', 'Calle del Pilar 12 · Lun-Sáb 9:00-20:00']
+        ] }
+      ] },
+    { type: 'table', title: 'Qué te da el plan gratuito y qué no (compruébalo en canva.com)', head: ['Aspecto', 'Plan gratuito', 'Plan de pago o educación'], rows: [
+      ['Dirección', 'Subdominio gratuito de Canva (.my.canva.site)', 'Dominio propio, por ejemplo tunegocio.com'],
+      ['Secciones por página', 'Hasta 10', 'Más secciones'],
+      ['Pie de página', 'Aparece «Designed with Canva»', 'Se puede quitar'],
+      ['Número de sitios', 'Un máximo reducido', 'Más sitios'],
+      ['Código', 'No ves ni editas HTML ni CSS', 'Tampoco: es un editor visual'],
+      ['Mejor para', 'Probar, aprender y webs sencillas', 'Negocios que quieren su propio dominio sin programar']
+    ] },
+    { type: 'cards', title: 'Cuándo usar Canva y cuándo código', items: [
+      ['Canva: rapidez', 'Una página de presentación, un evento o un portafolio en una tarde, sin programar y sin servidor.'],
+      ['Canva: prototipo', 'Diseña primero la idea, enséñasela al cliente y, si la aprueba, pásala a código.'],
+      ['Código: control total', 'SEO fino, formularios, base de datos, rendimiento al máximo (Lighthouse 100) y migrar de servidor cuando quieras.'],
+      ['Canva + código', 'Diseña paleta, tipografías e imágenes en Canva y pásalas a Claude Code en el prompt. El diseño es tuyo y el código, limpio.'],
+      ['Lo que no hace Canva', 'No exporta una web en HTML para alojarla donde quieras: la página vive en Canva. Para eso necesitas código.'],
+      ['Seguridad', 'Canva se encarga de HTTPS y de mantener la plataforma. Tú cuidas el contenido: no publiques datos privados ni claves.']
+    ] },
+    { type: 'code', title: 'Prompt para pasar tu diseño de Canva a una web con Claude Code', file: 'prompt-canva.txt', note: 'Sin tildes ni eñes, para pegarlo sin problemas en cualquier terminal.', code: String.raw`Crea una web estatica de una sola pagina con HTML, CSS y JS.
+Usa estos colores de mi diseno de Canva:
+  principal #6d28d9, fondo #f5f0ff, texto #1b1030.
+Secciones, en este orden: portada, sobre mi, proyectos, contacto.
+Las imagenes estan en la carpeta assets/img en PNG; convierte
+las que pesen mas de 150 KB a WebP y pon width y height.
+Guarda los colores como variables CSS en :root.
+Cumple contraste minimo 4.5:1 y un solo h1.
+No pongas claves ni datos privados en el codigo.` },
+    { type: 'tips', title: 'Buenas prácticas en una página de Canva', items: [
+      ['Una idea por sección', 'Si una sección intenta decir tres cosas, divídela. Respeta el límite de 10.'],
+      ['Contraste y tamaño', 'Texto oscuro sobre fondo claro (o al revés) y letra de al menos 16 px: se lee en el móvil.'],
+      ['Texto real, no imágenes de texto', 'El texto escrito lo lee Google y los lectores de pantalla; el texto dentro de una foto, no.'],
+      ['Descripción en las imágenes', 'Añade texto alternativo a las fotos importantes si el editor te lo ofrece.'],
+      ['Prueba en el móvil', 'Abre el enlace publicado en tu teléfono antes de compartirlo.'],
+      ['Enlaces claros', 'Botones con verbos: «Reservar mesa», «Escribir por WhatsApp», no «Haz clic aquí».']
+    ] },
+    { type: 'checklist', title: 'Antes de publicar tu sitio de Canva', intro: 'Marca cada punto cuando lo hayas comprobado.', items: [
+      ['Objetivo claro', 'La portada dice qué ofreces y hay un botón de acción visible.'],
+      ['Textos revisados', 'Sin faltas, sin «Lorem ipsum» y sin nombres de la plantilla.'],
+      ['Paleta coherente', 'Dos o tres colores como máximo, con buen contraste.'],
+      ['Menos de 10 secciones', 'Dentro del límite del plan gratuito.'],
+      ['Datos de contacto reales', 'Correo, teléfono y enlaces probados uno a uno.'],
+      ['Probado en el móvil', 'Se ve bien y se puede pulsar todo.'],
+      ['Sin datos privados', 'No hay claves, contraseñas ni datos personales de otras personas.'],
+      ['Enlace y QR guardados', 'Los has copiado y los has compartido con alguien para que los pruebe.']
+    ], verdicts: [[8, 'Todo comprobado: publica con tranquilidad.'], [6, 'Casi: completa lo que falta antes de compartirlo.'], [0, 'Todavía no: repasa la lista antes de publicar.']] }
+  ],
+  quiz: [
+    ['¿Qué tipo de diseño eliges en Canva para construir una página web?', ['Presentación', 'Sitio web', 'Documento', 'Publicación de Instagram'], 1, 'Sitio web ofrece plantillas de páginas largas con secciones, listas para publicar.'],
+    ['¿Qué ocurre con la dirección en el plan gratuito?', ['Es tu dominio propio', 'Es un subdominio gratuito de Canva (.my.canva.site)', 'No tiene dirección', 'Solo funciona en tu ordenador'], 1, 'Para usar tu propio dominio necesitas un plan de pago o de educación.'],
+    ['¿Qué ventaja tiene cambiar la paleta en lugar de colorear elemento por elemento?', ['Pesa menos', 'Mantiene todos los colores coherentes a la vez', 'Es obligatorio', 'Mejora el SEO directamente'], 1, 'Una paleta aplica el mismo conjunto de colores a toda la página y evita descuadres.'],
+    ['Quieres usar tu diseño de Canva en una web hecha con código. ¿Qué exportas?', ['Nada, Canva exporta el HTML', 'Las imágenes (PNG o SVG) y los colores en HEX', 'Solo el enlace', 'Una captura del navegador'], 1, 'Canva no exporta una web en HTML. Sí puedes sacar imágenes y colores y pasarlos en el prompt.'],
+    ['¿Por qué no conviene poner la carta del restaurante como una foto?', ['Porque pesa mucho', 'Porque Google y los lectores de pantalla no leen el texto dentro de una imagen', 'Porque Canva lo prohíbe', 'Porque se ve borrosa siempre'], 1, 'El texto real se indexa, se lee en voz alta y se adapta al móvil.']
+  ]
+},
 /* ---------------------------------------------------------------- 1 */
 {
-  id: 'modulo-1', n: 1, level: 'Básico', time: '45 min', title: 'Comandos básicos de terminal', group: 'Terminal',
+  id: 'modulo-1', n: 1, level: 'Básico', time: '45 min', title: 'Comandos básicos de terminal', group: 'Terminal y editor',
   goal: 'Moverte por carpetas, crear, leer, copiar y borrar archivos, y pedir ayuda, en PowerShell, CMD y Linux.',
   intro: 'La terminal es una forma de hablar con el ordenador escribiendo. Todo lo que haces con el ratón en el explorador de archivos se puede hacer con un comando, más rápido y repetible. Empezamos por lo esencial.',
   lessons: [
@@ -416,7 +522,7 @@ $ history ## Lista los comandos que ya escribiste.
 },
 /* ---------------------------------------------------------------- 2 */
 {
-  id: 'modulo-2', n: 2, level: 'Intermedio', time: '45 min', title: 'Comandos intermedios', group: 'Terminal',
+  id: 'modulo-2', n: 2, level: 'Intermedio', time: '45 min', title: 'Comandos intermedios', group: 'Terminal y editor',
   goal: 'Rutas absolutas y relativas, comodines, redirección, tuberías y variables de entorno.',
   intro: 'Con lo básico ya te mueves. Ahora aprendes a combinar comandos: buscar archivos por patrón, guardar resultados en archivos y pasar la salida de un comando a otro. Es lo que hace la terminal más rápida que el ratón.',
   lessons: [
@@ -575,7 +681,7 @@ v22.11.0` }
 },
 /* ---------------------------------------------------------------- prácticas CMD y Bash */
 {
-  id: 'practicas', level: 'Intermedio', time: '50 min', title: 'Prácticas de CMD y Bash: preparar una entrega', group: 'Terminal',
+  id: 'practicas', level: 'Intermedio', time: '50 min', title: 'Prácticas de CMD y Bash: preparar una entrega', group: 'Terminal y editor',
   goal: 'Organizar la carpeta de una web en tres zonas, guardar versiones, buscar errores en un registro y retirar lo que sobra sin riesgos.',
   intro: 'Ponemos en práctica lo aprendido con el trabajo real de preparar una web: una zona que se publica, otra con las versiones y otra con el material de preparación. Cada operación se comprueba antes de seguir. Basado en la Sesión 3 del módulo MF0952_2.',
   lessons: [
@@ -811,6 +917,98 @@ find . | sort` },
     ['¿Por qué material y copias no se suben al alojamiento?', ['Porque pesan mucho', 'Porque cualquier archivo en la zona pública es accesible por su dirección', 'Porque el servidor no acepta carpetas', 'Sí se suben'], 1, 'Solo se publica el contenido de web.'],
     ['En type registro.txt | findstr "ERROR" | findstr "css", ¿qué recibe el segundo findstr?', ['Las tres líneas', 'Solo las líneas con ERROR', 'Solo la línea con css', 'Nada'], 1, 'Cada tubería entrega a la siguiente lo que deja pasar la anterior.'],
     ['¿Qué hace -WhatIf en PowerShell?', ['Borra sin preguntar', 'Muestra lo que haría sin hacerlo', 'Pide la contraseña', 'Copia en segundo plano'], 1, 'Es el equivalente de xcopy /l, y sirve también con Remove-Item y Move-Item.']
+  ]
+},
+/* ---------------------------------------------------------------- Visual Studio Code */
+{
+  id: 'vscode', level: 'Básico', time: '50 min', title: 'Visual Studio Code: tu editor de código', tags: ['VS Code'], group: 'Terminal y editor',
+  goal: 'Abrir la carpeta de tu proyecto con seguridad, instalar extensiones, escribir HTML rápido con Emmet, ver la página al guardar con Live Server, dar formato, usar la paleta de comandos y la terminal integrada, buscar en todo el proyecto y guardar cambios con Git sin salir del editor.',
+  intro: 'Todo lo que escribe la IA acaba en archivos, y esos archivos se leen, se corrigen y se entienden en un editor. Visual Studio Code es gratuito, funciona en Windows, Linux y Mac, y junta en una sola ventana el explorador de archivos, el editor, la terminal y Git. Dominarlo te hace más rápido y te permite revisar el código que genera Claude.',
+  sim: 'vscode',
+  simNote: 'Simulación educativa de Visual Studio Code. Los textos de los menús dependen de la versión y del idioma; los atajos son los de Windows y Linux (en Mac, usa Cmd en lugar de Ctrl).',
+  lessons: [
+    { t: 'Abrir tu carpeta y confiar en ella', intro: 'VS Code se abre sin ninguna carpeta.', end: 'La carpeta mi-web está abierta, de confianza, con index.html en el editor.', steps: [
+      { d: 'Pulsa «Abrir carpeta» y elige mi-web', x: 'Un proyecto se abre como carpeta entera, no archivo a archivo: así ves todo el árbol y la terminal arranca en el sitio correcto.', f: 'vs-open', demo: [['click', '[data-vs=open-folder]'], ['click', '[data-vs=pick-web]']] },
+      { d: 'Responde «Sí, confío en los autores»', x: 'VS Code pregunta si confías en la carpeta porque un proyecto puede ejecutar código al abrirse. Confía solo en lo tuyo o de fuentes conocidas; si dudas, usa el modo restringido.', f: 'vs-trust', demo: [['click', '[data-vs=trust-yes]']] },
+      { d: 'Abre index.html desde el Explorador', x: 'Un clic abre el archivo en el editor. Con Ctrl+P puedes abrir cualquier archivo escribiendo parte de su nombre.', f: 'vs-file', demo: [['click', '[data-vs="f-index.html"]']] }
+    ] },
+    { t: 'Extensiones, Emmet y Live Server', intro: 'index.html está vacío: vamos a llenarlo en segundos.', end: 'Live Server enseña la página y se refresca al guardar.', steps: [
+      { d: 'Abre el panel de Extensiones', x: 'Las extensiones añaden funciones al editor. Se instalan desde aquí, buscando por nombre.', f: 'vs-ext', demo: [['click', '[data-vs=act-ext]']] },
+      { d: 'Instala Live Server', x: 'Abre tu web en un servidor local y la recarga cada vez que guardas. Comprueba siempre que el editor esté verificado y tenga muchas descargas.', f: 'vs-liveext', demo: [['click', '[data-vs=install-live]']] },
+      { d: 'Escribe ! y pulsa Tab en el editor', x: 'Emmet convierte abreviaturas en código. «!» más Tab genera todo el esqueleto de una página HTML. Después cambia lang="en" por lang="es".', f: 'vs-emmet', demo: [['type', '[data-vs=editor]', '!'], ['key', '[data-vs=editor]', 'Tab']] },
+      { d: 'Pulsa «Go Live» en la barra de estado', x: 'Se abre 127.0.0.1:5500 con tu página. Cuando guardas, el navegador se actualiza solo.', f: 'vs-golive', demo: [['click', '[data-vs=golive]']] }
+    ] },
+    { t: 'Paleta de comandos, formato y terminal', intro: 'El código está desordenado, todo en una línea.', end: 'El código tiene formato y has usado Git desde la terminal del editor.', steps: [
+      { d: 'Abre la paleta de comandos (Ctrl+Mayús+P)', x: 'Es el buscador de todo lo que sabe hacer VS Code. Si no recuerdas un atajo, escribe lo que quieres hacer.', f: 'vs-pal', demo: [['click', '[data-vs=palette-open]']] },
+      { d: 'Escribe «formato» y elige «Dar formato al documento»', x: 'Pone la sangría y los saltos de línea ordenados sin cambiar lo que hace la página. Un código limpio se revisa mejor.', f: 'vs-format', demo: [['type', '[data-vs=pal-in]', 'formato'], ['click', '[data-vs=cmd-format]']] },
+      { d: 'Abre la terminal integrada (Ctrl+`)', x: 'Es una terminal real dentro del editor, ya situada en la carpeta del proyecto. No hace falta cd.', f: 'vs-term', demo: [['click', '[data-vs=term-toggle]']] },
+      { d: 'Escribe git status y pulsa Intro', x: 'Muestra qué archivos has cambiado. Es el primer comando antes de guardar cambios.', f: 'vs-git', demo: [['type', '[data-vs=term-in]', 'git status'], ['key', '[data-vs=term-in]', 'Enter']] }
+    ] },
+    { t: 'Buscar y guardar cambios con Git', intro: 'El proyecto ya tiene varios archivos.', end: 'Has buscado en todo el proyecto y creado un commit sin salir del editor.', steps: [
+      { d: 'Abre Buscar y escribe «color»', x: 'Busca en todos los archivos a la vez (Ctrl+Mayús+F). Ideal para encontrar de dónde sale un color o un texto.', f: 'vs-search', demo: [['click', '[data-vs=act-search]'], ['type', '[data-vs=search-in]', 'color']] },
+      { d: 'Abre Control de código fuente', x: 'Lista los archivos modificados. M significa modificado. Es la cara visual de git status.', f: 'vs-scm', demo: [['click', '[data-vs=act-scm]']] },
+      { d: 'Escribe el mensaje del commit', x: 'Un buen mensaje explica qué cambiaste: «feat: portada con colores». Dentro de un mes lo agradecerás.', f: 'vs-msg', demo: [['type', '[data-vs=msg-in]', 'feat: portada con colores']] },
+      { d: 'Pulsa «Confirmar»', x: 'Crea el commit en tu repositorio local. Para subirlo a GitHub falta git push, que viste en el módulo de Git.', f: 'vs-commit', demo: [['click', '[data-vs=commit]']] }
+    ] }
+  ],
+  blocks: [
+    { type: 'table', title: 'Atajos que más tiempo te ahorran', head: ['Acción', 'Windows y Linux', 'Mac'], rows: [
+      ['Abrir un archivo por nombre', 'Ctrl+P', 'Cmd+P'],
+      ['Paleta de comandos', 'Ctrl+Mayús+P', 'Cmd+Mayús+P'],
+      ['Mostrar u ocultar la terminal', 'Ctrl+`', 'Ctrl+`'],
+      ['Guardar', 'Ctrl+S', 'Cmd+S'],
+      ['Dar formato al documento', 'Mayús+Alt+F', 'Mayús+Opción+F'],
+      ['Buscar en todo el proyecto', 'Ctrl+Mayús+F', 'Cmd+Mayús+F'],
+      ['Seleccionar la siguiente coincidencia', 'Ctrl+D', 'Cmd+D'],
+      ['Comentar o descomentar líneas', 'Ctrl+/', 'Cmd+/'],
+      ['Mover una línea arriba o abajo', 'Alt+↑ / Alt+↓', 'Opción+↑ / Opción+↓'],
+      ['Ocultar la barra lateral', 'Ctrl+B', 'Cmd+B']
+    ] },
+    { type: 'table', cc: [0], title: 'Emmet: abreviaturas que se convierten en HTML al pulsar Tab', head: ['Escribes', 'Obtienes', 'Para qué'], rows: [
+      ['!', 'Esqueleto completo de una página HTML', 'Empezar un archivo nuevo'],
+      ['h1{Hola}', '<h1>Hola</h1>', 'Un título con texto'],
+      ['.caja', '<div class="caja"></div>', 'Una capa con clase'],
+      ['ul>li*3', 'Una lista con tres elementos', 'Menús y listas'],
+      ['a[href=#]', '<a href="#"></a>', 'Un enlace'],
+      ['img[alt=]', '<img src="" alt="">', 'Una imagen con alt']
+    ] },
+    { type: 'code', title: 'Ajustes recomendados (settings.json)', file: 'settings.json', lang: 'json', note: 'Se abre con la paleta de comandos: «Preferencias: Abrir configuración de usuario (JSON)».', code: String.raw`{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.tabSize": 2,
+  "editor.wordWrap": "on",
+  "files.autoSave": "afterDelay",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
+}` },
+    { type: 'tips', title: 'Extensiones útiles (y cómo elegirlas con cabeza)', items: [
+      ['Live Server', 'Servidor local con recarga automática al guardar.'],
+      ['Prettier', 'Da formato al código siempre igual, con un clic o al guardar.'],
+      ['Spanish Language Pack', 'Pone los menús de VS Code en español.'],
+      ['Claude Code para VS Code', 'Trabaja con Claude Code sin salir del editor y revisa sus cambios.'],
+      ['Code Spell Checker', 'Corrige faltas en comentarios y textos.'],
+      ['Antes de instalar', 'Mira que el editor esté verificado, cuántas descargas tiene y qué dicen las valoraciones. Una extensión ejecuta código en tu ordenador.']
+    ] },
+    { type: 'tips', title: 'Seguridad en el editor', items: [
+      ['Modo restringido', 'Si abres una carpeta que no conoces, elige «No confío»: puedes leerla sin que se ejecute nada.'],
+      ['No abras el .env ante otras personas', 'Si compartes pantalla en clase o en una reunión, cierra los archivos con claves.'],
+      ['Nada de claves en el código', 'Las claves viven en el archivo .env, que .gitignore no sube a GitHub.'],
+      ['Mantén VS Code actualizado', 'Las actualizaciones corrigen fallos de seguridad. El editor te avisa cuando hay una nueva.'],
+      ['Revisa lo que genera la IA', 'Abre el archivo, léelo y usa la vista de cambios antes de guardar. Una persona que entienda el código es la mejor defensa.']
+    ] },
+    { type: 'cards', title: 'VS Code y Claude Code juntos', items: [
+      ['Terminal integrada', 'Escribe claude en la terminal del editor, en la carpeta del proyecto, y trabaja con la IA viendo los archivos al lado.'],
+      ['Vista de cambios', 'Control de código fuente muestra línea a línea lo que ha cambiado la IA: acepta o descarta con criterio.'],
+      ['Un proyecto, una ventana', 'Abre cada web en su propia carpeta: así nunca mezclas archivos de proyectos distintos.'],
+      ['Git sin salir', 'Commit, rama y sincronización desde el panel, con los mismos conceptos del módulo de Git y GitHub.']
+    ] }
+  ],
+  quiz: [
+    ['¿Para qué sirve la paleta de comandos?', ['Para elegir colores', 'Para buscar y ejecutar cualquier acción de VS Code escribiendo su nombre', 'Para abrir el navegador', 'Para borrar archivos'], 1, 'Se abre con Ctrl+Mayús+P. Si no recuerdas un atajo, aquí lo encuentras.'],
+    ['Escribes ! en un archivo HTML vacío y pulsas Tab. ¿Qué pasa?', ['Se borra el archivo', 'Emmet escribe el esqueleto completo de la página', 'Se abre Live Server', 'Se guarda el archivo'], 1, 'Emmet convierte abreviaturas en código. Revisa luego lang="en" y cámbialo por "es".'],
+    ['Abres una carpeta descargada de internet que no conoces. ¿Qué eliges al preguntar por la confianza?', ['Sí, confío siempre', 'No, no confío: modo restringido', 'Cierro VS Code y lo reinstalo', 'Da igual'], 1, 'El modo restringido deja leer los archivos sin ejecutar nada de la carpeta.'],
+    ['¿Qué hace Live Server?', ['Sube tu web a GitHub', 'Sirve tu web en local y la recarga cada vez que guardas', 'Corrige faltas', 'Da formato al código'], 1, 'Abre 127.0.0.1:5500 y refresca el navegador solo.'],
+    ['¿Por qué la terminal integrada ahorra pasos?', ['Es más rápida que cualquier otra', 'Arranca ya dentro de la carpeta del proyecto', 'No necesita Git', 'Funciona sin ordenador'], 1, 'No hace falta cd: los comandos se ejecutan donde está tu proyecto.']
   ]
 },
 /* ---------------------------------------------------------------- 3 */
@@ -1164,7 +1362,7 @@ Thumbs.db
       ['Usa plantillas', 'github.com/github/gitignore tiene plantillas oficiales para Node, Python y casi cualquier tecnología.'],
       ['Solo actúa sobre archivos nuevos', 'Si un archivo ya estaba en el repositorio, añadirlo a .gitignore no basta: usa git rm --cached.'],
       ['Comprueba con check-ignore', 'git check-ignore -v archivo te dice qué regla lo ignora, o nada si se va a subir.'],
-      ['Prepara el terreno de los Releases', 'Lo que ignoras nunca llegará a una versión publicada. Lo verás en el módulo 7 (Releases).']
+      ['Prepara el terreno de los Releases', 'Lo que ignoras nunca llegará a una versión publicada. Lo verás en el módulo 9 (Releases).']
     ]}
   ],
   quiz: [
@@ -1350,8 +1548,8 @@ $ claude -r ## Elige una sesión anterior para retomarla.` }
 },
 /* ---------------------------------------------------------------- Conectores y skills */
 {
-  id: 'conectores', level: 'Avanzado', time: '60 min', title: 'Conectores, skills y seguridad con Claude Code', tags: ['RLS'], group: 'Claude Code',
-  goal: 'Ampliar Claude Code con skills de diseño y conectores (MCP), escribir CSS moderno viendo el resultado al instante y comprobar que nada de lo que instalas es malicioso. También protegerás tus datos con RLS en Supabase.',
+  id: 'conectores', level: 'Avanzado', time: '60 min', title: 'Conectores, skills y seguridad con Claude Code', tags: ['Supabase'], group: 'Claude Code',
+  goal: 'Ampliar Claude Code con skills de diseño y conectores (MCP), escribir CSS moderno viendo el resultado al instante y comprobar que nada de lo que instalas es malicioso. Verás también cómo conectar Supabase con cabeza; el RLS se practica en el módulo de Seguridad web.',
   intro: 'Una skill es un manual que Claude lee cuando lo necesita; un conector es un enchufe que le deja usar otra herramienta, como Chrome. Bien elegidos, Claude diseña mejor y ve lo que hace. Mal elegidos, pueden esconder trampas: por eso aprenderás también a revisarlos.',
   lessons: [
     { t: 'Instalar una skill', ps: String.raw`@P
@@ -1584,17 +1782,12 @@ $ claude ## Abre Claude Code en el proyecto.
       ['Uso una versión concreta', 'Sabes qué versión instalas y la actualizas cuando tú decides, revisando los cambios.'],
       ['La pruebo antes en un proyecto de prácticas', 'Nunca la primera vez en un proyecto con claves o datos reales.']
     ], verdicts: [[8, 'Todo comprobado: puedes usarla, sin bajar la guardia.'], [6, 'Casi: completa lo que falta antes de usarla en un proyecto real.'], [0, 'Todavía no: no la instales hasta revisar lo que falta.']] },
-    { type: 'rlslab', title: 'RLS: que cada usuario vea solo sus datos', note: 'RLS (Row Level Security) es la seguridad por filas de Supabase. Cambia el estado de la seguridad y quién mira la tabla: verás qué filas se filtran. Recuerda que la clave pública va en tu web y la ve cualquiera, así que lo que protege tus datos es el RLS.',
-      modes: [['RLS apagado', '⚠ Cualquiera con la clave pública lee las {n} filas, también las de otros usuarios.', 'ko'], ['RLS activado, sin política', 'Seguro por defecto, pero inútil: nadie lee nada ({n} filas). Falta la política.', 'mid'], ['RLS activado con política', '✓ Cada persona ve solo sus filas ({n} visibles). Es lo que quieres.', 'ok']],
-      users: [['ana', 'Ana', '👩'], ['luis', 'Luis', '👨'], ['anon', 'Visitante sin sesión', '👤']],
-      rows: [['1', 'ana', 'Ramo de rosas'], ['2', 'luis', 'Centro de mesa'], ['3', 'ana', 'Ramo de tulipanes'], ['4', 'luis', 'Corona de flores']],
-      sql: '-- RLS encendido con politica: cada usuario ve sus filas\nalter table pedidos enable row level security;\n\ncreate policy "ver_mis_pedidos" on pedidos\n  for select using (auth.uid() = user_id);\n\n-- guarda esto como migracion en supabase/migrations\n-- y sube el cambio con git commit y git push' },
-    { type: 'tips', title: 'RLS: reglas que no se negocian', items: [
-      ['Actívalo en cada tabla', 'Una tabla creada sin RLS queda abierta. Actívalo antes de guardar datos reales.'],
-      ['Una política por cada acción', 'Se escriben aparte para leer (select), crear (insert), cambiar (update) y borrar (delete).'],
-      ['Clave pública y clave de servicio', 'La clave pública (anon) puede ir en la web si hay RLS. La clave de servicio (service_role) se salta el RLS: jamás va en el navegador ni en GitHub.'],
-      ['Guarda las políticas como migración', 'Así quedan en el repositorio, se revisan y se pueden repetir en otro proyecto.'],
-      ['Pruébalo con dos usuarios', 'Entra como Ana y como Luis y comprueba que cada uno ve solo lo suyo.']
+    { type: 'tips', title: 'Supabase como conector: úsalo con cabeza', items: [
+      ['Qué puede hacer', 'Con el conector de Supabase, Claude consulta tablas, aplica migraciones y lee los avisos de seguridad del proyecto.'],
+      ['Un proyecto de pruebas', 'Conéctalo a un proyecto de desarrollo, nunca al de tus clientes, y si puedes en modo solo lectura.'],
+      ['Claves', 'Claude usa la clave publicable en la web. La clave secreta jamás se pega en un prompt ni en el código del navegador.'],
+      ['Revisa antes de aprobar', 'Lee cada migración que propone: una orden SQL puede borrar datos.'],
+      ['El RLS tiene su propio módulo', 'Practica la seguridad por filas, las claves y las alertas en el módulo de Seguridad web.']
     ] },
     { type: 'tips', title: 'Escáneres de seguridad y protecciones', items: [
       ['Snyk Agent Scan', 'Busca inyección de instrucciones, envenenamiento de herramientas y código malicioso en skills y conectores: uvx snyk-agent-scan@latest ~/.claude/skills'],
@@ -1608,8 +1801,6 @@ $ claude ## Abre Claude Code en el proyecto.
     ['¿Qué es una skill?', ['Un antivirus', 'Un manual de instrucciones que Claude lee cuando lo necesita', 'Una contraseña', 'Un servidor web'], 1, 'Una skill es una carpeta con un SKILL.md y, a veces, scripts. Por eso hay que revisarla.'],
     ['¿Para qué sirve el conector Chrome DevTools MCP?', ['Para diseñar logotipos', 'Para que Claude abra tu web en Chrome y lea errores y rendimiento', 'Para subir archivos por FTP', 'Para crear bases de datos'], 1, 'Le da a Claude los ojos que le faltan: consola, red y métricas.'],
     ['El escáner no encuentra nada en una skill. ¿Qué significa?', ['Que es 100 % segura', 'Que no ha detectado amenazas conocidas, pero conviene revisarla igual', 'Que está rota', 'Que hay que borrarla'], 1, 'Los escáneres son una ayuda, no una garantía.'],
-    ['¿Qué hace Row Level Security (RLS) en Supabase?', ['Cifra la base de datos', 'Limita qué filas puede leer o cambiar cada usuario', 'Hace copias de seguridad', 'Acelera las consultas'], 1, 'Con RLS y una política, cada usuario ve solo sus filas aunque tenga la clave pública.'],
-    ['Activas RLS en una tabla pero no escribes ninguna política. ¿Qué pasa?', ['Todos ven todo', 'Nadie puede leer ni escribir con la clave pública', 'Solo ve el administrador de GitHub', 'Se borra la tabla'], 1, 'Es seguro por defecto: sin políticas no se permite nada. Después hay que escribir la política.'],
     ['¿Por qué guardar los colores en variables CSS?', ['Porque cargan más rápido', 'Para cambiar un color en toda la web desde un solo sitio y hacer el modo oscuro fácil', 'Porque lo exige Google', 'Para que no se vean en el móvil'], 1, 'Cambias el valor una vez y se actualiza en todas partes.']
   ]
 },
@@ -1691,7 +1882,7 @@ tasklist /fi "PID eq 4"` },
       ['Exporta, no copies carpetas', 'Para mover una base de datos, exporta e importa en SQL; no copies las carpetas de datos entre versiones.'],
       ['Misma versión que el hosting', 'Elige en el icono la versión de PHP que usa tu hosting y evitarás sorpresas al publicar.'],
       ['Rutas relativas', 'Si funciona en localhost/mi-web/ con rutas relativas, funcionará igual en el hosting.'],
-      ['Del local al hosting', 'Cuando todo funcione en local, súbelo con FileZilla (módulo 12).']
+      ['Del local al hosting', 'Cuando todo funcione en local, súbelo con FileZilla (módulo 14).']
     ] }
   ],
   quiz: [
@@ -1986,10 +2177,23 @@ Get-FileHash .\FileZilla_3.72.1_win64-setup.exe -Algorithm SHA512` },
       ['Cuentas', 'Hasta 3 cuentas de hosting por perfil', 'Cada cuenta es una web independiente'],
       ['Correo', 'No incluye cuentas de correo', 'Para correo con tu dominio necesitarás otro servicio']
     ] },
+    { type: 'table', title: 'Alojar una web estática gratis: tres opciones del curso', head: ['Opción', 'Cómo se publica', 'Ventaja', 'A tener en cuenta'], rows: [
+      ['GitHub Pages', 'Desde tu repositorio, rama main', 'Sencillo, con HTTPS, ya lo has practicado', 'No permite elegir cabeceras de seguridad'],
+      ['Cloudflare Workers o Pages', 'Conectas el repositorio de GitHub y se despliega en cada push', 'Red mundial, HTTPS, _headers, protección y Turnstile', 'Cloudflare recomienda Workers para proyectos nuevos; Pages sigue funcionando'],
+      ['InfinityFree', 'Subes archivos con FileZilla o el administrador de archivos', 'Admite PHP y MySQL, y WordPress', 'Plan gratuito sin garantías de velocidad ni soporte']
+    ] },
+    { type: 'tips', title: 'Cloudflare: publicar y proteger, paso a paso', items: [
+      ['1. Crea la cuenta', 'Es gratuita. Entra en el panel y busca Workers y Pages.'],
+      ['2. Conecta GitHub', 'Elige tu repositorio y la rama main. No hace falta paso de compilación para una web estática: la carpeta raíz es la web.'],
+      ['3. Cada push publica', 'Haces git push y Cloudflare actualiza la web sin que hagas nada más.'],
+      ['4. Añade las cabeceras', 'Crea un archivo _headers en la raíz con las cabeceras del módulo de Seguridad web.'],
+      ['5. Dominio propio, opcional', 'Si compras un dominio, ponlo en Cloudflare para tener HTTPS, WAF y caché en la misma pantalla.'],
+      ['Límites gratuitos', 'Los planes y límites cambian: revísalos en la documentación de Cloudflare antes de depender de ellos.']
+    ] },
     { type: 'hostchooser', title: '¿Dónde publico mi web? Responde y descúbrelo', note: 'Contesta dos o tres preguntas y te decimos qué opción del curso te conviene.',
       tree: {
         q1: { q: '¿Tu web es estática (solo HTML, CSS y JS)?', o: [['Sí, es estática', 'q2'], ['No: necesita PHP, base de datos o panel', 'q3']] },
-        q2: { q: '¿Quieres guardar el historial con Git y publicar desde tu repositorio?', o: [['Sí', 'r1'], ['No, prefiero subir los archivos', 'r2']] },
+        q2: { q: '¿Quieres guardar el historial con Git y publicar desde tu repositorio?', o: [['Sí, y me basta con lo sencillo', 'r1'], ['Sí, y quiero velocidad, protección y dominio propio', 'r7'], ['No, prefiero subir los archivos', 'r2']] },
         q3: { q: '¿Quién va a editar el contenido?', o: [['Yo, tocando código', 'q5'], ['Alguien sin conocimientos de código', 'q4']] },
         q4: { q: '¿Es para un negocio con clientes o con mucho tráfico?', o: [['Sí, es profesional', 'r3'], ['No, es para aprender o un proyecto pequeño', 'r4']] },
         q5: { q: '¿Solo quieres probarlo en tu ordenador por ahora?', o: [['Sí, solo probar', 'r5'], ['No, ya quiero publicarlo', 'r6']] },
@@ -1998,7 +2202,8 @@ Get-FileHash .\FileZilla_3.72.1_win64-setup.exe -Algorithm SHA512` },
         r3: { res: 'Un hosting de pago con WordPress', why: 'El plan gratuito no garantiza velocidad ni soporte y no incluye correo. Para clientes reales conviene un hosting de pago con copias y asistencia.', next: 'Todo lo que aprendes con FileZilla y WordPress te sirve igual.' },
         r4: { res: 'InfinityFree con WordPress', why: 'Instalas WordPress con un clic desde Softaculous y quien edita trabaja desde el panel, sin tocar código.', next: 'Practica el panel con la guía interactiva de más abajo.' },
         r5: { res: 'WampServer', why: 'Un servidor en tu propio ordenador para probar PHP y bases de datos sin publicar nada.', next: 'Lo viste en el módulo de WampServer.' },
-        r6: { res: 'InfinityFree con PHP', why: 'Admite PHP 8 y MySQL gratis: sirve para formularios y pequeñas aplicaciones. Prueba antes en WampServer con la misma versión de PHP.', next: 'Sigue las prácticas de este módulo.' }
+        r6: { res: 'InfinityFree con PHP', why: 'Admite PHP 8 y MySQL gratis: sirve para formularios y pequeñas aplicaciones. Prueba antes en WampServer con la misma versión de PHP.', next: 'Sigue las prácticas de este módulo.' },
+        r7: { res: 'Cloudflare Workers o Pages', why: 'Aloja tu web estática gratis desde tu repositorio de GitHub, con HTTPS, red de entrega mundial y protección. Cloudflare recomienda Workers para proyectos nuevos y Pages sigue funcionando.', next: 'Lo ves en el módulo de Seguridad web y en el cuadro de más abajo.' }
       } },
     { type: 'table', title: 'Datos para conectar con FileZilla', head: ['Campo', 'Valor', 'Dónde se encuentra'], rows: [
       ['Servidor', 'ftpupload.net', 'Cuenta › FTP Details › Hostname'],
@@ -2096,6 +2301,257 @@ RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]` },
     ['En WordPress, ¿qué creas para «Contacto» o «Aviso legal»?', ['Una entrada', 'Una página', 'Un plugin', 'Un tema'], 1, 'Las páginas son contenido fijo que cuelga del menú. Las entradas son novedades con fecha, propias del blog.'],
     ['¿Qué estructura de enlaces permanentes conviene más para el SEO?', ['/?p=123', 'Día y nombre', 'Nombre de la entrada', 'Un número al azar'], 2, '«Nombre de la entrada» da direcciones cortas y legibles, como /rosas-de-temporada/.'],
     ['Tras instalar un plugin tu WordPress muestra una pantalla en blanco. ¿Qué haces primero?', ['Borrar todo y empezar de cero', 'Renombrar la carpeta del plugin desde el File Manager', 'Cambiar de hosting', 'Esperar una semana'], 1, 'Al renombrar la carpeta en wp-content/plugins, WordPress desactiva el plugin y suele volver a funcionar.']
+  ]
+},
+/* ---------------------------------------------------------------- Seguridad web */
+{
+  id: 'seguridad', level: 'Avanzado', time: '80 min', title: 'Seguridad web: protege tu página, tus claves y tus datos', tags: ['HTTPS', 'RLS', 'Turnstile'], group: 'Seguridad',
+  goal: 'Conocer las amenazas más habituales de una web y aplicar las defensas básicas: no filtrar claves, escapar lo que escribe el visitante, cabeceras de seguridad, HTTPS, RLS en Supabase, Turnstile y Cloudflare, y alertas automáticas de GitHub que te avisan cuando algo va mal.',
+  intro: 'Una web publicada es un escaparate abierto las 24 horas, también para los bots. La buena noticia: la mayoría de los ataques aprovechan descuidos básicos, y los descuidos básicos se evitan con hábitos. Además, la IA escribe código muy deprisa, pero a veces con malas prácticas: aquí aprendes a detectarlas.',
+  lessons: [
+    { t: 'Buscar claves antes de subir', all: String.raw`@P
+$ git grep -n -i -E "service_role|sb_secret|password|api_key" ## Busca palabras típicas de secretos en los archivos que sigue Git.
+js/app.js:4:const KEY = "sb_secret_XXXXXXXXXXXX";
+⚠ Una clave secreta dentro del codigo: cualquiera que abra la web puede leerla.
+$ git status --short ## Qué cambios hay pendientes antes de subir.
+ M js/app.js
+?? .env
+$ git log --all --oneline -S"sb_secret" ## Busca en TODO el historial si esa clave se subió alguna vez.
+3f9a1de feat: conectar base de datos
+⚠ Ya estuvo en un commit: borrarla ahora no basta. Revoca la clave en Supabase y crea otra.
+# Las claves viven en .env, y .env esta en .gitignore.` },
+    { t: 'Auditar las dependencias', all: String.raw`@P
+$ npm audit ## Compara las librerias que usas con la lista de fallos conocidos.
+# npm audit report
+libejemplo  <1.4.2
+Severity: high
+Prototype pollution en libejemplo - https://github.com/advisories/GHSA-xxxx-xxxx-xxxx
+fix available via npm audit fix
+node_modules/libejemplo
+1 high severity vulnerability
+$ npm audit fix ## Sube la librería a una versión corregida cuando es compatible.
+changed 1 package, and audited 58 packages
+found 0 vulnerabilities
+$ git diff package-lock.json ## Revisa qué ha cambiado antes de guardar.
+$ git commit -am "fix: actualizar libejemplo" ## Un commit claro para la corrección.
+✓ Dependencias al dia.` },
+    { t: 'Comprobar HTTPS y cabeceras', ps: String.raw`@P
+$ curl.exe -I http://mi-web.pages.dev ## En PowerShell hay que escribir curl.exe: curl solo es un alias de otro comando.
+HTTP/1.1 301 Moved Permanently
+location: https://mi-web.pages.dev/
+✓ El trafico http se redirige a https.
+$ curl.exe -I https://mi-web.pages.dev ## Pide solo las cabeceras de la página segura.
+HTTP/2 200
+content-type: text/html; charset=utf-8
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+✓ Cabeceras de seguridad presentes.`,
+      cmd: String.raw`@P
+$ curl -I http://mi-web.pages.dev ## Pide solo las cabeceras. Debe redirigir a https.
+HTTP/1.1 301 Moved Permanently
+location: https://mi-web.pages.dev/
+✓ El trafico http se redirige a https.
+$ curl -I https://mi-web.pages.dev ## Pide solo las cabeceras de la página segura.
+HTTP/2 200
+content-type: text/html; charset=utf-8
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+✓ Cabeceras de seguridad presentes.`,
+      sh: String.raw`@P
+$ curl -I http://mi-web.pages.dev ## Pide solo las cabeceras. Debe redirigir a https.
+HTTP/1.1 301 Moved Permanently
+location: https://mi-web.pages.dev/
+✓ El trafico http se redirige a https.
+$ curl -I https://mi-web.pages.dev ## Pide solo las cabeceras de la página segura.
+HTTP/2 200
+content-type: text/html; charset=utf-8
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: strict-origin-when-cross-origin
+✓ Cabeceras de seguridad presentes.` }
+  ],
+  blocks: [
+    { type: 'cards', title: 'Las siete capas de la seguridad de una web', items: [
+      ['1. Conexión: HTTPS', 'Cifra lo que viaja entre el visitante y la web. Sin candado, cualquiera en la misma red puede leer o cambiar los datos.'],
+      ['2. Secretos', 'Claves, tokens y contraseñas fuera del código y fuera de GitHub: en .env y en los secretos de la plataforma.'],
+      ['3. Lo que escribe el visitante', 'Todo dato que llega de fuera es sospechoso: se valida y se escapa antes de mostrarlo o guardarlo.'],
+      ['4. Dependencias', 'Cada librería que instalas es código de otra persona. Se vigila y se actualiza.'],
+      ['5. Cabeceras del navegador', 'Reglas que el servidor le da al navegador: usar siempre https, no cargar scripts de cualquier sitio, no dejarse enmarcar.'],
+      ['6. Datos y accesos', 'Base de datos con RLS, contraseñas robustas, verificación en dos pasos y el mínimo permiso necesario.'],
+      ['7. Vigilancia y copias', 'Alertas que te avisan, actualizaciones al día y copias de seguridad que se han probado de verdad.']
+    ] },
+    { type: 'xsslab', title: 'XSS: el mismo comentario, sin proteger y con escape', note: 'Un formulario de comentarios muestra lo que escribe cada visitante. Elige un ejemplo y alterna entre los dos modos. Nada se ejecuta de verdad: es una simulación segura.',
+      samples: [['Comentario normal', 'Me encantó la web, ¡gracias!'], ['Con negrita', 'Muy <b>buena</b> atención'], ['Intento de ataque', '<img src=x onerror="robarSesion()">'], ['Otro intento', '<scr' + 'ipt>enviarCookies()</scr' + 'ipt>']] },
+    { type: 'table', cc: [0], title: 'Ataques habituales y su defensa', head: ['Ataque', 'Qué pasa', 'Defensa principal'], rows: [
+      ['XSS', 'Un atacante consigue que el navegador del visitante ejecute su código', 'Mostrar con textContent, escapar y una política CSP'],
+      ['Inyección SQL', 'Un dato del visitante se cuela dentro de una consulta a la base de datos', 'Consultas con parámetros y RLS'],
+      ['Claves filtradas', 'Una clave subida a GitHub la encuentra un bot en minutos', 'Un .gitignore, push protection y revocar al instante'],
+      ['Fuerza bruta y bots', 'Miles de intentos automáticos en formularios y accesos', 'Turnstile, límite de intentos y contraseñas largas'],
+      ['Dependencias vulnerables', 'Una librería con fallo conocido deja la puerta abierta', 'Dependabot, npm audit y actualizar'],
+      ['Clickjacking', 'Tu web se carga en un marco invisible para engañar con clics', 'Cabecera X-Frame-Options o CSP frame-ancestors'],
+      ['Robo de cuenta', 'Contraseña repetida o filtrada en otro sitio', 'Verificación en dos pasos y gestor de contraseñas']
+    ] },
+    { type: 'code', title: 'Inyección SQL: mal frente a bien', file: 'consulta.js', lang: 'js', note: 'Lo primero concatena el texto del visitante dentro de la consulta. Lo segundo lo envía como parámetro y la base de datos nunca lo trata como una orden.', code: String.raw`// MAL: el texto del usuario pasa a formar parte de la consulta
+const sql = "SELECT * FROM pedidos WHERE email = '" + email + "'";
+// Si email vale: x' OR '1'='1  devuelve todos los pedidos
+
+// BIEN: consulta con parametros
+const { data } = await db
+  .from('pedidos')
+  .select('*')
+  .eq('email', email);
+
+// Y ademas, RLS en la tabla para que solo se vean las filas propias` },
+    { type: 'headerslab', title: 'Cabeceras de seguridad: marca y mira la nota', note: 'Marca las cabeceras que activarías y mira tu nota y el archivo que se genera. Cambia entre Cloudflare y GitHub Pages para ver qué se puede configurar en cada sitio.',
+      hdrs: [
+        { name: 'HTTPS siempre (HSTS)', why: 'El navegador usará siempre https con tu dominio.', pts: 20, line: 'Strict-Transport-Security: max-age=31536000; includeSubDomains' },
+        { name: 'Política de contenido (CSP)', why: 'Limita de dónde puede cargar scripts, estilos e imágenes tu página.', pts: 30, line: "Content-Security-Policy: default-src 'self'; img-src 'self' data:; frame-ancestors 'none'", meta: "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; img-src 'self' data:\">" },
+        { name: 'No adivinar tipos (nosniff)', why: 'Evita que el navegador trate un archivo como algo que no es.', pts: 15, line: 'X-Content-Type-Options: nosniff' },
+        { name: 'No dejar que te enmarquen', why: 'Frena el clickjacking: tu web no se mostrará dentro de otra.', pts: 15, line: 'X-Frame-Options: DENY' },
+        { name: 'Referrer-Policy', why: 'Controla cuánta información de tu dirección se envía al salir a otra web.', pts: 10, line: 'Referrer-Policy: strict-origin-when-cross-origin', meta: '<meta name="referrer" content="strict-origin-when-cross-origin">' },
+        { name: 'Permissions-Policy', why: 'Apaga cámara, micrófono y ubicación si tu web no los usa.', pts: 10, line: 'Permissions-Policy: camera=(), microphone=(), geolocation=()' }
+      ] },
+    { type: 'table', cc: [0], title: 'Así está protegido este mismo curso (puedes ver el código en GitHub)', head: ['Medida', 'Dónde está', 'Qué evita'], rows: [
+      ['Política CSP en una meta', 'index.html y 404.html, dentro del head', 'Solo se ejecutan los scripts propios: un texto inyectado no puede lanzar código ni cargarlo de otra web.'],
+      ['Sin código en línea ni eval', 'Todos los scripts son archivos propios (se comprueba en cada subida)', 'Elimina la vía más común del XSS: onclick="...", eval() y document.write().'],
+      ['Texto escrito por ti, escapado', 'Función esc() antes de mostrarlo con innerHTML', 'Lo que escribes en los simuladores se muestra como texto, no como HTML (se prueba con un texto malicioso en cada campo).'],
+      ['Datos del navegador validados', 'Progreso guardado y dirección #modulo', 'Un valor manipulado en localStorage o en la URL no rompe la página ni cambia selectores.'],
+      ['Iframe con sandbox', 'Laboratorio de CSS en directo', 'La página de ejemplo no puede ejecutar scripts ni salir de su caja.'],
+      ['Sin envío de datos', 'CSP: connect-src y form-action en «none»', 'La página no puede mandar nada a ningún servidor. No usa cookies: el avance se guarda solo en tu navegador.'],
+      ['Referrer-Policy y HTTPS obligatorio', 'Meta referrer y «Enforce HTTPS» en Pages', 'Al salir a otra web solo se envía el origen, y nunca se carga nada por http.'],
+      ['Comprobación automática', '.github/workflows y .github/scripts', 'Si una subida mete un script en línea, una clave o quita la CSP, GitHub marca la subida en rojo.'],
+      ['Alertas gratuitas de GitHub', 'Dependabot, CodeQL, Secret scanning y Push protection', 'Avisan de acciones desactualizadas, fallos en el código y claves subidas por error.']
+    ] },
+    { type: 'tips', title: 'Lo que GitHub Pages no permite (y cómo se resuelve)', items: [
+      ['No admite cabeceras HTTP', 'Por eso la CSP va en una etiqueta meta. Esa vía no admite frame-ancestors, así que no se puede prohibir que enmarquen la web.'],
+      ['Con Cloudflare sí', 'El archivo _headers del proyecto añade HSTS, frame-ancestors, Permissions-Policy y la CSP como cabecera. Ya viene escrito en el repositorio.'],
+      ['Estilos en atributo style', 'Se permiten (style-src-attr) porque los simuladores colorean con ellos; los scripts, en cambio, no tienen ninguna excepción.'],
+      ['Tipografías de Google Fonts', 'Es el único dominio externo. La mejora siguiente es alojarlas en el propio repositorio y cerrar la CSP a «self».']
+    ] },
+    { type: 'keylab', title: '¿Esta clave puede ir en la web o es solo del servidor?', note: 'Clasifica cada dato. Una equivocación aquí es la forma más habitual de que alguien se lleve tu base de datos.',
+      keys: [
+        ['Supabase: clave publicable (antes anon)', 'sb_publishable_AbC123…', 'web', 'Es pública por diseño y va en el navegador. Lo que protege tus datos es el RLS.'],
+        ['Supabase: clave secreta (antes service_role)', 'sb_secret_Zx98…', 'sec', 'Se salta el RLS: da acceso total. Solo en servidores o funciones Edge; nunca en la web ni en GitHub.'],
+        ['URL del proyecto de Supabase', 'https://abcd.supabase.co', 'web', 'Es una dirección pública, no un secreto.'],
+        ['Turnstile: sitekey', '0x4AAAAAAA…', 'web', 'Se escribe en el HTML del formulario; la ve cualquiera y no pasa nada.'],
+        ['Turnstile: clave secreta', '0x4AAAAAAA… (privada)', 'sec', 'Solo la usa tu servidor para validar el resultado con Cloudflare.'],
+        ['Contraseña de la base de datos', 'postgres://usuario:clave@…', 'sec', 'Da acceso directo a todo. Nunca en la web ni en el repositorio.'],
+        ['Token personal de GitHub', 'ghp_…', 'sec', 'Quien lo tenga actúa como tú en GitHub. Solo en tu ordenador o en los secretos de GitHub.'],
+        ['ID de Google Analytics', 'G-XXXXXXXXXX', 'web', 'Es un identificador público: se ve en el código de cualquier web que lo usa.']
+      ] },
+    { type: 'rlslab', title: 'RLS: que cada usuario vea solo sus datos', note: 'RLS (Row Level Security) es la seguridad por filas de Supabase. Cambia el estado de la seguridad y quién mira la tabla: verás qué filas se filtran. Recuerda que la clave pública va en tu web y la ve cualquiera, así que lo que protege tus datos es el RLS.',
+      modes: [['RLS apagado', '⚠ Cualquiera con la clave pública lee las {n} filas, también las de otros usuarios.', 'ko'], ['RLS activado, sin política', 'Seguro por defecto, pero inútil: nadie lee nada ({n} filas). Falta la política.', 'mid'], ['RLS activado con política', '✓ Cada persona ve solo sus filas ({n} visibles). Es lo que quieres.', 'ok']],
+      users: [['ana', 'Ana', '👩'], ['luis', 'Luis', '👨'], ['anon', 'Visitante sin sesión', '👤']],
+      rows: [['1', 'ana', 'Ramo de rosas'], ['2', 'luis', 'Centro de mesa'], ['3', 'ana', 'Ramo de tulipanes'], ['4', 'luis', 'Corona de flores']],
+      sql: '-- RLS encendido con politica: cada usuario ve sus filas\nalter table pedidos enable row level security;\n\ncreate policy "ver_mis_pedidos" on pedidos\n  for select using (auth.uid() = user_id);\n\n-- guarda esto como migracion en supabase/migrations\n-- y sube el cambio con git commit y git push' },
+    { type: 'tips', title: 'RLS: reglas que no se negocian', items: [
+      ['Actívalo en cada tabla', 'Una tabla creada sin RLS queda abierta. Actívalo antes de guardar datos reales.'],
+      ['Una política por cada acción', 'Se escriben aparte para leer (select), crear (insert), cambiar (update) y borrar (delete).'],
+      ['Clave publicable y clave secreta', 'La clave publicable (antes anon) puede ir en la web si hay RLS. La secreta (antes service_role) se salta el RLS: jamás va en el navegador ni en GitHub.'],
+      ['Guarda las políticas como migración', 'Así quedan en el repositorio, se revisan y se pueden repetir en otro proyecto.'],
+      ['Usa el Security Advisor', 'Supabase revisa tu proyecto y avisa de tablas sin RLS y otros descuidos. Míralo antes de publicar.'],
+      ['Pruébalo con dos usuarios', 'Entra como Ana y como Luis y comprueba que cada uno ve solo lo suyo.']
+    ] },
+    { type: 'alertlab', title: 'Alertas de seguridad gratis con GitHub', note: 'En un repositorio público, GitHub ofrece avisos automáticos sin coste. Activa o apaga protecciones y lanza un suceso: verás si te avisan, si te bloquean o si nadie se entera.',
+      switches: [
+        ['Alertas de Dependabot', 'Avisan de librerías con un fallo conocido (pestaña Security).'],
+        ['Actualizaciones de seguridad de Dependabot', 'Abren un Pull Request con la versión corregida.'],
+        ['Escaneo de secretos', 'Avisa cuando se sube una clave o un token conocido.'],
+        ['Protección de subida (push protection)', 'Bloquea el push si detecta una clave, antes de que se publique.'],
+        ['Escaneo de código (CodeQL)', 'Busca en tu código fallos como las inyecciones.']
+      ],
+      events: [
+        ['Subo un archivo con una clave', sw => sw[3] ? ['ok', '🛑 Subida bloqueada', 'GitHub detectó una clave y no la deja subir. Quítala del archivo, guárdala en .env y vuelve a intentarlo.'] : sw[2] ? ['warn', '🔔 Alerta de secreto abierta', 'La clave ya está subida y es pública. GitHub te avisa: revócala y crea otra ahora mismo; borrar el commit no basta.'] : ['bad', '😶 Nadie te avisa', 'La clave queda en el historial. Los bots rastrean GitHub en minutos y sin alertas no sabrás que la han usado.']],
+        ['Uso una librería con un fallo conocido', sw => sw[0] ? (sw[1] ? ['ok', '🔔 Alerta y Pull Request automático', 'Dependabot avisa de libejemplo 1.2.0 (gravedad alta) y abre un Pull Request que la sube a 1.4.2. Revísalo, prueba la web y haz Merge.'] : ['warn', '🔔 Alerta de Dependabot', 'Te avisa del fallo de libejemplo 1.2.0, pero la actualización la haces tú: npm audit fix o subir la versión a mano.']) : ['bad', '😶 Nadie te avisa', 'Tu web sigue usando una librería vulnerable sin que lo sepas.']],
+        ['Escribo código con un fallo de inyección', sw => sw[4] ? ['ok', '🔔 Alerta de escaneo de código', 'CodeQL marca la línea en la que un dato del visitante llega sin filtrar a una consulta. Corrígelo antes de publicar.'] : ['bad', '😶 Nadie lo revisa', 'El fallo llega a producción. Sin escaneo, solo lo encontrará un atacante.']]
+      ] },
+    { type: 'tips', title: 'Dónde activarlas en GitHub (gratis en repositorios públicos)', items: [
+      ['Ruta', 'Tu repositorio → Settings → Advanced Security (o «Code security»). Allí activas cada protección con un interruptor.'],
+      ['Dependabot', 'Alertas y actualizaciones de seguridad. Para actualizaciones de versiones se añade un archivo .github/dependabot.yml.'],
+      ['Secretos', 'Escaneo de secretos y protección de subida. Si te bloquea una subida, hazle caso: casi siempre acierta.'],
+      ['CodeQL', 'Escaneo de código con la configuración predeterminada. Los resultados aparecen en la pestaña Security.'],
+      ['Avisos por correo', 'En Settings → Notifications elige recibir las alertas de seguridad por correo.'],
+      ['En repositorios privados', 'Algunas funciones avanzadas requieren un plan de pago: comprueba qué incluye el tuyo.']
+    ] },
+    { type: 'cflab', title: 'Cloudflare: el viaje de una visita, protección a protección', note: 'Pon tu dominio en Cloudflare y cada visita pasa por varias capas antes de llegar a tu web. Pulsa «Reproducir» o avanza paso a paso.',
+      nodes: [
+        ['👤', 'Visitante', 'Alguien escribe tu dirección. Su navegador pregunta al DNS dónde está tu web.'],
+        ['🧭', 'DNS y proxy', 'Con tu dominio en Cloudflare, la respuesta apunta a Cloudflare (la «nube naranja») y no a tu servidor, que queda detrás y más difícil de atacar.'],
+        ['🔒', 'HTTPS', 'Cloudflare ofrece el certificado y cifra la conexión. Activa «Siempre usar HTTPS» y, si tu servidor tiene certificado propio, el modo Full (strict).'],
+        ['🛡', 'Reglas y WAF', 'Un cortafuegos de aplicaciones web filtra patrones de ataque conocidos y puedes limitar las peticiones repetidas. El plan gratuito incluye protecciones básicas.'],
+        ['🤖', 'Turnstile', 'En tus formularios, un desafío casi invisible distingue personas de bots. Tu servidor comprueba el resultado con la clave secreta.'],
+        ['⚡', 'Caché', 'Los archivos estáticos se sirven desde el centro de datos más cercano al visitante: más rápido y menos carga en tu servidor.'],
+        ['🏠', 'Tu web', 'Solo lo necesario llega al origen: GitHub Pages, InfinityFree o una función de Supabase. Una web estática alojada en Cloudflare ni siquiera necesita servidor propio.']
+      ] },
+    { type: 'table', title: 'Cloudflare gratis: qué te da y dónde se activa (los menús pueden variar)', head: ['Función', 'Para qué sirve', 'Dónde se configura'], rows: [
+      ['DNS y proxy', 'Tu dominio apunta a Cloudflare, que protege y acelera', 'DNS → Registros (nube naranja)'],
+      ['SSL/TLS y HTTPS', 'Certificado y redirección de http a https', 'SSL/TLS → Certificados de borde'],
+      ['WAF y reglas', 'Filtra tráfico malicioso y limita peticiones', 'Seguridad → WAF'],
+      ['Turnstile', 'Alternativa gratuita a los CAPTCHA, con menos molestias', 'Turnstile → Añadir sitio'],
+      ['Workers y Pages', 'Alojar una web estática gratis, con despliegue desde GitHub', 'Workers y Pages'],
+      ['Archivo _headers', 'Añade cabeceras de seguridad a todas las páginas', 'En la raíz de tu proyecto, junto a index.html']
+    ] },
+    { type: 'code', title: 'Turnstile en un formulario: HTML y comprobación en el servidor', file: 'contacto.html y verificar.js', lang: 'html', note: 'La sitekey es pública y va en el HTML. La clave secreta nunca: solo la usa el servidor, y la comprobación en el servidor es obligatoria.', code: String.raw`<!-- En contacto.html: formulario con el desafio -->
+<form method="POST" action="/contacto">
+  <input name="email" type="email" required>
+  <div class="cf-turnstile" data-sitekey="TU_SITEKEY_PUBLICA"></div>
+  <button type="submit">Enviar</button>
+</form>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+// En el servidor (verificar.js): se comprueba el resultado
+const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+  method: 'POST',
+  body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token })
+});
+const salida = await r.json();
+if (!salida.success) return new Response('Bot detectado', { status: 403 });` },
+    { type: 'tips', title: 'Dónde guardar cada secreto', items: [
+      ['En tu ordenador', 'Archivo .env, incluido en .gitignore, con un .env.example sin valores reales para el equipo.'],
+      ['En GitHub Actions', 'Settings → Secrets and variables → Actions. Se usan en el flujo sin mostrarse en el código.'],
+      ['En Cloudflare', 'Variables y secretos del Worker o del proyecto de Pages, guardados cifrados.'],
+      ['En Supabase', 'Secretos de las funciones Edge: ahí vive la clave secreta si hace falta una.'],
+      ['Si una clave se filtra', 'Revócala y crea otra en el momento. Después limpia el historial si procede. Borrarla del código no la protege.'],
+      ['Rota las claves', 'Cámbialas de vez en cuando y siempre que se vaya alguien del equipo.']
+    ] },
+    { type: 'tips', title: 'Malas prácticas que la IA comete a veces (y tú corriges)', items: [
+      ['Pone la clave secreta en el front', 'Si el código usa la secreta en el navegador, cámbiala por la publicable y mueve esa lógica a un servidor.'],
+      ['Usa innerHTML con texto del usuario', 'Pide textContent o escapar el texto antes de mostrarlo.'],
+      ['Concatena consultas SQL', 'Exige consultas con parámetros y RLS.'],
+      ['Deja CORS abierto a todo', 'Una configuración de «*» permite que cualquier web pida datos a tu servicio: limítala a tu dominio.'],
+      ['Instala librerías que no existen o dudosas', 'A veces se inventa un nombre de paquete y alguien malintencionado lo registra. Comprueba que exista, tenga historial y descargas.'],
+      ['Desactiva comprobaciones para «que funcione»', 'Si propone desactivar la verificación de certificados o el RLS, desconfía: quita el problema, no la protección.'],
+      ['Contraseñas en texto plano', 'Las contraseñas no se guardan nunca tal cual: usa el sistema de autenticación de la plataforma.'],
+      ['La clave que tú puedes comprobar', 'Una persona que entienda el código es la última barrera. Revisa y pregunta por qué.']
+    ] },
+    { type: 'checklist', title: 'Lista de seguridad antes de publicar', intro: 'Marca cada punto cuando lo hayas comprobado de verdad.', items: [
+      ['HTTPS activo', 'La web abre con candado y http redirige a https.'],
+      ['Sin claves en el código ni en el historial', 'Has buscado con git grep y .env está en .gitignore.'],
+      ['Claves distintas por entorno', 'La clave publicable en la web y la secreta solo en el servidor.'],
+      ['RLS activado en todas las tablas', 'Con políticas probadas con dos usuarios.'],
+      ['Entradas validadas y escapadas', 'Nada del visitante se muestra con innerHTML ni se concatena en una consulta.'],
+      ['Dependencias revisadas', 'npm audit sin fallos graves y Dependabot activado.'],
+      ['Cabeceras de seguridad', 'HSTS, nosniff, protección contra el marco y una CSP probada.'],
+      ['Formularios con Turnstile', 'Y comprobados en el servidor con la clave secreta.'],
+      ['Alertas de GitHub activadas', 'Escaneo de secretos, push protection y Dependabot.'],
+      ['Verificación en dos pasos', 'En GitHub, Supabase, Cloudflare y tu correo.'],
+      ['Copia de seguridad probada', 'Sabes cómo restaurarla y la has restaurado alguna vez.']
+    ], verdicts: [[11, 'Todo comprobado: tu web está bien protegida. Repite la lista cada vez que cambies algo importante.'], [8, 'Bastante bien: completa lo que falta antes de publicar con datos reales.'], [0, 'Todavía no: hay huecos importantes. Repasa la lista antes de publicar.']] }
+  ],
+  quiz: [
+    ['¿Qué clave de Supabase puede ir en el navegador, si hay RLS?', ['La clave secreta (service_role)', 'La clave publicable (anon)', 'La contraseña de la base de datos', 'Ninguna'], 1, 'La publicable es pública por diseño y depende del RLS. La secreta se salta el RLS y nunca debe salir del servidor.'],
+    ['Alguien escribe código en tu formulario de comentarios y se ejecuta al mostrarlo. ¿Cómo se llama el ataque?', ['Fuerza bruta', 'XSS', 'DDoS', 'Phishing'], 1, 'Se evita mostrando el texto con textContent o escapándolo, y con una política CSP.'],
+    ['Subiste una clave a GitHub por error. ¿Qué haces primero?', ['Borrar el archivo', 'Revocar la clave y crear otra', 'Cambiar el nombre del repositorio', 'Esperar a ver si pasa algo'], 1, 'Una clave publicada se considera filtrada aunque borres el archivo. Hay que revocarla.'],
+    ['¿Qué hace la protección de subida (push protection) de GitHub?', ['Comprime los archivos', 'Bloquea el push si detecta una clave', 'Hace copias de seguridad', 'Acelera la web'], 1, 'Detecta claves conocidas antes de que se publiquen, que es mejor que enterarse después.'],
+    ['¿Para qué sirve Cloudflare Turnstile?', ['Para hacer copias de seguridad', 'Para distinguir personas de bots en formularios', 'Para comprimir imágenes', 'Para cambiar de dominio'], 1, 'Es una alternativa gratuita a los CAPTCHA. La comprobación en el servidor con la clave secreta es obligatoria.'],
+    ['¿Qué puedes configurar con GitHub Pages sobre las cabeceras de seguridad?', ['Todas, con un archivo', 'Casi nada: se complementa con una etiqueta meta o con Cloudflare delante', 'Solo las de caché', 'Ninguna, y no hay HTTPS'], 1, 'GitHub Pages no deja elegir cabeceras HTTP, pero sí ofrece HTTPS; el resto se completa con meta o con Cloudflare.'],
+    ['¿Qué hace Row Level Security (RLS) en Supabase?', ['Cifra la base de datos', 'Limita qué filas puede leer o cambiar cada usuario', 'Hace copias de seguridad', 'Acelera las consultas'], 1, 'Con RLS y una política, cada usuario ve solo sus filas aunque tenga la clave pública.'],
+    ['Activas RLS en una tabla pero no escribes ninguna política. ¿Qué pasa?', ['Todos ven todo', 'Nadie puede leer ni escribir con la clave pública', 'Solo ve el administrador de GitHub', 'Se borra la tabla'], 1, 'Es seguro por defecto: sin políticas no se permite nada. Después hay que escribir la política.']
   ]
 },
 /* ---------------------------------------------------------------- 7 */

@@ -756,7 +756,7 @@
     }
     /* ----- phpMyAdmin ----- */
     function pma() {
-      if (!st.pma) return { html: '<div class="pma-login"><div class="pma-logo">php<b>MyAdmin</b></div><h2>Bienvenido a phpMyAdmin</h2><form class="pma-box" onsubmit="return false"><b>Iniciar sesión</b><label>Usuario:<input data-pma="user" spellcheck="false"></label><label>Contraseña:<input data-pma="pass" type="password"></label><label>Elección del servidor:<select data-pma="srv"><option value="mysql">MySQL</option><option value="mariadb">MariaDB</option></select></label><button type="button" data-pma="login">Continuar</button></form><p class="pma-hint">En WampServer el usuario es <b>root</b> y la contraseña está vacía. Pon una en cuanto vayas a usarlo en serio.</p></div>', say: 'Pantalla de acceso de phpMyAdmin.', flag: 'pma' };
+      if (!st.pma) return { html: '<div class="pma-login"><div class="pma-logo">php<b>MyAdmin</b></div><h2>Bienvenido a phpMyAdmin</h2><form class="pma-box"><b>Iniciar sesión</b><label>Usuario:<input data-pma="user" spellcheck="false"></label><label>Contraseña:<input data-pma="pass" type="password"></label><label>Elección del servidor:<select data-pma="srv"><option value="mysql">MySQL</option><option value="mariadb">MariaDB</option></select></label><button type="button" data-pma="login">Continuar</button></form><p class="pma-hint">En WampServer el usuario es <b>root</b> y la contraseña está vacía. Pon una en cuanto vayas a usarlo en serio.</p></div>', say: 'Pantalla de acceso de phpMyAdmin.', flag: 'pma' };
       const side = '<aside class="pma-side"><b>' + (st.srv === 'mariadb' ? 'MariaDB' : 'MySQL') + '</b><button type="button" data-pma="new">➕ Nueva</button>' + st.dbs.map(d => '<button type="button" data-pma="db:' + d + '"' + (st.pmaDb === d ? ' class="on"' : '') + '>🛢 ' + d + '</button>').join('') + '</aside>';
       const tabs = '<nav class="pma-tabs">' + [['home', 'Bases de datos'], ['sql', 'SQL'], ['export', 'Exportar']].map(([v, l]) => '<button type="button" data-pma="tab:' + v + '"' + (st.pmaView === v ? ' class="on"' : '') + '>' + l + '</button>').join('') + '</nav>';
       let main = '';
@@ -965,7 +965,7 @@
       if (path === '/register' || !st.registered) {
         if (path !== '/register') return { html: shell('<h2>Inicia sesión o crea tu perfil</h2><p><a href="#" data-href="' + DASH + '/register">Crear un perfil gratis</a></p>', ''), say: 'Necesitas un perfil del área de cliente para crear cuentas de hosting.' };
         flag('if-register');
-        return { html: '<div class="ifr">' + tag + '<form class="ifr-box" onsubmit="return false"><b class="ifd-logo">∞ InfinityFree</b><h2>Crea tu perfil gratis</h2>' +
+        return { html: '<div class="ifr">' + tag + '<form class="ifr-box"><b class="ifd-logo">∞ InfinityFree</b><h2>Crea tu perfil gratis</h2>' +
           '<label>Correo electrónico<input data-if-in="email" type="email" value="' + v('email') + '" spellcheck="false" autocomplete="off"></label>' +
           '<label>Contraseña del área de cliente<input data-if-in="pass" type="password" value="' + v('pass') + '" autocomplete="new-password"></label><small>Mínimo 8 caracteres. Mezcla mayúsculas, números y símbolos.</small>' +
           '<label class="ifr-c"><input type="checkbox" data-if-in="human"' + (st.form.human ? ' checked' : '') + '> Verificación de que eres una persona (simulada)</label>' +
@@ -1178,6 +1178,227 @@
       B.go(accUrl());
     };
     W.setPause = info => { const w = host.querySelector('.dk'); let b = w && w.querySelector('.sim-pause'); if (!info) { if (b) b.remove(); return; } if (!b && w) { w.insertAdjacentHTML('beforeend', '<div class="sim-pause"><span>⏸ Demostración en pausa: ahora controlas tú. Haz los pasos de la lista o deja que siga.</span><button type="button" data-sp="go">Continuar demostración</button></div>'); w.querySelector('[data-sp]').addEventListener('click', () => api.resume()); } };
+    st = fresh();
+    return W;
+  };
+})();
+
+/* ======================================================================
+   Canva (sitio web) y Visual Studio Code (simulaciones educativas)
+   Nada se conecta a ningun servicio: es una maqueta para practicar.
+   ====================================================================== */
+(function () {
+  const S = window.SIMS;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  function base(host, api) {
+    const W = { flags: new Set() };
+    host.classList.add('sim');
+    W.flag = f => { if (!W.flags.has(f)) { W.flags.add(f); api.flag(f); } };
+    W.has = f => W.flags.has(f);
+    W.setPause = info => {
+      W.paused = !!info;
+      const w = host.querySelector('.xs'); let b = w && w.querySelector('.sim-pause');
+      if (!info) { if (b) b.remove(); return; }
+      if (!b && w) { w.insertAdjacentHTML('beforeend', '<div class="sim-pause"><span>⏸ Demostración en pausa: ahora controlas tú. Haz los pasos de la lista o deja que siga.</span><button type="button" data-sp="go">Continuar demostración</button></div>'); w.querySelector('[data-sp]').addEventListener('click', () => api.resume()); }
+    };
+    host.addEventListener('pointerdown', e => { if (e.isTrusted) api.user(); }, true);
+    host.addEventListener('keydown', e => { if (e.isTrusted) api.user(); }, true);
+    return W;
+  }
+  const qr = seed => {
+    let h = 7; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const N = 21, cell = 6; let out = '<svg viewBox="0 0 ' + N * cell + ' ' + N * cell + '" width="126" height="126" role="img" aria-label="Código QR de ejemplo"><rect width="100%" height="100%" fill="#fff"/>';
+    const fin = (x, y) => '<rect x="' + x * cell + '" y="' + y * cell + '" width="' + 7 * cell + '" height="' + 7 * cell + '" fill="#111"/><rect x="' + (x + 1) * cell + '" y="' + (y + 1) * cell + '" width="' + 5 * cell + '" height="' + 5 * cell + '" fill="#fff"/><rect x="' + (x + 2) * cell + '" y="' + (y + 2) * cell + '" width="' + 3 * cell + '" height="' + 3 * cell + '" fill="#111"/>';
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue;
+      h = (h * 1103515245 + 12345) >>> 0; if ((h >> 16) & 1) out += '<rect x="' + x * cell + '" y="' + y * cell + '" width="' + cell + '" height="' + cell + '" fill="#111"/>';
+    }
+    return out + fin(0, 0) + fin(14, 0) + fin(0, 14) + '</svg>';
+  };
+
+  /* ---------------------------------------------------------------- Canva */
+  const PAL = [['Violeta', '#6d28d9', '#f5f0ff', '#1b1030'], ['Verde mar', '#0f766e', '#ecfdf5', '#042f2e'], ['Naranja', '#c2410c', '#fff7ed', '#431407']];
+  const TPL = {
+    portfolio: { name: 'Portafolio creativo', title: 'Hola, soy Ana', sub: 'Diseño gráfico y marca personal', sec: ['Portada', 'Sobre mí', 'Proyectos', 'Contacto'] },
+    restaurant: { name: 'Restaurante de barrio', title: 'La Mesa de Ana', sub: 'Cocina casera en Valladolid', sec: ['Portada', 'Carta', 'Reservas'] },
+    shop: { name: 'Tienda de flores', title: 'Flores del Pilar', sub: 'Ramos hechos a mano', sec: ['Portada', 'Catálogo', 'Contacto'] }
+  };
+  const BODY = {
+    'Sobre mí': ['Sobre mí', 'Diseñadora gráfica. Cuento historias con color, tipografía y mucho café.'],
+    'Proyectos': ['Proyectos', '<span class="cv-i">Marca</span><span class="cv-i">Cartel</span><span class="cv-i">Web</span>'],
+    'Contacto': ['Contacto', 'Escríbeme: hola@ejemplo.com'],
+    'Carta': ['Carta', '<span class="cv-i">Entrantes</span><span class="cv-i">Platos</span><span class="cv-i">Postres</span>'],
+    'Reservas': ['Reservas', 'Reserva tu mesa por teléfono o por WhatsApp.'],
+    'Catálogo': ['Catálogo', '<span class="cv-i">Rosas</span><span class="cv-i">Tulipanes</span><span class="cv-i">Plantas</span>'],
+    'Galería': ['Galería', '<span class="cv-i">Foto 1</span><span class="cv-i">Foto 2</span><span class="cv-i">Foto 3</span>']
+  };
+  S.canva = function (host, api) {
+    const W = base(host, api);
+    let st;
+    const fresh = () => ({ view: 'home', menu: false, tpl: null, title: '', sub: '', pal: 0, sec: [], sub2: '', dl: false, fmt: '', copied: false, domain: '' });
+    const root = () => host.querySelector('.xs');
+    const valid = s => /^[a-z0-9][a-z0-9-]{2,}$/.test(s);
+    const page = () => {
+      const p = PAL[st.pal];
+      return '<div class="cv-page" style="--ac:' + p[1] + ';--bg:' + p[2] + ';--ink:' + p[3] + '">' + st.sec.map((n, i) => {
+        if (n === 'Portada') return '<section class="cv-sec cv-hero"><input data-cv="el-title" aria-label="Título de la portada (haz clic y escribe)" value="' + esc(st.title) + '"><p>' + esc(st.sub) + '</p><span class="cv-btn">Ver más</span></section>';
+        const b = BODY[n] || [n, ''];
+        return '<section class="cv-sec"><h4>' + esc(b[0]) + '</h4><p>' + b[1] + '</p></section>';
+      }).join('') + (st.live ? '' : '') + '</div>';
+    };
+    const draw = () => {
+      let h = '';
+      if (st.view === 'home') {
+        h = '<div class="cv-home"><div class="cv-top"><b class="cv-logo">Canva</b><span class="cv-pill">Simulación educativa</span></div><div class="cv-hb"><h3>¿Qué vas a diseñar hoy?</h3><div class="cv-menuw"><button type="button" class="cv-pri" data-cv="create" aria-expanded="' + st.menu + '">Crear un diseño ▾</button>' +
+          (st.menu ? '<ul class="cv-menu"><li><button type="button" data-cv="type-pres">Presentación</button></li><li><button type="button" data-cv="type-doc">Documento</button></li><li><button type="button" data-cv="type-web">Sitio web</button></li><li><button type="button" data-cv="type-ig">Publicación de Instagram</button></li></ul>' : '') + '</div><p class="cv-hint">Para construir una página elige <b>Sitio web</b>.</p></div></div>';
+      } else if (st.view === 'tpls') {
+        h = '<div class="cv-home"><div class="cv-top"><b class="cv-logo">Canva</b><span class="cv-pill">Sitio web · Plantillas</span></div><div class="cv-hb"><h3>Elige una plantilla de sitio web</h3><div class="cv-tpls">' + Object.entries(TPL).map(([k, t], i) => '<button type="button" class="cv-tpl" data-cv="tpl-' + k + '"><span class="cv-th t' + i + '"><i></i><i></i><i></i></span><b>' + esc(t.name) + '</b><small>' + t.sec.length + ' secciones</small></button>').join('') + '</div></div></div>';
+      } else {
+        const p = PAL[st.pal];
+        h = '<div class="cv-ed"><div class="cv-top"><button type="button" class="cv-ghost" data-cv="home">← Inicio</button><b class="cv-name">' + esc(TPL[st.tpl].name) + '</b><span class="cv-sp"></span><button type="button" class="cv-ghost" data-cv="dl" aria-expanded="' + st.dl + '">Descargar</button><button type="button" class="cv-pri" data-cv="publish">Publicar sitio web</button></div>' +
+          '<div class="cv-body"><aside class="cv-side"><div class="cv-h">Paletas de color</div><div class="cv-pals">' + PAL.map((q, i) => '<button type="button" class="cv-pal' + (i === st.pal ? ' on' : '') + '" data-cv="pal-' + i + '" aria-label="Paleta ' + q[0] + '" aria-pressed="' + (i === st.pal) + '"><i style="background:' + q[1] + '"></i><i style="background:' + q[2] + '"></i><i style="background:' + q[3] + '"></i></button>').join('') + '</div>' +
+          '<div class="cv-h">Añadir sección</div><div class="cv-add"><button type="button" data-cv="add-contact">+ Contacto</button><button type="button" data-cv="add-gallery">+ Galería</button></div>' +
+          '<p class="cv-cnt">Secciones: <b>' + st.sec.length + '</b> de 10 (límite del plan gratuito)</p>' +
+          (st.copied ? '<div class="cv-hex"><b>Colores copiados</b><code>' + p[1] + ' ' + p[2] + ' ' + p[3] + '</code></div>' : '<button type="button" class="cv-ghost cv-cp" data-cv="copy-pal">Copiar colores (HEX)</button>') + '</aside>' +
+          '<div class="cv-canvas">' + page() + '</div></div>' +
+          (st.dl ? '<div class="cv-pop" role="dialog" aria-label="Descargar"><b>Descargar diseño</b><div class="cv-fm">' + ['PNG', 'JPG', 'SVG', 'PDF'].map(f => '<button type="button" data-cv="fmt-' + f.toLowerCase() + '"' + (st.fmt === f ? ' class="on"' : '') + '>' + f + '</button>').join('') + '</div>' + (st.fmt ? '<p class="cv-ok">✔ ' + (st.fmt === 'PNG' ? 'portada.png' : 'portada.' + st.fmt.toLowerCase()) + ' descargado en tu carpeta Descargas.</p>' : '<p class="cv-hint">Elige el formato: PNG para fotos y capturas.</p>') + '</div>' : '') +
+          (st.view === 'publish' ? '<div class="cv-modal"><div class="cv-dlg" role="dialog" aria-label="Publicar sitio web"><h4>Publicar sitio web</h4><label>Dirección gratuita <span class="cv-dom"><input data-cv="sub" aria-label="Nombre de tu dirección" value="' + esc(st.domain) + '" placeholder="ana-portafolio" spellcheck="false" autocomplete="off"><span>.my.canva.site</span></span></label><p class="cv-hint">Solo minúsculas, números y guiones; mínimo 3 caracteres.</p><ul class="cv-pl"><li>Plan gratuito: dominio my.canva.site</li><li>Máximo 10 secciones por página</li><li>Aparece «Designed with Canva» en el pie</li><li>Dominio propio: requiere un plan de pago</li></ul><div class="cv-act"><button type="button" class="cv-ghost" data-cv="cancel">Cancelar</button><button type="button" class="cv-pri" data-cv="go"' + (valid(st.domain) ? '' : ' disabled') + '>Publicar</button></div></div></div>' : '') +
+          (st.view === 'live' ? '<div class="cv-modal"><div class="cv-dlg" role="dialog" aria-label="Sitio publicado"><h4>🎉 ¡Tu sitio ya está en línea!</h4><div class="cv-lv"><div>' + qr(st.domain) + '<small>QR de ejemplo</small></div><div><code>https://' + esc(st.domain) + '.my.canva.site</code><p class="cv-hint">Comparte el enlace o el QR. Cada cambio nuevo se publica con «Actualizar».</p></div></div><div class="cv-act"><button type="button" class="cv-ghost" data-cv="close">Seguir editando</button></div></div></div>' : '') + '</div>';
+      }
+      root().innerHTML = h;
+      const t = root().querySelector('[data-cv=el-title]');
+      if (t) t.addEventListener('input', () => { st.title = t.value; if (t.value.length >= 6 && t.value !== TPL[st.tpl].title) W.flag('cv-text'); });
+      const s = root().querySelector('[data-cv=sub]');
+      if (s) { s.addEventListener('input', () => { st.domain = s.value.trim().toLowerCase(); const g = root().querySelector('[data-cv=go]'); if (g) g.disabled = !valid(st.domain); if (valid(st.domain)) W.flag('cv-domain'); }); }
+      if (W.paused) W.setPause(true);
+    };
+    const open = k => { st.tpl = k; st.title = TPL[k].title; st.sub = TPL[k].sub; st.sec = TPL[k].sec.slice(); st.view = 'editor'; };
+    host.innerHTML = '<div class="xs cvs"></div>';
+    host.addEventListener('click', e => {
+      const b = e.target.closest('[data-cv]'); if (!b) { if (st && st.menu && !e.target.closest('.cv-menu')) { st.menu = false; draw(); } return; }
+      const k = b.dataset.cv; if (b.disabled) return;
+      if (k === 'create') { st.menu = !st.menu; W.flag('cv-create'); draw(); return; }
+      if (k === 'type-web') { st.menu = false; st.view = 'tpls'; W.flag('cv-web'); draw(); return; }
+      if (k.startsWith('type-')) { st.menu = false; draw(); api.log('Para construir una página elige «Sitio web»: las demás opciones sirven para otros diseños.', 'info'); return; }
+      if (k.startsWith('tpl-')) { open(k.slice(4)); W.flag('cv-tpl'); api.log('Plantilla «' + TPL[st.tpl].name + '» abierta: cada bloque es una sección de la página.', 'ok'); draw(); return; }
+      if (k === 'home') { st.view = 'home'; draw(); return; }
+      if (k.startsWith('pal-')) { st.pal = +k.slice(4); W.flag('cv-color'); api.log('Paleta «' + PAL[st.pal][0] + '» aplicada a toda la página a la vez.', 'info'); draw(); return; }
+      if (k === 'add-contact' || k === 'add-gallery') { const n = k === 'add-contact' ? 'Contacto' : 'Galería'; if (st.sec.length >= 10) { api.log('El plan gratuito permite 10 secciones por página como máximo.', 'warn'); return; } st.sec.push(n); W.flag('cv-section'); api.log('Sección «' + n + '» añadida al final de la página (' + st.sec.length + ' de 10).', 'ok'); draw(); return; }
+      if (k === 'dl') { st.dl = !st.dl; st.fmt = ''; if (st.dl) W.flag('cv-dl'); draw(); return; }
+      if (k.startsWith('fmt-')) { st.fmt = k.slice(4).toUpperCase(); if (st.fmt === 'PNG') W.flag('cv-png'); api.log('Descarga ' + st.fmt + ': ' + (st.fmt === 'SVG' ? 'ideal para logos y dibujos vectoriales.' : st.fmt === 'PDF' ? 'sirve para imprimir o enviar, no para la web.' : st.fmt === 'JPG' ? 'pesa menos que PNG pero no admite transparencia.' : 'sirve para fotos y capturas.'), 'info'); draw(); return; }
+      if (k === 'copy-pal') { st.copied = true; W.flag('cv-copy'); api.log('Colores HEX copiados: pégalos en tu prompt o en tus variables CSS.', 'ok'); draw(); return; }
+      if (k === 'publish') { st.view = 'publish'; st.dl = false; W.flag('cv-pub'); draw(); const s = root().querySelector('[data-cv=sub]'); if (s) s.focus(); return; }
+      if (k === 'cancel' || k === 'close') { st.view = 'editor'; draw(); return; }
+      if (k === 'go') { if (!valid(st.domain)) return; st.view = 'live'; W.flag('cv-live'); api.log('Publicado en https://' + st.domain + '.my.canva.site (dirección gratuita, con el pie de Canva).', 'ok'); draw(); }
+    });
+    W.setup = async i => {
+      W.flags.clear(); st = fresh();
+      if (i >= 1) { open('portfolio'); }
+      if (i >= 2) { st.title = 'Portafolio de Ana Ruiz'; st.pal = 1; }
+      draw();
+    };
+    st = fresh();
+    return W;
+  };
+
+  /* -------------------------------------------------------- Visual Studio Code */
+  const MESSY = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Mi web</title><link rel="stylesheet" href="styles.css"></head><body><h1>Mesa Creativa</h1><p>Paginas web con IA</p></body></html>';
+  const NEAT = '<!DOCTYPE html>\n<html lang="es">\n\n<head>\n  <meta charset="UTF-8">\n  <title>Mi web</title>\n  <link rel="stylesheet" href="styles.css">\n</head>\n\n<body>\n  <h1>Mesa Creativa</h1>\n  <p>Paginas web con IA</p>\n</body>\n\n</html>';
+  const EMMET = '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Document</title>\n</head>\n<body>\n  \n</body>\n</html>';
+  const CSS = ':root {\n  --color-principal: #1f4bff;\n  --color-fondo: #ffffff;\n}\n\nbody {\n  color: #0b1020;\n  background: var(--color-fondo);\n}\n\nh1 {\n  color: var(--color-principal);\n}\n';
+  S.vscode = function (host, api) {
+    const W = base(host, api);
+    let st;
+    const fresh = () => ({ folder: false, dlg: false, trust: null, file: 'index.html', files: { 'index.html': '', 'styles.css': CSS, 'main.js': '// JavaScript de la web\n', 'README.md': '# Mi web\n' }, view: 'explorer', pal: false, palq: '', term: false, tl: [], live: false, liveExt: false, installing: false, gl: false, search: '', msg: '', committed: false, formatted: false });
+    const root = () => host.querySelector('.xs');
+    const ed = () => root().querySelector('[data-vs=editor]');
+    const cmds = [['Dar formato al documento', 'format', 'Mayús+Alt+F'], ['Alternar terminal integrada', 'term', 'Ctrl+`'], ['Abrir configuración', 'cfg', 'Ctrl+,'], ['Git: Confirmar todo', 'commit', '']];
+    const preview = () => { const m = /<h1[^>]*>([^<]*)<\/h1>/i.exec(st.files['index.html']); return m ? m[1] : null; };
+    const changed = () => (st.committed ? [] : [['index.html', 'M'], ['styles.css', 'M']]);
+    const searchRes = () => {
+      const q = st.search.toLowerCase(), res = q.length >= 3 ? Object.entries(st.files).flatMap(([f, t]) => t.split('\n').map((l, n) => [f, n + 1, l]).filter(r => r[2].toLowerCase().includes(q))) : [];
+      return q.length >= 3 ? '<p class="vs-m">' + res.length + ' resultados en ' + new Set(res.map(r => r[0])).size + ' archivos</p>' + res.map(r => '<div class="vs-r"><b>' + r[0] + '</b> <span>' + r[1] + ': ' + esc(r[2].trim()) + '</span></div>').join('') : '<p class="vs-m">Escribe al menos 3 letras. Atajo: Ctrl+Mayús+F</p>';
+    };
+    const sideHtml = () => {
+      if (!st.folder) return '<div class="vs-side"><div class="vs-h">EXPLORADOR</div><p class="vs-m">No has abierto ninguna carpeta todavía.</p><button type="button" class="vs-pri" data-vs="open-folder">Abrir carpeta</button></div>';
+      if (st.view === 'explorer') return '<div class="vs-side"><div class="vs-h">EXPLORADOR</div><div class="vs-tree"><b>⌄ MI-WEB</b>' + Object.keys(st.files).map(f => '<button type="button" class="vs-f' + (f === st.file ? ' on' : '') + '" data-vs="f-' + f + '">' + (/\.html$/.test(f) ? '🌐 ' : /\.css$/.test(f) ? '🎨 ' : /\.js$/.test(f) ? '⚙ ' : '📄 ') + f + '</button>').join('') + '</div></div>';
+      if (st.view === 'search') return '<div class="vs-side"><div class="vs-h">BUSCAR</div><input class="vs-in" data-vs="search-in" aria-label="Buscar en todos los archivos" placeholder="Buscar" value="' + esc(st.search) + '" spellcheck="false" autocomplete="off"><div class="vs-res" aria-live="polite">' + searchRes() + '</div></div>';
+      if (st.view === 'scm') return '<div class="vs-side"><div class="vs-h">CONTROL DE CÓDIGO FUENTE</div><input class="vs-in" data-vs="msg-in" aria-label="Mensaje del commit" placeholder="Mensaje (Ctrl+Intro para confirmar)" value="' + esc(st.msg) + '" spellcheck="false" autocomplete="off"><button type="button" class="vs-pri" data-vs="commit"' + (st.msg.trim().length < 5 || st.committed ? ' disabled' : '') + '>✓ Confirmar</button><div class="vs-res"><p class="vs-m">Cambios (' + changed().length + ')</p>' + changed().map(c => '<div class="vs-r"><b>' + c[0] + '</b> <span class="vs-mod">' + c[1] + '</span></div>').join('') + (st.committed ? '<p class="vs-ok">✔ Commit creado en la rama main. Para enviarlo a GitHub: git push.</p>' : '') + '</div></div>';
+      return '<div class="vs-side"><div class="vs-h">EXTENSIONES</div><div class="vs-res"><div class="vs-ex"><b>Live Server</b><span>Ritwick Dey · servidor local con recarga automática</span><button type="button" data-vs="install-live"' + (st.liveExt || st.installing ? ' disabled' : '') + '>' + (st.liveExt ? '✔ Instalada' : st.installing ? 'Instalando…' : 'Instalar') + '</button></div><div class="vs-ex"><b>Prettier</b><span>Da formato al código con un clic</span><button type="button" disabled>Instalar</button></div><p class="vs-m">Instala solo extensiones con muchas descargas y editor verificado.</p></div></div>';
+    };
+    const draw = () => {
+      const keepSel = ed() ? [ed().selectionStart, ed().selectionEnd] : null; void keepSel;
+      const nm = st.folder ? st.file : 'Bienvenido';
+      root().innerHTML = '<div class="vs-tb"><span class="vs-dots"><i></i><i></i><i></i></span><button type="button" class="vs-cc" data-vs="palette-open">🔍 mi-web — Ctrl+Mayús+P</button><span class="vs-ttl">' + esc(nm) + ' — Visual Studio Code</span></div>' +
+        '<div class="vs-main"><nav class="vs-act" aria-label="Barra de actividad"><button type="button" data-vs="act-explorer"' + (st.view === 'explorer' ? ' class="on"' : '') + ' aria-label="Explorador" title="Explorador">🗂</button><button type="button" data-vs="act-search"' + (st.view === 'search' ? ' class="on"' : '') + ' aria-label="Buscar" title="Buscar">🔎</button><button type="button" data-vs="act-scm"' + (st.view === 'scm' ? ' class="on"' : '') + ' aria-label="Control de código fuente" title="Control de código fuente">⎇</button><button type="button" data-vs="act-ext"' + (st.view === 'ext' ? ' class="on"' : '') + ' aria-label="Extensiones" title="Extensiones">🧩</button></nav>' +
+        sideHtml() +
+        '<div class="vs-ed">' + (st.folder && st.trust === false ? '<div class="vs-rm">Modo restringido: VS Code no ejecuta nada de esta carpeta. <button type="button" data-vs="trust-yes">Confiar en esta carpeta</button></div>' : '') +
+        (st.folder ? '<div class="vs-tab">' + esc(st.file) + '</div><textarea class="vs-code" data-vs="editor" aria-label="Editor de ' + esc(st.file) + '" spellcheck="false" wrap="off"></textarea>' : '<div class="vs-wel"><h3>Visual Studio Code</h3><p>Abre una carpeta para empezar a trabajar.</p></div>') +
+        (st.term ? '<div class="vs-term"><div class="vs-th">TERMINAL <span>PowerShell · mi-web</span></div><pre class="vs-tl">' + esc(st.tl.join('\n')) + '</pre><label class="vs-tp"><span>PS C:\\Users\\ana\\Documents\\mi-web&gt;</span><input data-vs="term-in" aria-label="Terminal integrada" spellcheck="false" autocomplete="off"></label></div>' : '') + '</div>' +
+        (st.live ? '<div class="vs-pv"><div class="vs-pb">127.0.0.1:5500/index.html</div><div class="vs-pg">' + (preview() ? '<h1>' + esc(preview()) + '</h1><p>Esta vista se actualiza sola al guardar.</p>' : '<p>Página en blanco: escribe algo en el editor.</p>') + '</div></div>' : '') + '</div>' +
+        '<div class="vs-sb"><span>⎇ main</span><button type="button" data-vs="term-toggle" aria-pressed="' + st.term + '">▣ Terminal</button><span class="vs-sp"></span>' + (st.liveExt ? '<button type="button" data-vs="golive">' + (st.live ? '⏹ Port: 5500' : '📡 Go Live') + '</button>' : '') + '<span>UTF-8</span><span>' + (st.file.split('.').pop().toUpperCase()) + '</span></div>' +
+        (st.dlg ? '<div class="vs-modal"><div class="vs-dlg" role="dialog" aria-label="Abrir carpeta"><h4>Abrir carpeta</h4><button type="button" data-vs="pick-web">📁 Documentos\\mi-web</button><button type="button" data-vs="pick-dl">📁 Descargas\\archivos-desconocidos</button></div></div>' : '') +
+        (st.folder && st.trust === null ? '<div class="vs-modal"><div class="vs-dlg" role="dialog" aria-label="Confianza en la carpeta"><h4>¿Confías en los autores de los archivos de esta carpeta?</h4><p>VS Code puede ejecutar código de esta carpeta (tareas, extensiones). Confía solo en carpetas que conoces.</p><button type="button" class="vs-pri" data-vs="trust-yes">Sí, confío en los autores</button><button type="button" data-vs="trust-no">No, no confío</button></div></div>' : '') +
+        (st.pal ? '<div class="vs-pal" role="dialog" aria-label="Paleta de comandos"><input data-vs="pal-in" aria-label="Escribe un comando" placeholder="&gt; Escribe un comando" value="' + esc(st.palq) + '" spellcheck="false" autocomplete="off"><ul>' + cmds.filter(c => c[0].toLowerCase().includes(st.palq.toLowerCase().replace(/^>\s*/, ''))).map(c => '<li><button type="button" data-vs="cmd-' + c[1] + '"><span>' + c[0] + '</span><kbd>' + c[2] + '</kbd></button></li>').join('') + '</ul></div>' : '');
+      const e = ed(); if (e) { e.value = st.files[st.file] || ''; }
+      if (W.paused) W.setPause(true);
+      const pi = root().querySelector('[data-vs=pal-in]'); if (pi) { pi.addEventListener('input', () => { st.palq = pi.value; const ul = root().querySelector('.vs-pal ul'); ul.innerHTML = cmds.filter(c => c[0].toLowerCase().includes(st.palq.toLowerCase().replace(/^>\s*/, ''))).map(c => '<li><button type="button" data-vs="cmd-' + c[1] + '"><span>' + c[0] + '</span><kbd>' + c[2] + '</kbd></button></li>').join(''); }); }
+      const si = root().querySelector('[data-vs=search-in]'); if (si) si.addEventListener('input', () => { st.search = si.value; root().querySelector('.vs-res').innerHTML = searchRes(); if (st.search.length >= 3) W.flag('vs-search'); });
+      const mi = root().querySelector('[data-vs=msg-in]'); if (mi) mi.addEventListener('input', () => { st.msg = mi.value; const b = root().querySelector('[data-vs=commit]'); if (b) b.disabled = st.msg.trim().length < 5 || st.committed; if (st.msg.trim().length >= 5) W.flag('vs-msg'); });
+      const ti = root().querySelector('[data-vs=term-in]'); if (ti) ti.addEventListener('keydown', ev => { if (ev.key !== 'Enter') return; const c = ti.value.trim(); ti.value = ''; run(c); });
+      if (e) {
+        e.addEventListener('input', () => { st.files[st.file] = e.value; if (st.file === 'index.html' && st.live) { const g = root().querySelector('.vs-pg'); const p = preview(); if (g) g.innerHTML = p ? '<h1>' + esc(p) + '</h1><p>Esta vista se actualiza sola al guardar.</p>' : '<p>Página en blanco: escribe algo en el editor.</p>'; } });
+        e.addEventListener('keydown', ev => { if (ev.key === 'Tab' && st.file === 'index.html' && /^(!|html:5)$/.test(e.value.trim())) { ev.preventDefault(); e.value = st.files[st.file] = EMMET; W.flag('vs-emmet'); api.log('Emmet: «!» + Tab escribe el esqueleto HTML completo. Cambia lang="en" por lang="es".', 'ok'); } });
+      }
+    };
+    const run = c => {
+      st.tl.push('PS C:\\Users\\ana\\Documents\\mi-web> ' + c);
+      if (c === 'git status') { st.tl.push('On branch main', 'Changes not staged for commit:', '        modified:   index.html', '        modified:   styles.css'); W.flag('vs-git'); api.log('La terminal integrada ya está en la carpeta del proyecto: no hace falta hacer cd.', 'ok'); }
+      else if (c === '') { /* nada */ } else if (c === 'ls' || c === 'dir') st.tl.push('index.html  styles.css  main.js  README.md');
+      else { st.tl.push('El comando "' + c + '" no esta en este ejemplo. Prueba: git status'); }
+      draw(); const t = root().querySelector('[data-vs=term-in]'); if (t) t.focus();
+      const p = root().querySelector('.vs-tl'); if (p) p.scrollTop = p.scrollHeight;
+    };
+    const doCmd = k => {
+      st.pal = false; st.palq = '';
+      if (k === 'format') { if (st.file === 'index.html') { st.files['index.html'] = NEAT; st.formatted = true; W.flag('vs-format'); api.log('Formato aplicado: sangría y saltos de línea ordenados, sin cambiar lo que hace la página.', 'ok'); } else api.log('Abre index.html para dar formato a ese archivo.', 'warn'); }
+      if (k === 'term') { st.term = !st.term; if (st.term) W.flag('vs-term'); }
+      if (k === 'commit') { st.view = 'scm'; }
+      draw();
+    };
+    host.innerHTML = '<div class="xs vss"></div>';
+    host.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'P' || e.key === 'p')) { e.preventDefault(); st.pal = true; W.flag('vs-pal'); draw(); const p = root().querySelector('[data-vs=pal-in]'); if (p) p.focus(); }
+      else if (e.key === 'Escape' && st.pal) { st.pal = false; draw(); }
+      else if (e.key === 'Enter' && e.target && e.target.dataset && e.target.dataset.vs === 'msg-in' && e.ctrlKey) { const b = root().querySelector('[data-vs=commit]'); if (b && !b.disabled) b.click(); }
+    });
+    host.addEventListener('click', e => {
+      const b = e.target.closest('[data-vs]'); if (!b || b.disabled) return; const k = b.dataset.vs;
+      if (k === 'open-folder') { st.dlg = true; draw(); return; }
+      if (k === 'pick-web') { st.dlg = false; st.folder = true; W.flag('vs-open'); api.log('Carpeta mi-web abierta: aparece en el Explorador y es la raíz del proyecto.', 'ok'); draw(); return; }
+      if (k === 'pick-dl') { st.dlg = false; api.log('Esa carpeta no es tu proyecto. Abre siempre la carpeta que contiene tu index.html.', 'warn'); draw(); return; }
+      if (k === 'trust-yes') { st.trust = true; W.flag('vs-trust'); api.log('Confías en la carpeta: VS Code activa todas sus funciones. Hazlo solo con código tuyo o de fuentes de confianza.', 'ok'); draw(); return; }
+      if (k === 'trust-no') { st.trust = false; api.log('Modo restringido: puedes leer los archivos, pero no se ejecuta nada. Es la opción segura con código desconocido.', 'info'); draw(); return; }
+      if (k.startsWith('f-')) { st.file = k.slice(2); if (st.file === 'index.html') W.flag('vs-file'); draw(); return; }
+      if (k === 'act-explorer') { st.view = 'explorer'; draw(); return; }
+      if (k === 'act-search') { st.view = 'search'; draw(); return; }
+      if (k === 'act-scm') { st.view = 'scm'; W.flag('vs-scm'); draw(); return; }
+      if (k === 'act-ext') { st.view = 'ext'; W.flag('vs-ext'); draw(); return; }
+      if (k === 'install-live') { st.installing = true; draw(); setTimeout(() => { if (!host.isConnected) return; st.installing = false; st.liveExt = true; W.flag('vs-liveext'); api.log('Live Server instalado: aparece «Go Live» en la barra de estado.', 'ok'); draw(); }, 900 / api.speed()); return; }
+      if (k === 'golive') { st.live = !st.live; if (st.live) { W.flag('vs-golive'); api.log('Live Server abre 127.0.0.1:5500: tu página en el navegador, que se recarga al guardar.', 'ok'); } draw(); return; }
+      if (k === 'palette-open') { st.pal = true; W.flag('vs-pal'); draw(); const p = root().querySelector('[data-vs=pal-in]'); if (p) p.focus(); return; }
+      if (k.startsWith('cmd-')) { doCmd(k.slice(4)); return; }
+      if (k === 'term-toggle') { st.term = !st.term; if (st.term) W.flag('vs-term'); draw(); const t = root().querySelector('[data-vs=term-in]'); if (t) t.focus(); return; }
+      if (k === 'commit') { st.committed = true; W.flag('vs-commit'); api.log('Commit «' + st.msg.trim() + '» creado en local. Falta git push para subirlo a GitHub.', 'ok'); draw(); }
+    });
+    W.setup = async i => {
+      W.flags.clear(); st = fresh();
+      if (i >= 1) { st.folder = true; st.trust = true; }
+      if (i === 1) { st.files['index.html'] = ''; }
+      if (i >= 2) { st.files['index.html'] = i === 2 ? MESSY : NEAT; st.liveExt = true; }
+      draw();
+    };
     st = fresh();
     return W;
   };
