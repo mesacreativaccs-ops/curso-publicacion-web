@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # Mantiene al dia las acciones de GitHub usadas en los workflows (avisa con un Pull Request)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
