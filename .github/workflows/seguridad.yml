@@ -12,6 +12,6 @@ jobs:
   comprobar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Reglas de seguridad de la web
         run: bash .github/scripts/seguridad.sh
