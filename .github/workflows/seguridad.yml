@@ -1,0 +1,17 @@
+name: Comprobacion de seguridad
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reglas de seguridad de la web
+        run: bash .github/scripts/seguridad.sh
