@@ -2,3 +2,11 @@ node_modules/
 .env
 .DS_Store
 Thumbs.db
+.env.*
+.dev.vars
+.wrangler/
+*.pem
+*.key
+*.p12
+secrets/
+service-account*.json
