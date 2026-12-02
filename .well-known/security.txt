@@ -1,0 +1,6 @@
+Contact: https://github.com/mesacreativaccs-ops/curso-publicacion-web/security/advisories/new
+Contact: https://mesacreativaccs.com
+Expires: 2027-12-02T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://mesacreativaccs-ops.github.io/curso-publicacion-web/.well-known/security.txt
+Policy: https://github.com/mesacreativaccs-ops/curso-publicacion-web/blob/main/SECURITY.md
