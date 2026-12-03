@@ -5,7 +5,7 @@ Material del **Curso de publicación de páginas web con IA** de Mesa Creativa. 
 | Módulo | Tema | Nivel |
 |---|---|---|
 | 1 | El prompt de tu web: idea, estructura, color, fotos y SEO | Básico |
-| 2 | Canva: construir una página web desde cero con plantillas | Básico |
+| 2 | Canva: construir una página web desde cero con plantillas | Básico |``
 | 3 | Comandos básicos de terminal | Básico |
 | 4 | Comandos intermedios | Intermedio |
 | 5 | Prácticas de CMD y Bash: preparar una entrega | Intermedio |
@@ -128,3 +128,5 @@ La web quedará en `https://mesacreativaccs-ops.github.io/NOMBRE-DEL-REPO/`. Tod
 - Instagram: [@mesacreativaccs](https://www.instagram.com/mesacreativaccs/)
 
 Los usuarios, rutas y salidas de terminal que aparecen en la página son de ejemplo; los comandos son reales.
+
+Versión espejo en Cloudflare: https://curso-publicacion-web.mesacreativaccs.workers.dev/
