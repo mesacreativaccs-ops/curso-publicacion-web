@@ -48,7 +48,6 @@ También incluye una **doble pantalla** con 8 casos de vínculos rotos (código 
 ```
 flujos-terminal/
 ├── .github/
-│   ├── workflows/deploy.yml       Publicación en GitHub Pages (solo si pasa la comprobación)
 │   ├── workflows/seguridad.yml    Comprobación de seguridad en cada subida
 │   ├── workflows/codeql.yml       Análisis de código gratuito de GitHub (CodeQL)
 │   ├── scripts/seguridad.sh       Las reglas de seguridad (también se ejecuta en local)
@@ -93,8 +92,9 @@ Abre http://localhost:3000. No hace falta instalar nada más.
 ## Publicarla en GitHub Pages
 
 1. Sube la carpeta a un repositorio de GitHub (por la web: **Add file > Upload files**, o con `git push`).
-2. En el repositorio, ve a **Settings > Pages** y en **Source** elige **GitHub Actions**.
-3. Cada push a `main` publica la web automáticamente. Sigue el progreso en la pestaña **Actions**.
+2. En el repositorio, ve a **Settings > Pages** y en **Source** elige **Deploy from a branch**, rama `main` y carpeta `/ (root)`.
+3. Cada subida a `main` publica la web sola («pages build and deployment»). Sigue el progreso en la pestaña **Actions**.
+4. Las carpetas y archivos que empiezan por punto (`.github`, `.well-known`, `.gitignore`) no se suben al arrastrar por la web: créalos con **Add file > Create new file**, escribiendo la ruta completa desde la raíz.
 
 La web quedará en `https://mesacreativaccs-ops.github.io/NOMBRE-DEL-REPO/`. Todas las rutas son relativas, así que funciona también en un subdirectorio o con dominio propio.
 
@@ -116,7 +116,7 @@ La web quedará en `https://mesacreativaccs-ops.github.io/NOMBRE-DEL-REPO/`. Tod
 
 - **CSP** en una etiqueta meta (`index.html` y `404.html`): solo scripts propios, sin `eval` ni código en línea, sin objetos ni formularios, y sin conexiones a servidores. El HTML único para el USB lleva la CSP con la huella SHA-256 de cada script.
 - **Cabeceras para Cloudflare** en `_headers` (HSTS, `frame-ancestors`, Permissions-Policy, COOP/CORP). GitHub Pages no las lee.
-- **Comprobación automática** en `.github/scripts/seguridad.sh` (se ejecuta con `bash .github/scripts/seguridad.sh`) y en el workflow `seguridad.yml`; el despliegue no se publica si falla.
+- **Comprobación automática** en `.github/scripts/seguridad.sh` (se ejecuta con `bash .github/scripts/seguridad.sh`) y en el workflow `seguridad.yml`: si una subida rompe las reglas, la ejecución sale en rojo en la pestaña Actions.
 - **CodeQL** (`codeql.yml`) y **Dependabot** (`dependabot.yml`) para avisos gratuitos. `SECURITY.md` y `.well-known/security.txt` explican cómo avisar de un fallo.
 - **Ajustes de GitHub** que se hacen en la web: Secret scanning + Push protection, Dependabot alerts, Private vulnerability reporting, Enforce HTTPS en Pages, verificación en dos pasos y protección de la rama `main`.
 

@@ -1347,7 +1347,7 @@ button.w-nb:hover{background:#e9edf2}
   .lab.xpmode .cmdpanel>*{flex-shrink:0}
   .lab.xpmode .cmdpanel{grid-column:auto;height:var(--labh);overflow:auto;padding-top:14px}
   .lab.xpmode .cmdpanel h3{margin:0}
-  .lab.xpmode .live-n{position:sticky;top:-14px;z-index:2;margin-top:8px}
+  .lab.xpmode .live-n{position:static;margin-top:8px}
   .lab.xpmode .cmdlist{grid-template-columns:minmax(0,1fr)}
 }
 .lab.simmode .simcol{height:var(--labh);min-height:380px;display:flex;flex-direction:column;gap:8px}
@@ -1357,7 +1357,7 @@ button.w-nb:hover{background:#e9edf2}
 .lab.simmode .sim-tools button{padding:7px 11px;font-size:13px;white-space:nowrap}
 @media(max-width:1500px){.lab.simmode .sim-tip{display:none}}
 .lab.simmode .cmdpanel{max-height:max(390px,var(--labh));overflow:auto}
-.lab.simmode .live-n{position:sticky;top:-14px;z-index:2}
+.lab.simmode .live-n{position:static}
 .lab.simmode .cmdpanel>*{flex-shrink:0}
 
 /* ---------- Pantalla completa del laboratorio (modo clase) ---------- */
