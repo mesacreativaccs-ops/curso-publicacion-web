@@ -1758,6 +1758,7 @@ $ claude ## Abre Claude Code en el proyecto.
 }
 .web[data-tema="oscuro"] .tarjeta { background: #1c2140; }`, 'tema']
       ] },
+    { type: 'note', title: 'Más colores para tu web: Adobe Color', text: 'Si la paleta de la lección no te basta, Adobe Color es una herramienta gratuita para crear la tuya. Con su rueda de color eliges una armonía (análoga, complementaria, tríada…), también puedes sacar los colores de una foto y comprobar el contraste para que el texto se lea bien. Cuando una paleta te guste, copia sus códigos HEX y pégalos como variables en :root, igual que en el laboratorio de arriba. Se abre en una pestaña nueva.', href: 'https://color.adobe.com/es/', label: 'Abrir Adobe Color' },
     { type: 'table', title: 'Skill, conector y plugin: qué es cada cosa', head: ['Pieza', 'Es como…', 'Ejemplo'], rows: [
       ['Skill', 'Un manual de instrucciones que Claude lee cuando lo necesita', 'frontend-design: reglas para diseñar interfaces cuidadas'],
       ['Conector (MCP)', 'Un enchufe que deja a Claude usar otra herramienta o servicio', 'Chrome DevTools: Claude abre tu web y lee sus errores'],
