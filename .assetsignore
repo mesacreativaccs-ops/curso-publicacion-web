@@ -1,0 +1,7 @@
+.github
+.vscode
+guia
+.gitignore
+.assetsignore
+wrangler.jsonc
+node_modules
