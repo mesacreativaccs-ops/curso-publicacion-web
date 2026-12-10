@@ -82,10 +82,12 @@
         <p class="herotools"><span>Herramientas que usarás:</span> Terminal · GitHub · Claude Code · Lighthouse · WampServer · FileZilla · InfinityFree · WordPress</p>
         <div class="herocta"><a class="btn gold" id="cta-start" href="#modulo-1">Empezar por la idea de tu web</a><span class="progtxt" id="home-prog"></span></div>
       </div>
-      <div class="minis" aria-hidden="true">
-        <div class="mini-t ps"><div class="mt-bar">Windows PowerShell</div><pre class="mt-b"></pre></div>
-        <div class="mini-t cmd"><div class="mt-bar">Símbolo del sistema</div><pre class="mt-b"></pre></div>
-        <div class="mini-t sh"><div class="mt-bar">ana@pc: ~</div><pre class="mt-b"></pre></div>
+      <div class="minis" role="group" aria-label="Ejemplo: los mismos comandos en tres terminales">
+        <p class="sr-only">Las tres terminales escriben, por turnos, los mismos tres pasos. Windows PowerShell: Get-Location, Get-ChildItem -Name y git status. Símbolo del sistema: cd, dir /b y git status. Linux: pwd, ls y git status.</p>
+        <div class="mini-t ps" aria-hidden="true"><div class="mt-bar">Windows PowerShell</div><pre class="mt-b"></pre></div>
+        <div class="mini-t cmd" aria-hidden="true"><div class="mt-bar">Símbolo del sistema</div><pre class="mt-b"></pre></div>
+        <div class="mini-t sh" aria-hidden="true"><div class="mt-bar">ana@pc: ~</div><pre class="mt-b"></pre></div>
+        <button type="button" class="mini-ctl" id="mini-ctl" hidden>Pausar</button>
       </div>
     </div>
   </section>
