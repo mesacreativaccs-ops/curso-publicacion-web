@@ -65,6 +65,7 @@ curso-publicacion-web/
 ├── filezilla/index.html           Lección de FileZilla con dirección propia (generada, no se edita a mano)
 ├── guia/                          Guía de uso del curso en Word y PDF (no se publica)
 ├── tools/build-paginas.mjs        Genera las lecciones con página propia a partir de index.html
+├── tools/build-usb.mjs            Genera la edición sin conexión para la USB
 ├── 404.html                       Página de error propia
 ├── _headers                       Cabeceras de seguridad para Cloudflare
 ├── _config.yml                    Ajustes de GitHub Pages (publica .well-known)
@@ -100,7 +101,18 @@ No se edita a mano: se genera desde `index.html` y `assets/js/modules.js`.
 
 Para dar página propia a otra lección, añade su nombre fijo (el `id` que tiene en `modules.js`, por ejemplo `wampserver`) a `PAGINAS` en `tools/build-paginas.mjs` y a `PAGES` en `assets/js/main.js`, genera la página y añádela a `sitemap.xml`. Si llegan a ser muchas, el siguiente paso sería una plantilla con Astro.
 
-La edición sin conexión (`curso-publicacion-web-mesa-creativa.html`) no cambia: la lección de FileZilla sigue dentro, en `#modulo-14`.
+La edición sin conexión lleva la lección de FileZilla dentro, en `#modulo-14`.
+
+## Edición sin conexión para la USB
+
+`curso-publicacion-web-mesa-creativa.html` es el curso entero en un solo archivo: estilos, scripts e imágenes van dentro, y la CSP lleva la huella SHA-256 de cada script. No se edita a mano. Después de cambiar el curso:
+
+```bash
+node tools/build-paginas.mjs
+node tools/build-usb.mjs
+```
+
+Ábrelo con doble clic para comprobarlo. Sin internet funciona igual, pero con las tipografías del sistema.
 
 ## Abrirla en Visual Studio Code
 
