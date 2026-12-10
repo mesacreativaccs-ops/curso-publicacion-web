@@ -5,7 +5,7 @@ Material del **Curso de publicación de páginas web con IA** de Mesa Creativa. 
 | Módulo | Tema | Nivel |
 |---|---|---|
 | 1 | El prompt de tu web: idea, estructura, color, fotos y SEO | Básico |
-| 2 | Canva: construir una página web desde cero con plantillas | Básico |``
+| 2 | Canva: construir una página web desde cero con plantillas | Básico |
 | 3 | Comandos básicos de terminal | Básico |
 | 4 | Comandos intermedios | Intermedio |
 | 5 | Prácticas de CMD y Bash: preparar una entrega | Intermedio |
@@ -46,14 +46,14 @@ También incluye una **doble pantalla** con 8 casos de vínculos rotos (código 
 ## Estructura
 
 ```
-flujos-terminal/
+curso-publicacion-web/
 ├── .github/
 │   ├── workflows/seguridad.yml    Comprobación de seguridad en cada subida
 │   ├── workflows/codeql.yml       Análisis de código gratuito de GitHub (CodeQL)
 │   ├── scripts/seguridad.sh       Las reglas de seguridad (también se ejecuta en local)
 │   └── dependabot.yml             Avisos de acciones desactualizadas
 ├── .well-known/security.txt       Cómo avisar de un fallo de seguridad
-├── .vscode/                       Ajustes y extensiones recomendadas de VS Code
+├── .vscode/extensions.json        Extensiones recomendadas de VS Code (Live Server y Prettier)
 ├── assets/
 │   ├── css/styles.css             Estilos
 │   ├── img/                       Logo y favicon (SVG, PNG y ICO) de Mesa Creativa
@@ -63,10 +63,16 @@ flujos-terminal/
 │       ├── data.js                Proyecto final: pasos, casos, chuleta y quiz
 │       └── main.js                Animaciones, navegación e interacción
 ├── filezilla/index.html           Lección de FileZilla con dirección propia (generada, no se edita a mano)
+├── guia/                          Guía de uso del curso en Word y PDF (no se publica)
 ├── tools/build-paginas.mjs        Genera las lecciones con página propia a partir de index.html
 ├── 404.html                       Página de error propia
 ├── _headers                       Cabeceras de seguridad para Cloudflare
 ├── _config.yml                    Ajustes de GitHub Pages (publica .well-known)
+├── wrangler.jsonc                 Ajustes del espejo en Cloudflare Workers
+├── .assetsignore                  Lo que Cloudflare no publica (.github, guia, tools…)
+├── .gitignore                     Lo que Git no guarda (.env, claves, node_modules…)
+├── google81d1f6811f514d90.html    Verificación de Google Search Console (no borrar)
+├── curso-publicacion-web-mesa-creativa.html  Edición sin conexión en un solo archivo, para la USB
 ├── SECURITY.md                    Política de seguridad
 ├── favicon.ico                    Icono para navegadores que lo piden en la raíz
 ├── robots.txt                     Qué puede visitar Google
@@ -98,17 +104,21 @@ La edición sin conexión (`curso-publicacion-web-mesa-creativa.html`) no cambia
 
 ## Abrirla en Visual Studio Code
 
-Archivo > Abrir carpeta > `flujos-terminal`. Acepta las extensiones recomendadas (Live Server y Prettier) y, con clic derecho en `index.html`, elige **Open with Live Server**.
+Archivo > Abrir carpeta > `curso-publicacion-web`. Si lo descargaste como ZIP desde GitHub (**Code > Download ZIP**), descomprímelo primero: la carpeta se llama `curso-publicacion-web-main`.
+
+VS Code lee `.vscode/extensions.json` y te ofrece instalar las extensiones recomendadas: Live Server (`ritwickdey.LiveServer`) y Prettier (`esbenp.prettier-vscode`). Comprueba en el Marketplace que el autor es el correcto antes de aceptarlas. Después, con clic derecho en `index.html`, elige **Open with Live Server**.
 
 También funciona con doble clic en `index.html`, sin servidor ni internet.
 
 ## Verla en local con Node
 
+Necesitas Node.js. Escribe la versión de `serve` en vez de dejar que npx elija la última:
+
 ```bash
-npx serve .
+npx serve@14.2.8 .
 ```
 
-Abre http://localhost:3000. No hace falta instalar nada más.
+La primera vez npx te pregunta si quieres descargar `serve@14.2.8`: contesta `y`. No añadas `-y`, que se salta esa pregunta. La versión 14.2.8 es la que figuraba en el registro oficial de npm (https://www.npmjs.com/package/serve) el 10 de diciembre de 2026; si quieres otra, compruébala allí antes. Abre http://localhost:3000.
 
 ## Publicarla en GitHub Pages
 
@@ -118,6 +128,12 @@ Abre http://localhost:3000. No hace falta instalar nada más.
 4. Las carpetas y archivos que empiezan por punto (`.github`, `.well-known`, `.gitignore`) no se suben al arrastrar por la web: créalos con **Add file > Create new file**, escribiendo la ruta completa desde la raíz.
 
 La web quedará en `https://mesacreativaccs-ops.github.io/NOMBRE-DEL-REPO/`. Todas las rutas son relativas, así que funciona también en un subdirectorio o con dominio propio.
+
+## Cómo se publica
+
+- **Qué dispara la publicación:** cada cambio que llega a la rama `main`. GitHub Pages la publica con «pages build and deployment» y Cloudflare Workers despliega el espejo desde la misma rama.
+- **Qué se comprueba:** en cada pull request y en cada subida a `main` se ejecutan la comprobación de seguridad (`seguridad.yml`) y CodeQL (`codeql.yml`). Son avisos: hoy la regla `proteger-main` impide borrar `main` y reescribir su historial, pero no exige que pasen antes de fusionar. Revisa tú los cambios antes de pulsar **Merge**.
+- **Cómo trabajar:** crea una rama para cada mejora, abre un pull request, mira que las comprobaciones salgan en verde, prueba la web en local y fusiona. Cuando la edición esté estable, crea una Release con su número.
 
 ## SEO y metadatos
 
