@@ -414,6 +414,10 @@ renderQuiz();
 
 /* =================== Curso por módulos =================== */
 const MODS = D.modules;
+/* Lecciones con página propia (dirección independiente, p. ej. /filezilla/). Las genera tools/build-paginas.mjs */
+const PAGES = { filezilla: 'filezilla/' };
+const SOLO = document.body.dataset.solo || ''; // en una página propia: el nombre fijo del módulo que muestra
+const ONLINE = /^https?:$/.test(location.protocol); // la edición sin conexión (file://) no tiene páginas propias
 let active = 'home';
 /* Al insertar el módulo del prompt como número 1, el progreso guardado de versiones anteriores se desplaza una posición. */
 /* localStorage es editable por cualquiera: se aceptan solo enteros de modulo validos (se usan luego en selectores) */
@@ -1650,7 +1654,9 @@ function renderModule(m) {
   const blocks = (m.compare ? compareHtml(m.compare) : '') + (m.metrics ? metricsHtml(m.metrics) : '') + m.blocks.map(blockHtml).join('');
   $('mod-view').innerHTML =
     '<section class="band top hero-b">' + ridge + '<div class="wrap"><div class="mtop"><span class="chip-b">Módulo ' + n + ' de ' + D.total + '</span>' + (m.group ? '<span class="chip-b grp">' + esc(m.group) + '</span>' : '') + '<span class="chip-b">' + esc(m.level) + '</span><span class="chip-b">' + esc(m.time) + '</span></div>' +
+    (SOLO ? '<p class="solo-back"><a href="../#ruta">← Índice del curso</a></p>' : '') +
     '<h1>' + esc(m.title) + '</h1><p class="lead">' + esc(m.goal) + '</p>' +
+    (!SOLO && ONLINE && PAGES[m.slug] ? '<p class="solo-link"><a href="' + PAGES[m.slug] + '">Abrir esta lección en su propia página</a></p>' : '') +
     '<a class="btn gold tolab" href="#lab-sec" data-tolab>▶ Ir al laboratorio</a><nav class="dots" aria-label="Módulos">' + all.map(x => '<a href="#' + x.id + '" data-n="' + x.n + '" title="' + esc(x.title) + '"' + (x.n === n ? ' aria-current="page"' : '') + (done.has(x.n) ? ' class="done"' : '') + '>' + x.n + '</a>').join('') + '</nav></div></section>' +
     '<section class="band labband" id="lab-sec"><div class="wrap"><div class="sec-h"><h2>Laboratorio</h2><p>' + esc(m.intro) + '</p></div>' +
     '<div class="lessons" id="lessons" role="tablist" aria-label="Lecciones">' + m.lessons.map((l, i) => '<button type="button" role="tab" data-i="' + i + '">' + (i + 1) + '. ' + esc(l.t) + '</button>').join('') + '</div>' +
@@ -1872,6 +1878,7 @@ function show(view) {
 function route() {
   let h = 'inicio'; try { h = decodeURIComponent(location.hash.slice(1)) || 'inicio'; } catch (e) { /* hash mal formado: se vuelve al inicio */ }
   run++; miniRun++; resume();
+  if (SOLO) { soloRoute(h); return; }
   const m = MODS.find(x => x.id === h);
   if (h === 'inicio') { show('inicio'); active = 'home'; renderRoute(); minis(); window.scrollTo(0, 0); return; }
   if (m) { show('modulo'); renderModule(m); window.scrollTo(0, 0); return; }
@@ -1885,8 +1892,26 @@ function route() {
     el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   }
 }
+/* Página propia de una lección: muestra siempre ese módulo; los enlaces al resto del curso llevan al índice (../#...) */
+function soloRoute(h) {
+  const sm = MODS.find(x => x.slug === SOLO);
+  if (!sm) { location.replace('../'); return; }
+  if (lab.m !== sm) {
+    show('modulo'); renderModule(sm);
+    $('mod-view').querySelectorAll('a[href^="#"]').forEach(a => { const id = a.getAttribute('href').slice(1); if (!document.getElementById(id)) a.setAttribute('href', '../#' + id); });
+    window.scrollTo(0, 0);
+  }
+  const el = h && document.getElementById(h);
+  if (el && !el.closest('[hidden]')) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+}
+if (SOLO) document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
+  if (el && !el.closest('[hidden]')) return; // ancla de esta misma página
+  e.preventDefault(); location.href = '../#' + id;
+}, true);
 $('fin-chip').textContent = 'Módulo ' + D.total + ' de ' + D.total;
-document.querySelectorAll('a[data-final]').forEach(a => { a.href = '#' + D.final.id; });
+document.querySelectorAll('a[data-final]').forEach(a => { a.setAttribute('href', (SOLO ? '../#' : '#') + D.final.id); });
 $('ffull').addEventListener('click', () => toggleFull($('terminal')));
 document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => { const t = b.dataset.jump === 'terminal' ? document.querySelector('#terminal .steptop') : $(b.dataset.jump), hd = document.querySelector('.site'); const y = t.getBoundingClientRect().top + window.scrollY - (hd ? hd.offsetHeight : 0) - 8; window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }));
 window.addEventListener('hashchange', route);

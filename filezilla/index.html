@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<!-- Generado con tools/build-paginas.mjs a partir de index.html y assets/js/modules.js. No lo edites a mano. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileZilla: publicar por FTP, FTPS y SFTP · Curso de publicación web con IA</title>
+<meta name="description" content="Instalar FileZilla Client 3.72.1 de forma segura, conectar con un hosting, subir la web a public_html, ajustar permisos y hacer una copia de seguridad.">
+<meta name="author" content="Mesa Creativa">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mesacreativaccs-ops.github.io/curso-publicacion-web/filezilla/">
+<link rel="alternate" hreflang="es" href="https://mesacreativaccs-ops.github.io/curso-publicacion-web/filezilla/">
+<meta property="og:title" content="FileZilla: publicar por FTP, FTPS y SFTP | Mesa Creativa">
+<meta property="og:site_name" content="Mesa Creativa">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://mesacreativaccs-ops.github.io/curso-publicacion-web/filezilla/">
+<meta property="og:image" content="https://mesacreativaccs-ops.github.io/curso-publicacion-web/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Curso de publicación de páginas web con IA, de Mesa Creativa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FileZilla: publicar por FTP, FTPS y SFTP | Mesa Creativa">
+<meta name="twitter:description" content="Instalar FileZilla Client 3.72.1 de forma segura, conectar con un hosting, subir la web a public_html, ajustar permisos y hacer una copia de seguridad.">
+<meta name="twitter:image" content="https://mesacreativaccs-ops.github.io/curso-publicacion-web/assets/img/og-image.jpg">
+<meta property="og:description" content="Instalar FileZilla Client 3.72.1 de forma segura, conectar con un hosting, subir la web a public_html, ajustar permisos y hacer una copia de seguridad.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f4bff">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="alternate icon" href="../assets/img/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" id="gfonts">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "FileZilla: publicar por FTP, FTPS y SFTP",
+  "description": "Instalar FileZilla Client 3.72.1 de forma segura, conectar con un hosting, subir la web a public_html, ajustar permisos y hacer una copia de seguridad.",
+  "inLanguage": "es",
+  "educationalLevel": "Intermedio",
+  "url": "https://mesacreativaccs-ops.github.io/curso-publicacion-web/filezilla/",
+  "isPartOf": {
+    "@type": "Course",
+    "name": "Curso de publicación de páginas web con IA",
+    "url": "https://mesacreativaccs-ops.github.io/curso-publicacion-web/"
+  },
+  "provider": {
+    "@type": "Organization",
+    "name": "Mesa Creativa"
+  }
+}
+</script>
+</head>
+<body data-solo="filezilla">
+<header class="top site">
+  <div class="wrap brand">
+    <a class="logo" href="../#inicio"><img src="../assets/img/logo-mesa-creativa.svg" alt="" width="40" height="40">Mesa Creativa</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="../#inicio">Inicio</a>
+      <a href="../#ruta">Módulos</a>
+      <a href="../#modulo-10" data-final>Proyecto final</a>
+      <a href="../#glosario">Glosario</a>
+      <a href="../#contacto">Contacto</a>
+    </nav>
+    <div class="shells" role="group" aria-label="Terminal">
+        <button type="button" data-shell="ps" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#012456" stroke="#fff"/><path d="M4 4.5l4 3.5-4 3.5M8.5 11.5h4" stroke="#fff" stroke-width="1.6" fill="none"/></svg>PowerShell</button>
+        <button type="button" data-shell="cmd" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#111" stroke="#fff"/><path d="M3.5 5l3 3-3 3M7.5 11h5" stroke="#fff" stroke-width="1.6" fill="none"/></svg>CMD</button>
+        <button type="button" data-shell="sh" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#e95420" stroke="#fff"/><path d="M3.5 5l3 3-3 3M7.5 11h5" stroke="#fff" stroke-width="1.6" fill="none"/></svg>Linux</button>
+      </div>
+  </div>
+</header>
+
+<main>
+<div class="view" data-view="inicio" hidden>
+  <section class="band top hero-b">
+    <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120V86c90-14 150-40 230-58 60-14 95 18 160 6 70-14 110-46 190-40 80 6 120 44 200 50 70 6 120-30 200-34 90-4 150 36 240 46 90 10 150-10 220 2v62z" fill="#1a40e0"/>
+    <path d="M0 120v-18c120-10 210-30 330-26 110 4 190 24 300 20 120-4 200-28 330-26 130 2 220 24 340 22 60-1 100-6 140-10v38z" fill="#1636c8"/>
+  </svg>
+    <div class="wrap hero">
+      <div>
+        <p class="kicker">Mesa Creativa · 18 módulos guiados · de la idea a la web publicada</p>
+        <h1>Curso de publicación de páginas web con IA</h1>
+        <p class="lead">Aprende a definir la web que quieres, a pedírsela a la inteligencia artificial y a publicarla paso a paso. Empiezas con la idea, la estructura, los colores y las fotos, y terminas con tu página en internet, hecha a mano o con WordPress.</p>
+        <p class="herotools"><span>Herramientas que usarás:</span> Terminal · GitHub · Claude Code · Lighthouse · WampServer · FileZilla · InfinityFree · WordPress</p>
+        <div class="herocta"><a class="btn gold" id="cta-start" href="../#modulo-1">Empezar por la idea de tu web</a><span class="progtxt" id="home-prog"></span></div>
+      </div>
+      <div class="minis" aria-hidden="true">
+        <div class="mini-t ps"><div class="mt-bar">Windows PowerShell</div><pre class="mt-b"></pre></div>
+        <div class="mini-t cmd"><div class="mt-bar">Símbolo del sistema</div><pre class="mt-b"></pre></div>
+        <div class="mini-t sh"><div class="mt-bar">ana@pc: ~</div><pre class="mt-b"></pre></div>
+      </div>
+    </div>
+  </section>
+  <section class="band" id="ruta" aria-labelledby="t-ruta">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 id="t-ruta">Ruta de aprendizaje</h2>
+        <p>Sigue el orden: cada módulo usa lo que aprendiste en el anterior. Al aprobar su cuestionario, el módulo se marca en dorado.</p>
+      </div>
+      <div class="meter big" aria-hidden="true"><i id="route-meter"></i></div>
+      <ol class="route" id="route"></ol>
+    </div>
+  </section>
+</div>
+
+<div class="view" data-view="modulo" id="mod-view"><div class="solo-static"><section class="band top hero-b"><div class="wrap"><p class="solo-back"><a href="../#ruta">← Índice del curso</a></p><div class="mtop"><span class="chip-b">Módulo 14 de 18</span><span class="chip-b">Intermedio</span><span class="chip-b">60 min</span></div><h1>FileZilla: publicar por FTP, FTPS y SFTP</h1><p class="lead">Instalar FileZilla Client 3.72.1 de forma segura, conectar con un hosting, subir la web a public_html, ajustar permisos y hacer una copia de seguridad.</p><p class="lead">Muchos hostings se gestionan con un cliente FTP. FileZilla muestra tu equipo a la izquierda y el servidor a la derecha: publicar es pasar archivos de un lado al otro. Mira la demostración o toca el simulador para hacerlo tú. El servidor del aula es ficticio: ftp.mesacreativa.test, usuario alumno y contraseña Aula2026!</p><p class="solo-link"><a href="../#modulo-14">Ver esta lección dentro del curso</a></p></div></section><section class="band"><div class="wrap"><h2>Ejercicio paso a paso</h2><div class="card"><h3>1. Descargar e instalar</h3><p>Empezamos en la web oficial de FileZilla con Microsoft Edge.</p><ol class="steps-s"><li>Pulsa «Download» en la web oficial<span>Descarga solo desde filezilla-project.org. Los portales de descargas suelen añadir programas no deseados.</span></li><li>Abre el instalador y responde Sí al control de cuentas<span>Windows pide permiso porque el instalador va a escribir en Archivos de programa.</span></li><li>Acepta la licencia (I Agree)<span>FileZilla es software libre con licencia GPL: gratis para uso personal y profesional.</span></li><li>Rechaza la oferta incluida (Decline)<span>El instalador puede traer ofertas de otros programas. No forman parte de FileZilla: recházalas siempre.</span></li><li>Elige para quién se instala y los componentes<span>Deja marcados los archivos de idioma para tenerlo en español.</span></li><li>Mantén la carpeta y pulsa Install<span>C:\Program Files\FileZilla FTP Client es la ubicación estándar de los programas de 64 bits.</span></li><li>Pulsa Finish con «Start FileZilla now» marcado<span>FileZilla se abre con sus cuatro zonas: registro, sitio local, sitio remoto y cola.</span></li></ol><p><strong>Resultado:</strong> FileZilla Client 3.72.1 está instalado, en español y sin programas añadidos.</p></div><div class="card"><h3>2. Conexión rápida y FTPS</h3><p>La barra de Conexión rápida sirve para probar un acceso sin guardarlo.</p><ol class="steps-s"><li>Escribe el servidor ftp.mesacreativa.test y el usuario alumno<span>Son los datos que te envía tu hosting al contratarlo (host, usuario, contraseña y puerto).</span></li><li>Conecta con una contraseña mal escrita y acepta el certificado<span>Primero se cifra la conexión (certificado TLS) y después se envían usuario y contraseña. Con la contraseña mal verás «530 Login incorrect».</span></li><li>Corrige la contraseña (Aula2026!) y conecta de nuevo<span>Las contraseñas distinguen mayúsculas, minúsculas y símbolos. Como confiaste en el certificado, ya no vuelve a preguntar.</span></li><li>Entra en public_html con doble clic<span>public_html es la carpeta raíz de la web: lo que pongas aquí es lo que se ve en el dominio.</span></li><li>Desconéctate del servidor<span>Cierra la sesión al terminar, sobre todo en ordenadores compartidos.</span></li></ol><p><strong>Resultado:</strong> Te has conectado con FTPS: usuario, contraseña y archivos viajan cifrados con TLS.</p></div><div class="card"><h3>3. Gestor de sitios con SFTP</h3><p>Guardamos el servidor en el Gestor de sitios para no escribir los datos cada vez.</p><ol class="steps-s"><li>Abre el Gestor de sitios (Ctrl + S)<span>Es la libreta de servidores de FileZilla.</span></li><li>Pulsa «Nuevo sitio» y llámalo «Web de Mesa Creativa»<span>Un buen nombre evita subir archivos al servidor equivocado.</span></li><li>Elige SFTP y escribe servidor, usuario y contraseña<span>SFTP va por SSH en el puerto 22 y lo cifra todo. Si tu hosting lo ofrece, es la mejor opción.</span></li><li>En Avanzado, pon las carpetas local y remota por defecto<span>Al conectar se abrirán tu proyecto y public_html: menos clics y menos errores.</span></li><li>Pulsa Conectar y acepta la huella del servidor<span>La primera vez hay que confiar en la clave del servidor. Si algún día cambia sin motivo, desconfía.</span></li><li>Comprueba que se abren mi-web y public_html<span>A la izquierda tu proyecto, a la derecha la carpeta pública del servidor.</span></li></ol><p><strong>Resultado:</strong> El sitio queda guardado con SFTP y abre directamente tu proyecto y public_html.</p></div><div class="card"><h3>4. Subir la web a public_html</h3><p>Estás conectado: a la izquierda mi-web, a la derecha public_html.</p><ol class="steps-s"><li>Pulsa 🌐 para ver el dominio antes de subir nada<span>El hosting muestra una página provisional hasta que subes tu index.html.</span></li><li>Doble clic en index.html y elige Sobrescribir<span>Ya hay un index.html provisional: FileZilla pregunta qué hacer con el archivo que ya existe.</span></li><li>Mira la web: faltan el estilo y las imágenes<span>index.html enlaza assets/css/styles.css y las imágenes: si no están en el servidor, dan error 404.</span></li><li>Arrastra la carpeta assets al panel del servidor<span>Al arrastrar una carpeta, FileZilla crea las subcarpetas (MKD) y sube todo su contenido.</span></li><li>Selecciona las demás páginas con Ctrl y elige Subir<span>Sube solo lo público. .env (claves), node_modules y README.md se quedan en tu equipo.</span></li><li>Abre la web publicada<span>Ahora el servidor encuentra el HTML, el CSS y las imágenes.</span></li></ol><p><strong>Resultado:</strong> La web está publicada en www.mesacreativa.test, sin .env ni node_modules.</p></div><div class="card"><h3>5. Permisos y copia de seguridad</h3><p>Alguien cambió los permisos de index.html y la web da error. Vamos a arreglarlo y a guardar una copia.</p><ol class="steps-s"><li>Abre la web: da error 403 Forbidden<span>403 significa que el archivo existe, pero el servidor no tiene permiso para leerlo.</span></li><li>Entra en public_html y mira la columna Permisos<span>index.html tiene -rw------- (600): solo el propietario puede leerlo.</span></li><li>Clic derecho en index.html › Permisos de archivo… › 644<span>r = 4, w = 2, x = 1. 644 = propietario lee y escribe; grupo y público solo leen.</span></li><li>Comprueba que la web vuelve a funcionar<span>Con lectura pública, Apache ya puede servir el archivo.</span></li><li>En el sitio local, ve a la carpeta copias<span>Escribe la ruta en «Sitio local» y pulsa Intro.</span></li><li>Sube un nivel en el servidor y descarga public_html<span>Antes de cambiar una web en producción, guarda una copia de lo que hay publicado.</span></li><li>Desconéctate<span>Trabajo terminado: cierra la sesión.</span></li></ol><p><strong>Resultado:</strong> Permisos corregidos (644) y copia de seguridad de public_html en tu carpeta copias.</p></div></div></section><section class="band alt"><div class="wrap blocks"><div class="card"><h3>Descarga oficial</h3><p>Descarga FileZilla Client 3.72.1 solo desde la web del proyecto. La versión para Windows 8.1, 10 y 11 de 64 bits es FileZilla_3.72.1_win64-setup.exe. El instalador puede incluir ofertas de otros programas: lee cada pantalla y pulsa Decline. En «Show additional download options» tienes todos los sistemas y el hash de cada archivo.</p><p><a href="https://filezilla-project.org/download.php?type=client">Ir a la descarga de FileZilla Client</a></p></div><div class="card"><h3>FTP, FTPS y SFTP: qué ve quien espía tu conexión</h3><div class="tablew"><table><thead><tr><th>Protocolo</th><th>Puerto</th><th>¿Cifra los datos?</th><th>Cuándo usarlo</th></tr></thead><tbody><tr><td>FTP</td><td>21</td><td>No: usuario, contraseña y archivos viajan en claro</td><td>Solo si el hosting no ofrece otra cosa</td></tr><tr><td>FTPS (FTP sobre TLS)</td><td>21 (explícito) o 990 (implícito)</td><td>Sí, con certificado TLS</td><td>Elige «Requiere FTP explícito sobre TLS»</td></tr><tr><td>SFTP</td><td>22</td><td>Sí, con SSH</td><td>La mejor opción si tu hosting da acceso SSH</td></tr></tbody></table></div></div><div class="card"><h3>Las zonas de la ventana de FileZilla</h3><div class="tablew"><table><thead><tr><th>Zona</th><th>Para qué sirve</th></tr></thead><tbody><tr><td>Barra de Conexión rápida</td><td>Conectar escribiendo servidor, usuario, contraseña y puerto, sin guardar nada.</td></tr><tr><td>Registro de mensajes</td><td>La conversación con el servidor: Estado, Comando, Respuesta y Error. Ahí se ve por qué falla algo.</td></tr><tr><td>Sitio local (izquierda)</td><td>Las carpetas de tu ordenador. Ve a la carpeta del proyecto.</td></tr><tr><td>Sitio remoto (derecha)</td><td>Las carpetas del servidor. La web va en public_html (o www, o htdocs).</td></tr><tr><td>Cola de transferencias</td><td>Archivos en cola, transferencias fallidas y satisfactorias. Desde «fallidas» puedes reintentar.</td></tr></tbody></table></div></div><div class="card"><h3>Respuestas del servidor que conviene conocer</h3><div class="tablew"><table><thead><tr><th>Código</th><th>Significado</th><th>Qué hacer</th></tr></thead><tbody><tr><td>220</td><td>El servidor te da la bienvenida</td><td>Nada: la conexión va bien</td></tr><tr><td>230</td><td>Sesión iniciada</td><td>Ya puedes trabajar</td></tr><tr><td>530</td><td>Usuario o contraseña incorrectos</td><td>Revisa mayúsculas, símbolos y el usuario completo</td></tr><tr><td>550</td><td>Archivo o carpeta no disponible, o sin permiso</td><td>Comprueba la ruta y los permisos</td></tr><tr><td>226</td><td>Transferencia completada</td><td>Archivo subido o descargado correctamente</td></tr></tbody></table></div></div><div class="card"><h3>Comprueba que el instalador no se ha alterado</h3><p>Compara el resultado con el hash SHA-512 que publica la página de descarga. Si no coincide, no lo instales.</p><pre><code>cd $env:USERPROFILE\Downloads
+Get-FileHash .\FileZilla_3.72.1_win64-setup.exe -Algorithm SHA512</code></pre></div><div class="card"><h3>Buenas prácticas al publicar</h3><ul><li><strong>Usa SFTP o FTPS</strong>: Con FTP plano, cualquiera en la misma red podría leer tu contraseña.</li><li><strong>Sube solo lo público</strong>: .env, node_modules, README.md y las copias se quedan en tu equipo.</li><li><strong>Haz copia antes de sobrescribir</strong>: Descarga public_html a tu carpeta copias antes de cambiar la web publicada.</li><li><strong>Permisos 644 y 755</strong>: Archivos 644 y carpetas 755. Nunca 777: dejaría que cualquiera modifique la web.</li><li><strong>Protege las contraseñas guardadas</strong>: En Edición › Opciones › Interfaz puedes proteger las contraseñas con una contraseña maestra.</li><li><strong>Ctrl + F5 tras publicar</strong>: Si no ves los cambios, es la memoria caché del navegador.</li></ul></div></div></section></div></div>
+
+<div class="view" data-view="glosario" id="glos-view" hidden></div>
+
+<div class="view" data-view="final" hidden>
+  <section class="band top hero-b m8head">
+    <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120V86c90-14 150-40 230-58 60-14 95 18 160 6 70-14 110-46 190-40 80 6 120 44 200 50 70 6 120-30 200-34 90-4 150 36 240 46 90 10 150-10 220 2v62z" fill="#1a40e0"/>
+    <path d="M0 120v-18c120-10 210-30 330-26 110 4 190 24 300 20 120-4 200-28 330-26 130 2 220 24 340 22 60-1 100-6 140-10v38z" fill="#1636c8"/>
+  </svg>
+    <div class="wrap">
+      <div class="mtop"><span class="chip-b" id="fin-chip">Módulo 18 de 18</span><span class="chip-b">Proyecto</span><span class="chip-b">90 min</span></div>
+      <h1>Proyecto final: de una carpeta vacía a una web publicada</h1>
+      <p class="lead">Nueve flujos con comandos reales que juntan todo lo aprendido: herramientas, estructura, árbol de carpetas, Claude Code, GitHub, seguridad con RLS, publicación, Lighthouse y corrección de un vínculo roto.</p>
+      <div class="jump"><button type="button" data-jump="terminal">Terminal</button><button type="button" data-jump="vinculos">Vínculos rotos</button><button type="button" data-jump="chuleta">Chuleta</button><button type="button" data-jump="quiz">Quiz final</button></div>
+      <div class="stepsbar">
+        <div class="steps" id="steps" role="tablist" aria-label="Pasos del flujo"></div>
+        <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+      </div>
+    </div>
+  </section>
+<section class="band" id="terminal" aria-labelledby="t-term">
+    <div class="wrap">
+      <div class="card steptop"><h3 id="s-title"></h3><p class="desc" id="s-desc"></p></div>
+      <div class="dual">
+        <div class="win ps" id="win">
+          <div class="bar">
+            <div class="tab"><span class="t-ico"></span><span class="t-title" id="t-term">Windows PowerShell</span></div>
+            <div class="ctl" aria-hidden="true"><span>&#8211;</span><span>&#9633;</span><span>&#10005;</span></div>
+          </div>
+          <div class="tbody" id="term" aria-live="polite"></div>
+          <div class="tools">
+            <button class="pri" id="play" type="button">Pausar</button>
+            <button id="again" type="button">Repetir paso</button>
+            <button id="next" type="button">Siguiente paso</button>
+            <button id="speed" type="button">Velocidad 1x</button>
+            <button id="ffull" class="sp" type="button" data-full title="Pantalla completa (Esc para salir)">⛶ Pantalla completa</button>
+            <button id="copy" type="button">Copiar comandos</button>
+          </div>
+        </div>
+        <div class="xp win" id="xp8" aria-label="Explorador de archivos sincronizado con la terminal"></div>
+        <div class="card cmdpanel fin-n"><h3>Qué está pasando</h3><div class="live-n" id="flive" aria-live="polite"></div></div>
+      </div>
+      <div class="teach">
+        <div class="card"><h3>Qué aprendes</h3><p id="learn"></p></div>
+        <div class="card"><h3>Entre terminales</h3><p id="diff"></p></div>
+        <div class="card ex"><h3>Ejercicio</h3><p id="ex"></p></div>
+      </div>
+      <div class="results">
+        <div class="card">
+          <h3>Estado del proyecto</h3>
+          <ul class="chk" id="chk"></ul>
+        </div>
+        <div class="card live" id="live">
+          <h3>Web en línea</h3>
+          <p class="desc" id="live-wait">Se publica en el paso 7.</p>
+          <div class="mini" id="mini" hidden><div class="u">https://ana-dev.github.io/mi-web/</div><div class="b">Mi Web<br><span>Empezar</span></div></div>
+        </div>
+        <div class="card" id="lh">
+          <h3>Informe Lighthouse</h3>
+          <p class="desc" id="lh-wait">Se mide en el paso 8.</p>
+          <div class="gauges" id="gauges"></div>
+        </div>
+      </div>
+    </div>
+    <p class="wrap note">Usuario, rutas, identificadores y salidas de terminal son de ejemplo; los comandos son reales.</p>
+  </section>
+  
+  <section class="band alt" id="vinculos" aria-labelledby="t-duo">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 id="t-duo">Doble pantalla: reparar vínculos rotos</h2>
+        <p>El mismo fragmento escrito dos veces a la vez. A la izquierda, el error que funciona en tu PC pero falla en el servidor; a la derecha, la versión correcta con sus atributos.</p>
+      </div>
+      <div class="cases" id="cases" role="tablist" aria-label="Casos de vínculos rotos"></div>
+      <div class="duo">
+        <div class="pane l">
+          <div class="ph"><span>Con error</span><span class="f" id="f-l"></span></div>
+          <pre class="ed" id="ed-l" aria-label="Código con error"></pre>
+          <div class="view"><div class="url"><i></i><span id="u-l"></span></div><div class="scr wait" id="v-l"></div></div>
+          <div class="con" id="c-l"></div>
+        </div>
+        <div class="pane r">
+          <div class="ph"><span>Corregido</span><span class="f" id="f-r"></span></div>
+          <pre class="ed" id="ed-r" aria-label="Código corregido"></pre>
+          <div class="view"><div class="url"><i></i><span id="u-r"></span></div><div class="scr wait" id="v-r"></div></div>
+          <div class="con" id="c-r"></div>
+        </div>
+      </div>
+      <div class="why">
+        <div class="card"><h3>Por qué falla y cómo se arregla</h3><p id="why"></p></div>
+        <div class="card fixcmd">
+          <h3>Acciones</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button id="replay" type="button">Repetir</button><button id="copyfix" type="button">Copiar código corregido</button></div>
+          <div id="fixcmd"></div>
+        </div>
+      </div>
+      <h3 style="margin-top:32px">Cómo encontrar vínculos rotos antes que tus visitantes</h3>
+      <div class="find">
+        <div class="card"><h3>Consola del navegador</h3><p class="desc">F12, pestaña Consola: cada recurso que falla aparece en rojo con su 404.</p><code>F12 &gt; Consola &gt; filtrar: 404</code></div>
+        <div class="card"><h3>Revisar todo el sitio</h3><p class="desc">linkinator recorre cada página publicada y lista los enlaces rotos.</p><code>npx linkinator https://ana-dev.github.io/mi-web/ --recurse</code></div>
+        <div class="card"><h3>Nombres exactos</h3><p class="desc">Muestra los nombres tal como los subirá Git, con sus mayúsculas.</p><code>git ls-files assets/img</code></div>
+        <div class="card"><h3>Buscar la línea</h3><p class="desc">Localiza en qué archivo y línea está la ruta equivocada.</p><code>git grep -n "Logo.png"</code></div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="band" id="chuleta" aria-labelledby="t-cheat">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 id="t-cheat">Chuleta: el mismo comando en tres terminales</h2>
+        <p>La columna de la terminal que elegiste arriba aparece resaltada.</p>
+      </div>
+      <div class="tablew">
+        <table class="stack" id="cheat" data-shell="ps">
+          <thead><tr><th>Acción</th><th class="c-ps">PowerShell</th><th class="c-cmd">CMD</th><th class="c-sh">Linux</th></tr></thead>
+          <tbody id="cheat-b"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  
+  <section class="band alt" id="quiz" aria-labelledby="t-quiz">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 id="t-quiz">Comprueba lo aprendido</h2>
+        <p>Ocho preguntas sobre terminal, rutas, GitHub y seguridad. Cada respuesta se explica al momento.</p>
+      </div>
+      <div class="score"><b id="score">0 de 8</b><div class="meter" aria-hidden="true"><i id="meter"></i></div><button id="qreset" type="button">Reiniciar quiz</button></div>
+      <div class="quiz" id="qz"></div>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="band foot" id="contacto">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="../#inicio"><img src="../assets/img/logo-mesa-creativa.svg" alt="" width="40" height="40">Mesa Creativa</a>
+      <h2 style="margin-top:18px">¿Quieres publicar tu web con nosotros?</h2>
+      <p>Diseñamos, protegemos y publicamos páginas web con IA, en España y en Venezuela.</p>
+    </div>
+    <ul class="contact">
+      <li><a href="https://mesacreativaccs.com"><span>Web</span><strong>mesacreativaccs.com</strong></a></li>
+      <li><a href="mailto:hola@mesacreativaccs.com"><span>Email</span><strong>hola@mesacreativaccs.com</strong></a></li>
+      <li><a href="https://wa.me/34668580249"><span>WhatsApp</span><strong>+34 668 58 02 49</strong></a></li>
+      <li><a href="https://www.instagram.com/mesacreativaccs/"><span>Instagram</span><strong>@mesacreativaccs</strong></a></li>
+    </ul>
+  </div>
+
+  <div class="wrap thanks">
+    <h3>Agradecimientos especiales</h3>
+    <figure class="thx-letter">
+      <blockquote>
+        <p class="thx-hi">Gracias, profesor Ricardo Santiago Tome.</p>
+        <p>Este curso nace de tu manera de enseñar. <strong>Eficaz</strong>, porque cada clase deja algo que se puede aplicar al día siguiente. <strong>Efectiva</strong>, porque conviertes lo complejo en pasos claros que cualquiera puede seguir. <strong>Comprensiva y amable</strong>, porque escuchas, tienes paciencia y te aseguras de que nadie se quede atrás.</p>
+        <p>Gracias, sobre todo, por tu <strong>apertura</strong>: por abrir el aula a las nuevas tecnologías sin miedo y por <strong>incluir la inteligencia artificial</strong> en el desarrollo de apps y páginas web como una herramienta más, siempre con criterio y al servicio de las personas. Nos has enseñado a publicar webs, pero también a aprender con curiosidad y a no tenerle miedo a lo nuevo.</p>
+        <p class="thx-end">Con admiración y de corazón: gracias.</p>
+      </blockquote>
+      <figcaption>— Mesa Creativa y el alumnado del curso de publicación de páginas web</figcaption>
+    </figure>
+    <div class="thx-pair">
+      <figure class="thx-letter thx-dev">
+        <blockquote>
+          <p class="thx-hi">Gracias, desarrolladoras y desarrolladores del mundo.</p>
+          <p>Sin vuestro trabajo, nada de esto sería posible. La inteligencia artificial aprendió de lo que vosotros escribisteis, documentasteis y compartisteis durante años: el <strong>código abierto</strong>, las respuestas en los foros, las guías y los errores que contasteis para que otras personas no los repitieran.</p>
+          <p>Gracias, sobre todo, por vuestra <strong>experiencia</strong>. Es la que detecta lo que la IA pasa por alto y corrige las <strong>malas prácticas</strong> que a veces comete: una clave en el sitio equivocado, una consulta sin proteger, una librería dudosa. Y es la que entiende por qué algo funciona, no solo que funciona.</p>
+          <p>Las herramientas cambian, pero vuestro criterio sigue siendo un <strong>eslabón imprescindible de la cadena</strong>. La IA acelera; las personas responden de lo que se publica.</p>
+          <p class="thx-end">Con respeto y gratitud: gracias.</p>
+        </blockquote>
+        <figcaption>— Mesa Creativa y el alumnado del curso</figcaption>
+      </figure>
+      <figure class="thx-letter thx-min">
+        <blockquote>
+          <p class="thx-hi">Gracias al Ministerio de Educación, Formación Profesional y Deportes.</p>
+          <p>Por la <strong>oportunidad de formarnos</strong> y por hacerlo desde la <strong>inclusión</strong>: una formación profesional que abre la puerta a personas de cualquier edad y circunstancia para aprender un oficio con futuro.</p>
+          <p>Cursos como este existen porque alguien apuesta por que formarse es una forma de avanzar. Gracias por esa apuesta y por darnos la posibilidad de aprovecharla.</p>
+          <p class="thx-end">Con gratitud: gracias.</p>
+        </blockquote>
+        <figcaption>— Mesa Creativa y el alumnado del curso</figcaption>
+      </figure>
+    </div>
+    <div class="thx">
+      <div><span>Profesor</span><strong>Ricardo Santiago Tome</strong><span style="margin-top:12px">Alumno</span><strong>Robert Arocha</strong></div>
+      <a href="https://www.focyl.com/"><span>Instituto de formación</span><strong>FOCYL</strong><em>focyl.com</em></a>
+      <a href="https://training-consulting.es/"><span>Instituto de formación</span><strong>TRAINING CONSULTING</strong><em>training-consulting.es</em></a>
+      <a href="https://www.educacionfpydeportes.gob.es/"><span>Administración educativa</span><strong>Ministerio de Educación, Formación Profesional y Deportes</strong><em>educacionfpydeportes.gob.es</em></a>
+    </div>
+  </div>
+  <p class="wrap copy">© 2026 Mesa Creativa. Curso de publicación de páginas web con IA.</p>
+</footer>
+
+<script src="../assets/js/data.js" defer></script>
+<script src="../assets/js/modules.js" defer></script>
+<script src="../assets/js/explorer.js" defer></script>
+<script src="../assets/js/sencillo.js" defer></script>
+<script src="../assets/js/glossary.js" defer></script>
+<script src="../assets/js/glosario-ui.js" defer></script>
+<script src="../assets/js/sims.js" defer></script>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

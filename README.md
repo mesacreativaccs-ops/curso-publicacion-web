@@ -62,6 +62,8 @@ flujos-terminal/
 │       ├── modules.js             Contenido de los módulos 1 a 17
 │       ├── data.js                Proyecto final: pasos, casos, chuleta y quiz
 │       └── main.js                Animaciones, navegación e interacción
+├── filezilla/index.html           Lección de FileZilla con dirección propia (generada, no se edita a mano)
+├── tools/build-paginas.mjs        Genera las lecciones con página propia a partir de index.html
 ├── 404.html                       Página de error propia
 ├── _headers                       Cabeceras de seguridad para Cloudflare
 ├── _config.yml                    Ajustes de GitHub Pages (publica .well-known)
@@ -74,6 +76,25 @@ flujos-terminal/
 ```
 
 Para cambiar textos, comandos o preguntas, edita `assets/js/modules.js` (módulos 1 a 17; el orden del archivo decide su número) o `assets/js/data.js` (proyecto final).
+
+## Lecciones con página propia
+
+El curso es una sola página: cada módulo se abre con `#modulo-N` y lo pinta el JavaScript. Para que una lección se pueda abrir, guardar y encontrar en Google directamente, tiene además su propia dirección. De momento, solo FileZilla:
+
+- Página propia: https://mesacreativaccs-ops.github.io/curso-publicacion-web/filezilla/
+- Enlace de siempre (sigue funcionando): https://mesacreativaccs-ops.github.io/curso-publicacion-web/#modulo-14
+
+`filezilla/index.html` lleva título, descripción y canónica propios, un enlace de vuelta al índice y la lección escrita en HTML, que se lee aunque JavaScript esté desactivado. Con JavaScript se convierte en la lección interactiva, con el simulador y el cuestionario. Usa los mismos estilos y scripts del curso (`../assets/`) y comparte el progreso guardado.
+
+No se edita a mano: se genera desde `index.html` y `assets/js/modules.js`.
+
+1. Cambia el módulo en `assets/js/modules.js` (o la cabecera y el pie en `index.html`).
+2. Ejecuta `node tools/build-paginas.mjs`.
+3. Sube `filezilla/index.html` junto con lo que cambiaste.
+
+Para dar página propia a otra lección, añade su nombre fijo (el `id` que tiene en `modules.js`, por ejemplo `wampserver`) a `PAGINAS` en `tools/build-paginas.mjs` y a `PAGES` en `assets/js/main.js`, genera la página y añádela a `sitemap.xml`. Si llegan a ser muchas, el siguiente paso sería una plantilla con Astro.
+
+La edición sin conexión (`curso-publicacion-web-mesa-creativa.html`) no cambia: la lección de FileZilla sigue dentro, en `#modulo-14`.
 
 ## Abrirla en Visual Studio Code
 

@@ -2016,3 +2016,11 @@ body.staged{overflow:hidden}
 .cf-row li.past{border-color:#5ee6a8}
 .cf-row li.on{background:#f2b632;border-color:#f2b632;color:#1a1400;transform:translateY(-3px)}
 @media(max-width:760px){.lab.simmode .sim-tools{flex-wrap:wrap}}
+
+/* Lecciones con página propia */
+.solo-back{margin:0 0 10px;font-weight:600}
+.solo-back a,.solo-link a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.solo-link{margin:10px 0 0;font-weight:600}
+.solo-static .steps-s{padding-left:1.3em}
+.solo-static .steps-s li{margin:.45em 0}
+.solo-static .steps-s span{display:block;opacity:.85;font-size:.95em}

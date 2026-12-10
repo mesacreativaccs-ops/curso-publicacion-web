@@ -2813,7 +2813,7 @@ jobs:
 CURSO.final = { id: 'modulo-final', n: 0, level: 'Proyecto', time: '90 min', title: 'Proyecto final: de carpeta vacía a web publicada', goal: 'Aplicar todo lo aprendido en un flujo completo de nueve pasos, reparar vínculos rotos y repasar con la chuleta y el quiz final.' };
 
 /* Numeración automática: el orden del array decide el número de cada módulo */
-CURSO.modules.forEach((m, i) => { m.n = i + 1; m.id = 'modulo-' + (i + 1); });
+CURSO.modules.forEach((m, i) => { m.slug = m.slug || m.id; m.n = i + 1; m.id = 'modulo-' + (i + 1); }); /* slug: nombre fijo del módulo (p. ej. filezilla), para las lecciones con página propia */
 CURSO.final.n = CURSO.modules.length + 1;
 CURSO.final.id = 'modulo-' + CURSO.final.n;
 CURSO.total = CURSO.final.n;
