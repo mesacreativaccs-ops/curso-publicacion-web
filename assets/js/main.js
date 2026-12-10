@@ -131,17 +131,21 @@ function liveHtml(st) {
     (e.x ? '<p class="lv-x"><b>Qué hace:</b> ' + esc(e.x) + '</p>' : '') +
     (pl ? '<p class="lv-p"><b>En palabras sencillas:</b> ' + esc(pl) + '</p>' : '') +
     '<div class="lv-r"><b>' + (st.label ? st.label : st.xp ? (e.kind === '%' ? 'Lo que hace Claude en el explorador:' : 'En el explorador:') : 'Resultado:') + '</b>' +
-    (st.typing ? '<p class="lv-wait">Se verá al pulsar Enter…</p>' : '<ul>' + st.res.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>') + '</div>';
+    (st.typing ? '<p class="lv-wait">Se verá al pulsar Enter…</p>' : !st.res ? '<p class="lv-wait">Ejecutando… mirando qué cambia.</p>' : '<ul>' + st.res.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>') + '</div>';
 }
-function narrator(box, xp, n) {
+/* El veredicto «el explorador no cambia» solo se da cuando el comando ha terminado de responder:
+   mientras quedan líneas de salida por llegar, el panel espera (antes lo decía al pulsar Enter y luego se corregía). */
+function narrator(box, xp, n, lines) {
   let st = null, s0 = null, outs = [];
+  const pending = e => { if (!lines) return 0; let i = lines.indexOf(e) + 1, c = 0; while (i > 0 && i < lines.length && lines[i].c === undefined) { c++; i++; } return c; };
+  const settle = () => { const r = resultLines(xp, s0, outs, st.e); st.res = st.left > 0 && r.length === 1 && r[0].startsWith('＝') ? null : r; };
   const all = [], push = () => { if (st && st.res) all.push(...st.res); };
   const draw = () => { box.innerHTML = liveHtml(st); glossify(box); };
   return {
-    start(e, k) { if (!box) return; push(); s0 = xp ? xp.snap() : null; outs = []; st = { e, k, n, xp: !!xp, label: xp && xp.label, typing: true, res: [] }; draw(); box.classList.remove('done'); },
-    ran() { if (!st) return; st.typing = false; st.res = resultLines(xp, s0, outs, st.e); draw(); },
-    out(o) { if (!st || st.typing) return; outs.push(o); st.res = resultLines(xp, s0, outs, st.e); draw(); },
-    get res() { return st ? st.res : []; },
+    start(e, k) { if (!box) return; push(); s0 = xp ? xp.snap() : null; outs = []; st = { e, k, n, xp: !!xp, label: xp && xp.label, typing: true, res: [], left: pending(e) }; draw(); box.classList.remove('done'); },
+    ran() { if (!st) return; st.typing = false; settle(); draw(); },
+    out(o) { if (!st || st.typing) return false; outs.push(o); st.left--; settle(); draw(); return st.left === 0; },
+    get res() { return st && st.res ? st.res : []; },
     end(msg) { if (box && msg) { push(); st = null; box.classList.add('done'); const h = box.querySelector('.lv-h'); if (h) h.innerHTML = '<span class="lv-dot ok"></span>' + msg; box.insertAdjacentHTML('beforeend', summaryHtml(all)); glossify(box); } }
   };
 }
@@ -243,7 +247,7 @@ async function play(i) {
     if (s.tree) $('xp8').classList.add('glow');
     return;
   }
-  const cmds = L.filter(e => e.c !== undefined), nar = narrator($('flive'), xp8, cmds.length);
+  const cmds = L.filter(e => e.c !== undefined), nar = narrator($('flive'), xp8, cmds.length, L);
   $('flive').innerHTML = '<div class="lv-h"><span class="lv-dot on"></span>Empieza el paso ' + (i + 1) + '…</div><p class="lv-wait">Aquí verás cada comando y lo que cambia en el explorador.</p>';
   for (const e of L) {
     const d = document.createElement('div'); d.className = 'ln'; term.appendChild(d);
@@ -265,9 +269,9 @@ async function play(i) {
     } else {
       d.innerHTML = outHtml(e.o, s.tree);
       xp8.out(e.o);
-      nar.out(e.o);
+      const fin = nar.out(e.o);
       term.scrollTop = term.scrollHeight;
-      await wait(s.tree ? 75 : 85, my);
+      await wait(fin ? 900 : s.tree ? 75 : 85, my);
     }
     if (my !== run) return;
   }
@@ -474,7 +478,7 @@ async function labPlay(i) {
     xp.reset(shell, 'mi-web');
     xp.silent(() => { for (let k = 0; k < i; k++) parseLab(labSrc(m.lessons[k])).forEach(e => e.kind === '$' ? xp.cmd(e.c, e.p) : e.o !== undefined && xp.out(e.o)); const f = L.find(e => e.p); if (f) xp.setPrompt(f.p); xp.render(); });
   }
-  const cmds = L.filter(e => e.c !== undefined), nar = narrator($('llive'), xp, cmds.length);
+  const cmds = L.filter(e => e.c !== undefined), nar = narrator($('llive'), xp, cmds.length, L);
   const resTo = k => { if (k < 0 || !lis[k]) return; const old = lis[k].querySelector('.res'); if (old) old.remove(); lis[k].insertAdjacentHTML('beforeend', '<ul class="res">' + nar.res.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>'); };
   $('llive').innerHTML = '<div class="lv-h"><span class="lv-dot on"></span>La lección empieza…</div><p class="lv-wait">Aquí verás qué hace cada comando mientras se escribe y qué cambia en el explorador.</p>';
   const mark = (k, cls) => { lis.forEach((li, j) => { li.classList.toggle('act', j === k && cls === 'act'); if (j < k || (j === k && cls === 'ok')) li.classList.add('ok'); }); };
@@ -509,8 +513,8 @@ async function labPlay(i) {
     } else {
       d.innerHTML = labOut(e.o); t.scrollTop = t.scrollHeight;
       if (xp) xp.out(e.o);
-      nar.out(e.o);
-      await wait(95, my);
+      const fin = nar.out(e.o);
+      await wait(fin ? 900 : 95, my);
     }
     if (my !== run) return;
   }

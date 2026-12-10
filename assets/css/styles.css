@@ -1393,6 +1393,7 @@ body.staged{overflow:hidden}
   .dual{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) clamp(290px,24vw,400px);gap:14px}
   .dual .fin-n{height:var(--labh);overflow:auto;padding-top:14px}
   .dual .fin-n h3{margin:0 0 8px}
+  .dual .fin-n>*{flex-shrink:0}
   .dual .tools{gap:6px;padding:8px}
   .dual .tools button{padding:7px 11px;font-size:13px;white-space:nowrap}
 }
