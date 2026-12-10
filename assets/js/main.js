@@ -1852,23 +1852,35 @@ function renderRoute() {
   const cta = $('cta-start');
   if (firstOpen && k) { cta.href = '#' + firstOpen.id; cta.textContent = 'Seguir con el módulo ' + firstOpen.n; }
 }
+/* Miniterminales de la portada: son decoracion, asi que aqui SI se respeta «reducir movimiento».
+   Con esa preferencia no arrancan solas; el boton Pausar/Reproducir las detiene o las pone en marcha.
+   Parado o sin animar, cada terminal muestra sus tres comandos completos como texto. */
 let miniRun = 0;
+const miniRM = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+let miniPaused = !!(miniRM && miniRM.matches);
+const MINI_SEQ = { ps: ['Get-Location', 'Get-ChildItem -Name', 'git status'], cmd: ['cd', 'dir /b', 'git status'], sh: ['pwd', 'ls', 'git status'] };
+const MINI_PR = { ps: 'PS C:\\Users\\ana> ', cmd: 'C:\\Users\\ana>', sh: 'ana@pc:~$ ' };
+const miniBoxes = () => [...document.querySelectorAll('.mini-t')];
+const miniKind = b => [...b.classList].find(c => MINI_SEQ[c]);
+function miniStatic() { miniBoxes().forEach(b => { const s = miniKind(b); b.querySelector('.mt-b').textContent = MINI_SEQ[s].map(c => MINI_PR[s] + c).join('\n'); }); }
+function miniButton() { const btn = $('mini-ctl'); if (!btn) return; btn.hidden = false; btn.textContent = miniPaused ? 'Reproducir' : 'Pausar'; btn.setAttribute('aria-label', (miniPaused ? 'Reproducir' : 'Pausar') + ' la animación de las terminales'); }
 async function minis() {
   const my = ++miniRun;
-  const seq = { ps: ['Get-Location', 'Get-ChildItem -Name', 'git status'], cmd: ['cd', 'dir /b', 'git status'], sh: ['pwd', 'ls', 'git status'] };
-  const pr = { ps: 'PS C:\\Users\\ana> ', cmd: 'C:\\Users\\ana>', sh: 'ana@pc:~$ ' };
-  const boxes = [...document.querySelectorAll('.mini-t')];
-  if (reduce) { boxes.forEach(b => { const s = [...b.classList].find(c => seq[c]); b.querySelector('.mt-b').textContent = pr[s] + seq[s][0]; }); return; }
+  miniButton();
+  if (miniPaused) { miniStatic(); return; }
   for (let r = 0; my === miniRun; r = (r + 1) % 3) {
-    await Promise.all(boxes.map(async (b, bi) => {
-      const s = [...b.classList].find(c => seq[c]), c = seq[s][r], el = b.querySelector('.mt-b');
+    await Promise.all(miniBoxes().map(async (b, bi) => {
+      const s = miniKind(b), c = MINI_SEQ[s][r], el = b.querySelector('.mt-b');
       await sleep(bi * 350);
-      for (let i = 0; i <= c.length; i++) { if (my !== miniRun) return; el.textContent = pr[s] + c.slice(0, i) + '▌'; await sleep(70); }
-      el.textContent = pr[s] + c;
+      for (let i = 0; i <= c.length; i++) { if (my !== miniRun) return; el.textContent = MINI_PR[s] + c.slice(0, i) + '▌'; await sleep(70); }
+      el.textContent = MINI_PR[s] + c;
     }));
+    if (my !== miniRun) return;
     await sleep(1600);
   }
 }
+{ const btn = $('mini-ctl'); if (btn) btn.addEventListener('click', () => { miniPaused = !miniPaused; minis(); }); }
+if (miniRM) { const f = e => { if (e.matches) { miniPaused = true; if ($('mini-ctl') && !$('mini-ctl').closest('[hidden]')) minis(); } }; miniRM.addEventListener ? miniRM.addEventListener('change', f) : miniRM.addListener(f); }
 
 /* ---- Enrutador ---- */
 function show(view) {
